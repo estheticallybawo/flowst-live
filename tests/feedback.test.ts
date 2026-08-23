@@ -4,11 +4,12 @@ import test from "node:test";
 
 test("personalized feedback is a core adaptation principle", () => {
   const source = readFileSync("app/how-flowst-adapts/page.tsx", "utf8");
-  assert.match(source, /eyebrow="Personalized feedback"/);
+  assert.match(source, /eyebrow: "Personalized feedback"/);
   assert.match(source, /what is secure/i);
   assert.match(source, /what remains unclear/i);
   assert.match(source, /what to try next/i);
   assert.match(source, /five agent roles/);
+  assert.match(source, /ProductEditorialLayout/);
 });
 
 test("School communicates personalized feedback with teacher governance", () => {

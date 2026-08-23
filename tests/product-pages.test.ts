@@ -8,6 +8,12 @@ const pages = [
   ["app/games/page.tsx", "flowst-games.png"],
 ] as const;
 
+test("the adaptation page shares the editorial structure without a product cover image", () => {
+  const source = readFileSync("app/how-flowst-adapts/page.tsx", "utf8");
+  assert.match(source, /ProductEditorialLayout/);
+  assert.doesNotMatch(source, /image=/);
+});
+
 test("product pages use the shared editorial structure and their own artwork", () => {
   for (const [pagePath, artwork] of pages) {
     const source = readFileSync(pagePath, "utf8");

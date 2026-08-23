@@ -1,4 +1,4 @@
-export function ProductHeroImage({ src, alt, label, product }: { src: string; alt: string; label: string; product: "school" | "home" | "games"; }) {
+export function ProductHeroImage({ src, alt, label, product }: { src: string; alt: string; label: string; product: "school" | "home" | "games" | "adaptation"; }) {
   return (
     <figure className="product-hero-art" data-product={product}>
       {/* eslint-disable-next-line @next/next/no-img-element */}

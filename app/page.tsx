@@ -37,7 +37,7 @@ const products = [
 
 const agents = [
   { name: "Miro", role: "Prepares the path", image: "/assets/mascots/miro/avatar.png" },
-  { name: "Sofia", role: "Builds clarity", image: "/assets/mascots/Sofia/avatar.png" },
+  { name: "Sofia", role: "Builds clarity", image: "/assets/mascots/sofia/avatar.png" },
   { name: "Amira", role: "Teaches through conversation", image: "/assets/mascots/amira/avatar.png" },
   { name: "Neo", role: "Makes ideas visual", image: "/assets/mascots/neo/avatar.png" },
   { name: "Kai", role: "Finds learning evidence", image: "/assets/mascots/kai/avatar.png" },

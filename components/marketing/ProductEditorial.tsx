@@ -16,14 +16,14 @@ export interface ProductEditorialChapter {
 }
 
 interface ProductEditorialLayoutProps {
-  product: "school" | "home" | "games";
+  product: "school" | "home" | "games" | "adaptation";
   productName: string;
   title: string;
   accent: string;
   intro: string;
-  image: string;
-  imageAlt: string;
-  imageLabel: string;
+  image?: string;
+  imageAlt?: string;
+  imageLabel?: string;
   railEyebrow: string;
   railTitle: string;
   chapters: readonly ProductEditorialChapter[];
@@ -46,9 +46,11 @@ export function ProductEditorialLayout({ product, productName, title, accent, in
         </nav>
       </section>
 
-      <section className="product-editorial-cover marketing-container" aria-label={`${productName} in practice`}>
-        <ProductHeroImage src={image} alt={imageAlt} label={imageLabel} product={product} />
-      </section>
+      {image ? (
+        <section className="product-editorial-cover marketing-container" aria-label={`${productName} in practice`}>
+          <ProductHeroImage src={image} alt={imageAlt ?? ""} label={imageLabel ?? productName} product={product} />
+        </section>
+      ) : null}
 
       <section className="product-editorial marketing-container" data-product={product} aria-labelledby={railTitleId}>
         <aside className="product-editorial__rail">
