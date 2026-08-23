@@ -1,1579 +1,2159 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Flowst Pre-Seed Pitch Deck</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Anybody:wdth,wght@120,400;120,600;125,700;125,800&display=swap"
-    rel="stylesheet">
-  <!-- Use html2pdf for client-side PDF generation -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
-  <style>
-    :root {
-      --font-heading: 'Unbounded', sans-serif;
-      --font-body: 'Albert Sans', sans-serif;
-      --bg-color: #f7f7f7;
-      --text-color: #06101c;
-      --accent-blue: #40a6ff;
-      --accent-purple: #9d78ff;
-      --card-bg: #FFFFFF;
-      --border-color: rgba(6, 16, 28, 0.08);
-      --slide-width: 1920px;
-      --slide-height: 1080px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: #f2f4f8;
-      font-family: var(--font-body);
-      color: var(--text-color);
-      overflow: auto;
-      min-height: 100vh;
-    }
-
-    /* Controls */
-    .controls {
-      position: relative;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 16px;
-      width: min(100%, 1920px);
-      margin: 24px auto;
-      background: rgba(255, 255, 255, 0.95);
-      padding: 12px 24px;
-      border-radius: 100px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      backdrop-filter: blur(10px);
-    }
-
-    /* Hide controls when using browser print/save (Ctrl+P) */
-    @media print {
-      .controls {
-        display: none !important;
-      }
-    }
-
-    /* Hide controls during PDF export mode */
-    .exporting-pdf .controls {
-      display: none !important;
-    }
-
-    .btn {
-      background: transparent;
-      border: none;
-      font-family: var(--font-heading);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-color);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 50px;
-      transition: background 0.2s;
-    }
-
-    .btn:hover {
-      background: rgba(64, 166, 255, 0.1);
-      color: var(--accent-blue);
-    }
-
-    .btn.primary {
-      background: var(--text-color);
-      color: white;
-    }
-
-    .btn.primary:hover {
-      background: var(--accent-blue);
-    }
-
-    .page-indicator {
-      display: flex;
-      align-items: center;
-      font-family: var(--font-heading);
-      font-size: 14px;
-      font-weight: 600;
-      padding: 0 16px;
-      border-left: 1px solid var(--border-color);
-      border-right: 1px solid var(--border-color);
-    }
-
-    /* Deck Container */
-    #deck-container {
-      position: relative;
-      width: 100%;
-      margin: 0 auto;
-      overflow: visible;
-      padding-inline: 24px;
-      padding-bottom: 80px;
-    }
-
-    /* When exporting, we override scaling so html2pdf captures exact dimensions */
-    .exporting-pdf body {
-      overflow: visible !important;
-      height: auto !important;
-      position: static !important;
-    }
-
-    .exporting-pdf #deck-container {
-      width: 1920px !important;
-      height: auto !important;
-      display: block !important;
-      overflow: visible !important;
-      position: static !important;
-    }
-
-    #presentation {
-      position: relative;
-      width: var(--slide-width);
-      height: auto;
-      background: var(--bg-color);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-      overflow: visible;
-      margin: 0 auto;
-      transform-origin: top center;
-    }
-
-    .exporting-pdf #presentation {
-      width: 1920px !important;
-      height: auto !important;
-      box-shadow: none !important;
-      transform: none !important;
-      zoom: 1 !important;
-      position: static !important;
-      overflow: visible !important;
-    }
-
-    .slide {
-      position: relative;
-      width: 1920px;
-      height: 1080px;
-      background: var(--bg-color);
-      padding: 100px 140px;
-      opacity: 1;
-      visibility: visible;
-      transform: none;
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 48px;
-    }
-
-    .slide.active {
-      outline: none;
-      outline-offset: 0;
-    }
-
-    /* For PDF export, unstack all slides and make them static blocks */
-    .exporting-pdf .slide {
-      position: relative !important;
-      width: 1920px !important;
-      height: 1080px !important;
-      opacity: 1 !important;
-      visibility: visible !important;
-      transform: none !important;
-      page-break-after: always !important;
-      break-after: page !important;
-      display: flex !important;
-    }
-
-    /* Typography */
-    h1,
-    h2,
-    h3,
-    h4 {
-      font-family: var(--font-heading);
-      font-weight: 600;
-      line-height: 1.1;
-    }
-
-    .slide-tag {
-      font-family: var(--font-heading);
-      font-size: 24px;
-      color: var(--accent-blue);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 24px;
-      display: inline-block;
-    }
-
-    .slide-title {
-      font-size: 72px;
-      margin-bottom: 60px;
-      color: var(--text-color);
-    }
-
-    p {
-      font-size: 32px;
-      line-height: 1.5;
-      margin-bottom: 32px;
-      color: #334155;
-    }
-
-    ul {
-      margin-left: 40px;
-      margin-bottom: 32px;
-    }
-
-    li {
-      font-size: 32px;
-      line-height: 1.5;
-      margin-bottom: 20px;
-      color: #334155;
-    }
-
-    .highlight {
-      color: var(--accent-blue);
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
-      background-clip: text;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Layouts */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      height: 100%;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 40px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 30px;
-    }
-
-    .flex-center {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      height: 100%;
-    }
-
-    /* Slide 20: founding team split layout */
-    #slide-20 {
-      position: relative;
-    }
-
-    #slide-20::before {
-      display: none;
-    }
-
-    #slide-20 .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      justify-content: flex-start;
-      margin-bottom: 24px;
-    }
-
-    #slide-20 .brand-mark {
-      margin-bottom: 0 !important;
-      width: 120px;
-      height: 120px;
-    }
-
-    #slide-20 .founder-list {
-      font-size: 22px;
-      line-height: 1.8;
-      color: #e2e8f0;
-      margin: 0;
-      padding-left: 20px;
-    }
-
-    #slide-20 .founder-list li {
-      margin-bottom: 16px;
-    }
-
-    #slide-20 .founder-card {
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      background: #ffffff;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
-      padding: 0;
-      overflow: hidden;
-      max-width: 640px;
-      width: 100%;
-      justify-self: end;
-      border-radius: 32px;
-    }
-
-    #slide-20 .founder-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    #slide-20 .grid-2 {
-      grid-template-columns: minmax(500px, 1.2fr) minmax(420px, 0.8fr);
-      align-items: start;
-    }
-
-    #slide-20 h1,
-    #slide-20 h3,
-    #slide-20 p,
-    #slide-20 li {
-      color: #0f172a !important;
-      -webkit-text-fill-color: #0f172a !important;
-    }
-
-    /* Components */
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      padding: 48px;
-      box-shadow: 0 10px 30px rgba(6, 16, 28, 0.05);
-    }
-
-    .image-placeholder {
-      width: 100%;
-      height: 100%;
-      background: #e2e8f0;
-      border-radius: 24px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: #94a3b8;
-      font-family: var(--font-heading);
-      font-size: 24px;
-      overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-    }
-
-    .image-placeholder img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .footer-number {
-      position: absolute;
-      bottom: 60px;
-      right: 140px;
-      font-family: var(--font-heading);
-      font-size: 24px;
-      font-weight: 600;
-      color: #94a3b8;
-    }
-
-    .footer-logo {
-      position: absolute;
-      bottom: 60px;
-      left: 140px;
-      font-family: var(--font-heading);
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--text-color);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .footer-logo::before {
-      content: '';
-      display: block;
-      width: 24px;
-      height: 24px;
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
-      border-radius: 6px;
-    }
-
-    /* Flowst polish pass */
-    :root {
-      --bg-color: #f4faff;
-      --text-color: #06101c;
-      --muted-text: #506176;
-      --accent-blue: #0787d8;
-      --accent-purple: #6f5cff;
-      --soft-blue: #dff4ff;
-      --card-bg: rgba(255, 255, 255, 0.9);
-      --border-color: rgba(6, 16, 28, 0.1);
-    }
-
-    body {
-      background:
-        radial-gradient(circle at 18% 12%, rgba(7, 135, 216, 0.2), transparent 34%),
-        radial-gradient(circle at 84% 90%, rgba(111, 92, 255, 0.16), transparent 32%),
-        #f2f4f7;
-    }
-
-    #presentation {
-      box-shadow: 0 28px 90px rgba(6, 16, 28, 0.24);
-    }
-
-    .slide {
-      background:
-        linear-gradient(135deg, rgba(249, 252, 253, 0.72), rgba(244, 250, 255, 0.9)),
-        radial-gradient(circle at 88% 12%, rgba(7, 135, 216, 0.16), transparent 25%),
-        radial-gradient(circle at 10% 88%, rgba(111, 92, 255, 0.1), transparent 24%),
-        var(--bg-color);
-    }
-
-    #presentation[contenteditable="true"]:focus {
-      outline: none;
-    }
-
-    #presentation[contenteditable="true"] .slide.active :is(h1, h2, h3, p, li, div):focus {
-      outline: 3px solid rgba(7, 135, 216, 0.28);
-      outline-offset: 6px;
-      border-radius: 12px;
-    }
-
-    .slide-tag {
-      letter-spacing: 1.6px;
-    }
-
-    .slide-title {
-      font-size: 68px;
-      letter-spacing: -1px;
-    }
-
-    p,
-    li {
-      color: var(--muted-text);
-    }
-
-    .card {
-      border-radius: 28px;
-      box-shadow: 0 18px 50px rgba(6, 16, 28, 0.08);
-      backdrop-filter: blur(18px);
-    }
-
-    .image-placeholder {
-      background: var(--soft-blue);
-      border-radius: 28px;
-      box-shadow: 0 24px 60px rgba(6, 16, 28, 0.12);
-    }
-
-    .footer-logo::before {
-      width: 28px;
-      height: 28px;
-      background-image: url('../assets/brand/flowst-mark-black.png');
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-color: transparent;
-      border-radius: 8px;
-    }
-
-    .brand-mark {
-      width: 104px;
-      height: 104px;
-      object-fit: contain;
-      margin-bottom: 40px;
-      filter: drop-shadow(0 18px 30px rgba(7, 135, 216, 0.16));
-    }
-
-    .deck-note {
-      color: var(--muted-text);
-      font-size: 22px;
-      margin: 0;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid rgba(7, 135, 216, 0.18);
-      border-radius: 999px;
-      color: var(--accent-blue);
-      background: rgba(223, 244, 255, 0.74);
-      font-size: 22px;
-      font-weight: 700;
-      padding: 12px 22px;
-      white-space: nowrap;
-    }
-
-    .controls {
-      border: 1px solid rgba(6, 16, 28, 0.08);
-    }
-
-    /* Source-deck alignment pass: closer to the uploaded Flowst PDF */
-    :root {
-      --font-heading: 'Anybody', 'Arial Black', sans-serif;
-      --font-body: 'Albert Sans', Arial, sans-serif;
-      --bg-color: #f6f3ec;
-      --text-color: #1d1d21;
-      --muted-text: #3f4148;
-      --accent-blue: #1d1d21;
-      --accent-purple: #1d1d21;
-      --soft-blue: #ece8df;
-      --card-bg: transparent;
-      --border-color: rgba(29, 29, 33, 0.28);
-    }
-
-    body {
-      background: #d8dce2 !important;
-    }
-
-    #presentation {
-      background: #f6f3ec !important;
-      box-shadow: 0 22px 70px rgba(29, 29, 33, 0.2) !important;
-    }
-
-    .slide {
-      background: #f6f3ec !important;
-      padding: 92px 124px !important;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    .slide-title,
-    .slide-tag,
-    .footer-logo,
-    .footer-number,
-    .page-indicator,
-    .btn {
-      font-family: var(--font-heading) !important;
-      color: #1d1d21 !important;
-    }
-
-    .slide-title {
-      font-size: 76px !important;
-      line-height: 1.05 !important;
-      letter-spacing: -1.5px !important;
-      margin-bottom: 54px !important;
-      max-width: 1500px;
-    }
-
-    .slide-tag {
-      font-size: 32px !important;
-      text-transform: none !important;
-      letter-spacing: -0.5px !important;
-      margin-bottom: 28px !important;
-    }
-
-    p,
-    li {
-      color: #3f4148 !important;
-      font-size: 31px !important;
-      line-height: 1.38 !important;
-    }
-
-    .highlight,
-    .gradient-text {
-      color: #1d1d21 !important;
-      background: none !important;
-      -webkit-text-fill-color: #1d1d21 !important;
-      text-decoration: underline;
-      text-decoration-thickness: 0.08em;
-      text-underline-offset: 0.12em;
-    }
-
-    .card {
-      background: transparent !important;
-      border: 2px solid rgba(29, 29, 33, 0.28) !important;
-      border-radius: 30px !important;
-      box-shadow: none !important;
-      backdrop-filter: none !important;
-    }
-
-    .image-placeholder {
-      background: transparent !important;
-      border: 2px solid rgba(29, 29, 33, 0.18) !important;
-      border-radius: 30px !important;
-      box-shadow: none !important;
-    }
-
-    .image-placeholder img {
-      border-radius: 24px !important;
-    }
-
-    .footer-logo,
-    .footer-number {
-      bottom: 48px !important;
-      color: rgba(29, 29, 33, 0.56) !important;
-    }
-
-    .footer-logo {
-      left: 124px !important;
-      font-size: 22px !important;
-      letter-spacing: 0.08em !important;
-    }
-
-    .footer-number {
-      right: 124px !important;
-      font-size: 22px !important;
-    }
-
-    .brand-mark {
-      width: 130px !important;
-      height: 130px !important;
-      filter: none !important;
-    }
-
-    .controls {
-      background: rgba(246, 243, 236, 0.94) !important;
-      border: 1px solid rgba(29, 29, 33, 0.16) !important;
-      box-shadow: 0 12px 40px rgba(29, 29, 33, 0.13) !important;
-    }
-
-    .btn.primary {
-      background: #1d1d21 !important;
-      color: #f6f3ec !important;
-    }
-
-    .grid-3 .card,
-    .grid-4 .card {
-      padding: 34px !important;
-    }
-
-    #slide-1 h1 {
-      font-size: 116px !important;
-      letter-spacing: -3px !important;
-    }
-
-    #slide-1 p {
-      font-family: var(--font-heading) !important;
-      text-transform: uppercase !important;
-      letter-spacing: 0.16em !important;
-      color: #1d1d21 !important;
-      font-size: 24px !important;
-      max-width: 1180px !important;
-    }
-
-    #slide-3 h1,
-    #slide-18 h1 {
-      font-size: 82px !important;
-      line-height: 1.08 !important;
-    }
-
-    #slide-14 li {
-      font-size: 22px !important;
-      line-height: 1.45 !important;
-    }
-
-    #slide-14 p {
-      font-size: 19px !important;
-      line-height: 1.5 !important;
-    }
-
-    #slide-15 .slide-title {
-      font-size: 82px !important;
-      line-height: 1.1 !important;
-
-    }
-
-    #slide-15 h3 {
-      font-size: 22px !important;
-      line-height: 1.3 !important;
-    
-    }
-
-    #slide-15 p {
-      font-size: 18px !important;
-      line-height: 1.35 !important;
-      
-    }
-
-    @media (max-width: 900px) {
-      #deck-container {
-        padding-inline: 10px !important;
-        padding-bottom: 28px !important;
-      }
-
-      #presentation {
-        width: 100% !important;
-        max-width: 100% !important;
-        box-shadow: 0 10px 30px rgba(29, 29, 33, 0.14) !important;
-      }
-
-      .slide {
-        width: 100% !important;
-        height: auto !important;
-        min-height: 0 !important;
-        padding: 28px 18px 78px !important;
-        margin-bottom: 18px !important;
-      }
-
-      .slide-tag {
-        font-size: 16px !important;
-        margin-bottom: 10px !important;
-        letter-spacing: 0 !important;
-      }
-
-      .slide-title,
-      #slide-15 .slide-title,
-      #slide-1 h1,
-      #slide-3 h1,
-      #slide-18 h1 {
-        font-size: 34px !important;
-        line-height: 1.16 !important;
-        letter-spacing: -0.4px !important;
-        margin-bottom: 18px !important;
-      }
-
-      .slide h3 {
-        font-size: 18px !important;
-        line-height: 1.3 !important;
-      }
-
-      p,
-      li,
-      #slide-14 p,
-      #slide-14 li,
-      #slide-15 p,
-      #slide-15 h3,
-      #slide-1 p {
-        font-size: 14px !important;
-        line-height: 1.45 !important;
-      }
-
-      #slide-1 p {
-        text-transform: none !important;
-        letter-spacing: 0.02em !important;
-      }
-
-      ul {
-        margin-left: 20px !important;
-        margin-bottom: 14px !important;
-      }
-
-      .grid-2,
-      .grid-3,
-      .grid-4,
-      #slide-20 .grid-2 {
-        grid-template-columns: 1fr !important;
-        gap: 16px !important;
-        height: auto !important;
-      }
-
-      .flex-center {
-        height: auto !important;
-      }
-
-      .card,
-      .grid-3 .card,
-      .grid-4 .card {
-        padding: 16px !important;
-        border-radius: 18px !important;
-      }
-
-      .image-placeholder {
-        height: auto !important;
-        min-height: 180px;
-        border-radius: 18px !important;
-      }
-
-      .image-placeholder img {
-        border-radius: 14px !important;
-      }
-
-      .brand-mark {
-        width: 72px !important;
-        height: 72px !important;
-        margin-bottom: 18px !important;
-      }
-
-      .footer-logo,
-      .footer-number {
-        position: static !important;
-        left: auto !important;
-        right: auto !important;
-        bottom: auto !important;
-        margin-top: 12px !important;
-        font-size: 14px !important;
-      }
-
-      .footer-logo {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .footer-logo::before {
-        width: 16px !important;
-        height: 16px !important;
-      }
-    }
-  </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f4f8fd">
+    <title>Flowst , Investor Pitch</title>
+    <meta name="description"
+        content="Flowst is an AI-powered learning-support layer for anywhere learning is being done.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --canvas: #f4f8fd;
+            --paper: #fff;
+            --ink: #0d1117;
+            --muted: #4f5b69;
+            --soft: #768393;
+            --line: rgba(13, 17, 23, .14);
+            --blue: #315f88;
+            --pale: #e8f1fb;
+            --mint: #d9eee7;
+            --amber: #f2d599;
+            --display: "Unbounded", system-ui, sans-serif;
+            --body: "Albert Sans", system-ui, sans-serif
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            padding: 32px 0 96px;
+            overflow-x: hidden;
+            color: var(--ink);
+            background: radial-gradient(circle at 12% 0%, #dcecff, transparent 28rem), var(--canvas);
+            font-family: var(--body);
+            -webkit-font-smoothing: antialiased
+        }
+
+        button,
+        a {
+            font: inherit
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 4px solid #2d7eea;
+            outline-offset: 4px
+        }
+
+        .deck-shell,
+        .presentation {
+            width: 1920px
+        }
+
+        .deck-shell {
+            margin: auto;
+            transform-origin: top center
+        }
+
+        .presentation {
+            display: grid;
+            gap: 48px
+        }
+
+        .slide {
+            position: relative;
+            width: 1920px;
+            height: 1080px;
+            padding: 82px 104px 72px;
+            overflow: hidden;
+            isolation: isolate;
+            border: 1px solid rgba(255, 255, 255, .9);
+            border-radius: 42px;
+            background: var(--paper);
+            box-shadow: 0 34px 90px rgba(45, 64, 101, .13), inset 0 1px #fff
+        }
+
+        .slide:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background: linear-gradient(140deg, rgba(232, 241, 251, .65), transparent 44%)
+        }
+
+        .dark {
+            color: #fff;
+            background: #101720;
+            border-color: rgba(255, 255, 255, .08)
+        }
+
+        .dark:after {
+            background: radial-gradient(circle at 82% 14%, rgba(49, 95, 136, .52), transparent 38rem)
+        }
+
+        .blue {
+            background: #eaf2fb
+        }
+
+        .warm {
+            background: #fffaf0
+        }
+
+        .head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px
+        }
+
+        .label,
+        .index {
+            color: var(--blue);
+            font: 600 18px/1 var(--display);
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+
+        .dark .label,
+        .dark .index {
+            color: #bdd9f2
+        }
+
+        .title {
+            max-width: 1560px;
+            margin: 40px 0 0;
+            font: 600 68px/1.06 var(--display);
+            letter-spacing: -.045em;
+            text-wrap: balance
+        }
+
+        .title.compact {
+            font-size: 58px
+        }
+
+        .footer {
+            position: absolute;
+            left: 104px;
+            right: 104px;
+            bottom: 32px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 28px;
+            color: var(--soft);
+            font-size: 16px
+        }
+
+        .footer strong {
+            flex: 0 0 auto;
+            color: var(--ink);
+            font: 600 16px/1 var(--display)
+        }
+
+        .dark .footer {
+            color: rgba(255, 255, 255, .5)
+        }
+
+        .dark .footer strong {
+            color: #fff
+        }
+
+        .source {
+            max-width: 1480px;
+            line-height: 1.35
+        }
+
+        .source a {
+            color: inherit;
+            text-decoration-color: currentColor;
+            text-underline-offset: 3px
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            font: 600 24px/1 var(--display)
+        }
+
+        .brand img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain
+        }
+
+        .cover {
+            display: grid;
+            grid-template-rows: auto 1fr auto
+        }
+
+        .cover:before {
+            content: "";
+            position: absolute;
+            width: 720px;
+            height: 720px;
+            right: -180px;
+            top: -220px;
+            z-index: -1;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--mint), #dcecff 54%, transparent 72%)
+        }
+
+        .cover-copy {
+            align-self: center;
+            max-width: 1640px;
+            margin-top: -14px
+        }
+
+        .cover h1 {
+            max-width: 1580px;
+            margin: 0;
+            font: 600 91px/1.03 var(--display);
+            letter-spacing: -.055em;
+            text-wrap: balance
+        }
+
+        .definition {
+            max-width: 1430px;
+            margin: 36px 0 0;
+            font-size: 32px;
+            line-height: 1.43
+        }
+
+        .definition strong {
+            color: var(--blue)
+        }
+
+        .cover-bottom {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            margin-top: 38px
+        }
+
+        .territory {
+            font: 600 18px/1 var(--display);
+            color: var(--blue);
+            letter-spacing: .05em;
+            text-transform: uppercase
+        }
+
+        .outcomes {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            color: var(--muted);
+            font-size: 22px
+        }
+
+        .outcomes:before {
+            content: "";
+            width: 76px;
+            height: 2px;
+            background: var(--blue)
+        }
+
+        .problem-layout {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 110px;
+            align-items: end;
+            margin-top: 52px
+        }
+
+        .problem-thesis {
+            padding-bottom: 15px
+        }
+
+        .problem-thesis strong {
+            display: block;
+            max-width: 620px;
+            font: 600 49px/1.15 var(--display);
+            letter-spacing: -.035em
+        }
+
+        .problem-thesis p {
+            max-width: 610px;
+            margin: 25px 0 0;
+            color: var(--muted);
+            font-size: 26px;
+            line-height: 1.5
+        }
+
+        .problem-lines {
+            border-top: 1px solid var(--line)
+        }
+
+        .problem-line {
+            display: grid;
+            grid-template-columns: 62px 1fr;
+            gap: 24px;
+            align-items: start;
+            padding: 19px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .problem-line b {
+            padding-top: 5px;
+            color: var(--blue);
+            font: 600 16px/1 var(--display)
+        }
+
+        .problem-line strong {
+            display: block;
+            font: 600 23px/1.25 var(--display)
+        }
+
+        .problem-line span {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 19px;
+            line-height: 1.36
+        }
+
+        .timing-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 90px;
+            align-items: stretch;
+            margin-top: 54px
+        }
+
+        .timing-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 480px;
+            padding: 38px 40px;
+            border-block: 1px solid rgba(255, 255, 255, .22)
+        }
+
+        .timing-side:first-child {
+            padding-left: 0
+        }
+
+        .timing-side:last-child {
+            border-left: 1px solid rgba(255, 255, 255, .22)
+        }
+
+        .timing-side small {
+            color: #bdd9f2;
+            font: 600 16px/1 var(--display);
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+
+        .timing-side strong {
+            display: block;
+            margin-top: 24px;
+            font: 600 39px/1.2 var(--display);
+            letter-spacing: -.025em
+        }
+
+        .timing-side p {
+            margin: 25px 0 0;
+            color: rgba(255, 255, 255, .68);
+            font-size: 23px;
+            line-height: 1.5
+        }
+
+        .evidence-chain {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            margin-top: 34px;
+            color: #d8e8f5;
+            font-size: 20px
+        }
+
+        .evidence-chain span {
+            display: flex;
+            align-items: center;
+            gap: 20px
+        }
+
+        .evidence-chain span:not(:last-child):after {
+            content: "→";
+            color: #7eb0d8
+        }
+
+        .cultural {
+            margin-top: 28px;
+            padding-left: 24px;
+            border-left: 3px solid var(--amber);
+            color: rgba(255, 255, 255, .62);
+            font-size: 17px;
+            line-height: 1.42
+        }
+
+        .loop {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 22px;
+            margin-top: 52px;
+            padding-top: 34px;
+            border-top: 2px solid var(--blue)
+        }
+
+        .loop-step {
+            position: relative;
+            padding: 24px 18px 0 0
+        }
+
+        .loop-step:before {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: 0;
+            top: -43px;
+            border: 5px solid #fff;
+            border-radius: 50%;
+            background: var(--blue);
+            box-shadow: 0 0 0 1px var(--blue)
+        }
+
+        .loop-step b {
+            display: block;
+            color: var(--blue);
+            font: 600 15px/1 var(--display)
+        }
+
+        .loop-step strong {
+            display: block;
+            margin-top: 14px;
+            font: 600 22px/1.24 var(--display)
+        }
+
+        .loop-step p {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.36
+        }
+
+        .product-rail {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1.22fr;
+            margin-top: 54px;
+            border-block: 1px solid var(--line)
+        }
+
+        .product-node {
+            padding: 23px 28px;
+            border-right: 1px solid var(--line)
+        }
+
+        .product-node:first-child {
+            padding-left: 0
+        }
+
+        .product-node:last-child {
+            padding-right: 0;
+            border: 0
+        }
+
+        .product-node small {
+            color: var(--soft);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: .06em
+        }
+
+        .product-node strong {
+            display: block;
+            margin-top: 7px;
+            font: 600 22px/1.2 var(--display)
+        }
+
+        .product-node span {
+            display: block;
+            margin-top: 20px;
+            color: var(--muted);
+            font-size: 17px
+        }
+
+        .product-node.future strong {
+            color: var(--blue)
+        }
+
+        .integration-bridge {
+            margin-top: 20px;
+            color: var(--blue);
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center
+        }
+
+        .integration-bridge:before,
+        .integration-bridge:after {
+            content: "";
+            display: inline-block;
+            width: 120px;
+            height: 1px;
+            margin: 0 18px 5px;
+            background: var(--blue)
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 42px
+        }
+
+        .product {
+            display: grid;
+            grid-template-rows: 220px auto;
+            min-width: 0
+        }
+
+        .product figure {
+            position: relative;
+            margin: 0;
+            overflow: hidden;
+            border-radius: 28px;
+            background: var(--pale)
+        }
+
+        .product img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover
+        }
+
+        .product-copy {
+            padding: 22px 4px 0
+        }
+
+        .product-copy h3 {
+            margin: 0;
+            font: 600 25px/1.18 var(--display)
+        }
+
+        .product-copy .audience {
+            display: block;
+            margin-top: 8px;
+            color: var(--blue);
+            font-size: 17px;
+            font-weight: 700
+        }
+
+        .product-copy p {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.4
+        }
+
+        .product-copy .price {
+            display: block;
+            margin-top: 13px;
+            font: 600 21px/1 var(--display)
+        }
+
+        .community-row {
+            display: grid;
+            grid-template-columns: 260px 1fr 470px;
+            gap: 34px;
+            align-items: center;
+            margin-top: 30px;
+            padding: 23px 0;
+            border-block: 1px solid var(--line)
+        }
+
+        .community-row h3 {
+            margin: 0;
+            color: var(--blue);
+            font: 600 23px/1.2 var(--display)
+        }
+
+        .community-row h3 small {
+            font-size: 13px
+        }
+
+        .community-row p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.38
+        }
+
+        .community-row strong {
+            font: 600 18px/1.35 var(--display)
+        }
+
+        .revenue-layout {
+            display: grid;
+            grid-template-columns: .68fr 1.32fr;
+            gap: 90px;
+            align-items: end;
+            margin-top: 50px
+        }
+
+        .margin-anchor {
+            padding: 40px 42px;
+            border-radius: 32px;
+            background: var(--blue);
+            color: #fff
+        }
+
+        .margin-anchor span {
+            color: #d8e8f5;
+            font-size: 19px;
+            font-weight: 600
+        }
+
+        .margin-anchor strong {
+            display: block;
+            margin-top: 12px;
+            font: 600 102px/.95 var(--display);
+            letter-spacing: -.065em
+        }
+
+        .margin-anchor p {
+            margin: 18px 0 0;
+            color: rgba(255, 255, 255, .76);
+            font-size: 20px;
+            line-height: 1.42
+        }
+
+        .equation {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, .28);
+            font: 600 21px/1.3 var(--display)
+        }
+
+        .streams {
+            border-top: 1px solid var(--line)
+        }
+
+        .stream {
+            display: grid;
+            grid-template-columns: 58px 270px 1fr;
+            gap: 22px;
+            align-items: start;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .stream b {
+            padding-top: 4px;
+            color: var(--blue);
+            font: 600 15px/1 var(--display)
+        }
+
+        .stream strong {
+            font: 600 21px/1.26 var(--display)
+        }
+
+        .stream span {
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.4
+        }
+
+        .reach-note {
+            margin-top: 23px;
+            color: var(--blue);
+            font: 600 20px/1.4 var(--display)
+        }
+
+        .market-layout {
+            display: grid;
+            grid-template-columns: .83fr 1.17fr;
+            gap: 94px;
+            align-items: end;
+            margin-top: 48px
+        }
+
+        .forecast-anchor {
+            padding: 42px;
+            border-radius: 34px;
+            background: var(--ink);
+            color: #fff
+        }
+
+        .forecast-anchor small {
+            color: #bdd9f2;
+            font-size: 17px;
+            font-weight: 700;
+            text-transform: uppercase
+        }
+
+        .forecast-years {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 34px
+        }
+
+        .forecast-year {
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, .22)
+        }
+
+        .forecast-year span {
+            color: rgba(255, 255, 255, .58);
+            font-size: 16px
+        }
+
+        .forecast-year strong {
+            display: block;
+            margin-top: 9px;
+            font: 600 39px/1 var(--display)
+        }
+
+        .forecast-anchor p {
+            margin: 30px 0 0;
+            color: rgba(255, 255, 255, .67);
+            font-size: 19px;
+            line-height: 1.45
+        }
+
+        .scenarios {
+            border-top: 1px solid var(--line)
+        }
+
+        .scenario {
+            display: grid;
+            grid-template-columns: 160px 1fr 170px;
+            gap: 22px;
+            align-items: center;
+            padding: 17px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .scenario b {
+            color: var(--blue);
+            font: 600 16px/1 var(--display)
+        }
+
+        .scenario span {
+            color: var(--muted);
+            font-size: 18px
+        }
+
+        .scenario strong {
+            text-align: right;
+            font: 600 26px/1 var(--display)
+        }
+
+        .scenario.future b,
+        .scenario.future strong {
+            color: #76631f
+        }
+
+        .market-note {
+            margin-top: 19px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.38
+        }
+
+        .architecture {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            margin-top: 42px;
+            border-block: 1px solid rgba(255, 255, 255, .22)
+        }
+
+        .arch-step {
+            position: relative;
+            padding: 22px 26px;
+            border-right: 1px solid rgba(255, 255, 255, .18)
+        }
+
+        .arch-step:last-child {
+            border: 0
+        }
+
+        .arch-step small {
+            color: #bdd9f2;
+            font: 600 13px/1 var(--display)
+        }
+
+        .arch-step strong {
+            display: block;
+            margin-top: 10px;
+            font: 600 19px/1.26 var(--display)
+        }
+
+        .arch-step:not(:last-child):after {
+            content: "→";
+            position: absolute;
+            right: -9px;
+            top: 48%;
+            z-index: 2;
+            color: #86b7dc;
+            font-size: 21px
+        }
+
+        .defence {
+            display: grid;
+            grid-template-columns: 1.18fr .82fr;
+            gap: 78px;
+            margin-top: 38px
+        }
+
+        .comparison {
+            border-top: 1px solid rgba(255, 255, 255, .2)
+        }
+
+        .compare-row {
+            display: grid;
+            grid-template-columns: 300px 1fr 1fr;
+            gap: 24px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .18)
+        }
+
+        .compare-row b {
+            color: #bdd9f2;
+            font: 600 14px/1.3 var(--display);
+            text-transform: uppercase
+        }
+
+        .compare-row span {
+            color: rgba(255, 255, 255, .56);
+            font-size: 17px
+        }
+
+        .compare-row strong {
+            font-size: 18px
+        }
+
+        .agent-system {
+            display: grid;
+            grid-template-rows: auto auto 1fr
+        }
+
+        .agent-system h3 {
+            margin: 0;
+            font: 600 25px/1.25 var(--display)
+        }
+
+        .agent-system p {
+            margin: 14px 0 0;
+            color: rgba(255, 255, 255, .63);
+            font-size: 18px;
+            line-height: 1.44
+        }
+
+        .orbit {
+            display: flex;
+            gap: 15px;
+            margin-top: 23px
+        }
+
+        .orbit figure {
+            flex: 1;
+            margin: 0;
+            text-align: center
+        }
+
+        .orbit img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, .3)
+        }
+
+        .orbit figcaption {
+            margin-top: 6px;
+            color: rgba(255, 255, 255, .66);
+            font-size: 13px
+        }
+
+        .implementation {
+            align-self: end;
+            margin: 22px 0 0;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, .18);
+            color: #d8e8f5 !important;
+            font-size: 15px !important
+        }
+
+        .moat {
+            margin-top: 20px;
+            color: #bdd9f2;
+            font: 600 19px/1.4 var(--display)
+        }
+
+        .sequence {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            margin-top: 42px;
+            border-top: 2px solid var(--blue)
+        }
+
+        .stage {
+            position: relative;
+            padding: 28px 30px 0 0
+        }
+
+        .stage:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: -11px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--blue);
+            box-shadow: 0 0 0 5px var(--paper)
+        }
+
+        .stage:not(:last-child):after {
+            content: "→";
+            position: absolute;
+            right: 22px;
+            top: 23px;
+            color: var(--blue);
+            font-size: 26px
+        }
+
+        .stage b {
+            color: var(--blue);
+            font: 600 14px/1 var(--display)
+        }
+
+        .stage strong {
+            display: block;
+            margin-top: 12px;
+            max-width: 310px;
+            font: 600 20px/1.27 var(--display)
+        }
+
+        .stage p {
+            max-width: 340px;
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.38
+        }
+
+        .traction-proof {
+            display: flex;
+            gap: 22px;
+            margin-top: 25px;
+            color: var(--blue);
+            font-weight: 700;
+            font-size: 17px
+        }
+
+        .traction-proof span:not(:last-child):after {
+            content: "·";
+            margin-left: 22px;
+            color: var(--soft)
+        }
+
+        .risks {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 36px;
+            padding-top: 26px;
+            border-top: 1px solid var(--line)
+        }
+
+        .risk b {
+            color: var(--blue);
+            font: 600 14px/1 var(--display);
+            text-transform: uppercase
+        }
+
+        .risk strong {
+            display: block;
+            margin-top: 11px;
+            font: 600 19px/1.25 var(--display)
+        }
+
+        .risk p {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.38
+        }
+
+        .close-layout {
+            display: grid;
+            grid-template-columns: .62fr 1.38fr;
+            gap: 80px;
+            align-items: stretch;
+            margin-top: 40px
+        }
+
+        .founder-mini {
+            display: grid;
+            grid-template-rows: 330px auto;
+            min-width: 0
+        }
+
+        .portrait {
+            margin: 0;
+            overflow: hidden;
+            border-radius: 30px;
+            background: #dcecff
+        }
+
+        .portrait img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center 24%
+        }
+
+        .founder-copy {
+            padding-top: 22px
+        }
+
+        .founder-copy h3 {
+            margin: 0;
+            font: 600 28px/1.18 var(--display)
+        }
+
+        .founder-copy .role {
+            margin: 8px 0 0;
+            color: #bdd9f2;
+            font-size: 18px;
+            font-weight: 700
+        }
+
+        .founder-copy p {
+            margin: 14px 0 0;
+            color: rgba(255, 255, 255, .64);
+            font-size: 17px;
+            line-height: 1.43
+        }
+
+        .ask-area {
+            align-self: center
+        }
+
+        .ask-top {
+            display: grid;
+            grid-template-columns: .88fr 1.12fr;
+            gap: 48px;
+            align-items: end
+        }
+
+        .ask-number span {
+            color: #bdd9f2;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase
+        }
+
+        .ask-number strong {
+            display: block;
+            margin-top: 15px;
+            font: 600 112px/.95 var(--display);
+            letter-spacing: -.07em
+        }
+
+        .ask-number p {
+            margin: 20px 0 0;
+            color: rgba(255, 255, 255, .66);
+            font-size: 20px;
+            line-height: 1.43
+        }
+
+        .tranches {
+            border-top: 1px solid rgba(255, 255, 255, .22)
+        }
+
+        .tranche {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 24px;
+            padding: 23px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .22)
+        }
+
+        .tranche b {
+            color: #bdd9f2;
+            font: 600 23px/1 var(--display)
+        }
+
+        .tranche strong {
+            display: block;
+            font: 600 20px/1.25 var(--display)
+        }
+
+        .tranche p {
+            margin: 7px 0 0;
+            color: rgba(255, 255, 255, .6);
+            font-size: 16px;
+            line-height: 1.38
+        }
+
+        .action {
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            margin-top: 30px;
+            padding: 17px 24px;
+            border-radius: 15px;
+            background: #fff;
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700
+        }
+
+        .action span {
+            color: var(--blue)
+        }
+
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            border: 1px solid rgba(255, 255, 255, .65);
+            border-radius: 18px;
+            background: rgba(16, 23, 32, .92);
+            box-shadow: 0 20px 55px rgba(13, 15, 20, .2);
+            backdrop-filter: blur(18px)
+        }
+
+        .controls button {
+            min-height: 42px;
+            border: 0;
+            border-radius: 12px;
+            padding: 0 14px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, .1);
+            color: #fff;
+            font-weight: 700
+        }
+
+        .controls .download {
+            background: #fff;
+            color: var(--ink)
+        }
+
+        .indicator {
+            min-width: 76px;
+            color: rgba(255, 255, 255, .78);
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700
+        }
+
+        @media(max-width:900px) {
+            body {
+                padding: 10px 10px 92px
+            }
+
+            .deck-shell,
+            .presentation {
+                width: 100%;
+                transform: none !important;
+                zoom: 1 !important
+            }
+
+            .presentation {
+                gap: 12px
+            }
+
+            .slide {
+                width: 100%;
+                height: auto;
+                min-height: 0;
+                padding: 66px 24px 70px;
+                border-radius: 24px
+            }
+
+            .label,
+            .index {
+                font-size: 11px
+            }
+
+            .title,
+            .title.compact {
+                margin-top: 24px;
+                font-size: clamp(33px, 9.8vw, 50px)
+            }
+
+            .footer {
+                left: 24px;
+                right: 24px;
+                bottom: 22px;
+                gap: 16px;
+                font-size: 10px
+            }
+
+            .footer strong {
+                font-size: 10px
+            }
+
+            .source {
+                max-width: 78%
+            }
+
+            .cover {
+                min-height: 710px
+            }
+
+            .cover-copy {
+                margin-top: 64px;
+                align-self: start
+            }
+
+            .cover h1 {
+                font-size: clamp(41px, 12vw, 62px)
+            }
+
+            .definition {
+                margin-top: 28px;
+                font-size: 21px
+            }
+
+            .cover-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 18px;
+                margin-top: 28px
+            }
+
+            .territory {
+                font-size: 13px
+            }
+
+            .outcomes {
+                align-items: flex-start;
+                font-size: 16px
+            }
+
+            .outcomes:before {
+                width: 38px;
+                margin-top: 10px
+            }
+
+            .problem-layout,
+            .timing-layout,
+            .revenue-layout,
+            .market-layout,
+            .defence,
+            .close-layout,
+            .ask-top {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                margin-top: 32px
+            }
+
+            .problem-thesis strong {
+                font-size: 30px
+            }
+
+            .problem-thesis p {
+                font-size: 18px
+            }
+
+            .problem-line {
+                grid-template-columns: 40px 1fr;
+                gap: 12px;
+                padding: 16px 0
+            }
+
+            .problem-line strong {
+                font-size: 18px
+            }
+
+            .problem-line span {
+                font-size: 15px
+            }
+
+            .timing-side {
+                min-height: 0;
+                padding: 26px 0
+            }
+
+            .timing-side:last-child {
+                padding-left: 0;
+                border-left: 0
+            }
+
+            .timing-side strong {
+                font-size: 26px
+            }
+
+            .timing-side p {
+                font-size: 17px
+            }
+
+            .evidence-chain {
+                font-size: 15px
+            }
+
+            .cultural {
+                font-size: 14px
+            }
+
+            .loop {
+                grid-template-columns: 1fr;
+                margin-top: 50px;
+                padding: 0 0 0 22px;
+                border-top: 0;
+                border-left: 2px solid var(--blue)
+            }
+
+            .loop-step {
+                padding: 0 0 24px 22px
+            }
+
+            .loop-step:before {
+                left: -31px;
+                top: 3px
+            }
+
+            .loop-step strong {
+                font-size: 19px
+            }
+
+            .loop-step p {
+                font-size: 15px
+            }
+
+            .product-rail {
+                grid-template-columns: 1fr 1fr;
+                margin-top: 16px
+            }
+
+            .product-node,
+            .product-node:first-child,
+            .product-node:last-child {
+                padding: 17px 12px;
+                border-right: 0;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .product-node:nth-child(odd) {
+                padding-left: 0;
+                border-right: 1px solid var(--line)
+            }
+
+            .product-node strong {
+                font-size: 17px
+            }
+
+            .product-node span {
+                font-size: 14px
+            }
+
+            .integration-bridge {
+                font-size: 14px
+            }
+
+            .integration-bridge:before,
+            .integration-bridge:after {
+                width: 28px;
+                margin-inline: 8px
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                margin-top: 28px
+            }
+
+            .product {
+                grid-template-columns: 140px 1fr;
+                grid-template-rows: auto;
+                gap: 18px
+            }
+
+            .product figure {
+                min-height: 170px
+            }
+
+            .product-copy {
+                padding: 4px 0
+            }
+
+            .product-copy h3 {
+                font-size: 20px
+            }
+
+            .product-copy p,
+            .product-copy .audience {
+                font-size: 14px
+            }
+
+            .product-copy .price {
+                font-size: 17px
+            }
+
+            .community-row {
+                grid-template-columns: 1fr;
+                gap: 10px
+            }
+
+            .community-row h3 {
+                font-size: 19px
+            }
+
+            .community-row p,
+            .community-row strong {
+                font-size: 15px
+            }
+
+            .margin-anchor {
+                padding: 28px
+            }
+
+            .margin-anchor strong {
+                font-size: 74px
+            }
+
+            .margin-anchor p {
+                font-size: 16px
+            }
+
+            .equation {
+                font-size: 16px
+            }
+
+            .stream {
+                grid-template-columns: 38px 1fr;
+                gap: 10px
+            }
+
+            .stream span {
+                grid-column: 2;
+                font-size: 15px
+            }
+
+            .stream strong {
+                font-size: 18px
+            }
+
+            .reach-note {
+                font-size: 16px
+            }
+
+            .forecast-anchor {
+                padding: 28px
+            }
+
+            .forecast-years {
+                gap: 12px
+            }
+
+            .forecast-year strong {
+                font-size: 28px
+            }
+
+            .forecast-anchor p {
+                font-size: 15px
+            }
+
+            .scenario {
+                grid-template-columns: 74px 1fr auto;
+                gap: 10px
+            }
+
+            .scenario b {
+                font-size: 11px
+            }
+
+            .scenario span {
+                font-size: 14px
+            }
+
+            .scenario strong {
+                font-size: 20px
+            }
+
+            .architecture {
+                grid-template-columns: 1fr
+            }
+
+            .arch-step {
+                padding: 16px 0;
+                border-right: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, .17)
+            }
+
+            .arch-step:not(:last-child):after {
+                content: "↓";
+                right: 6px;
+                top: auto;
+                bottom: -12px
+            }
+
+            .compare-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px
+            }
+
+            .compare-row b {
+                grid-column: 1/-1
+            }
+
+            .compare-row span,
+            .compare-row strong {
+                font-size: 14px
+            }
+
+            .agent-system h3 {
+                font-size: 21px
+            }
+
+            .agent-system p {
+                font-size: 15px
+            }
+
+            .orbit {
+                flex-wrap: wrap
+            }
+
+            .orbit figure {
+                min-width: 28%
+            }
+
+            .sequence {
+                grid-template-columns: 1fr;
+                margin-top: 38px;
+                padding-left: 20px;
+                border-top: 0;
+                border-left: 2px solid var(--blue)
+            }
+
+            .stage {
+                padding: 0 0 24px 22px
+            }
+
+            .stage:before {
+                left: -30px;
+                top: 2px
+            }
+
+            .stage:not(:last-child):after {
+                display: none
+            }
+
+            .stage strong {
+                font-size: 18px
+            }
+
+            .stage p {
+                font-size: 14px
+            }
+
+            .traction-proof {
+                flex-wrap: wrap;
+                font-size: 14px
+            }
+
+            .risks {
+                grid-template-columns: 1fr;
+                gap: 24px
+            }
+
+            .risk strong {
+                font-size: 17px
+            }
+
+            .risk p {
+                font-size: 14px
+            }
+
+            .founder-mini {
+                grid-template-columns: 140px 1fr;
+                grid-template-rows: auto;
+                gap: 20px
+            }
+
+            .portrait {
+                min-height: 220px
+            }
+
+            .founder-copy {
+                padding-top: 0
+            }
+
+            .founder-copy h3 {
+                font-size: 21px
+            }
+
+            .founder-copy .role,
+            .founder-copy p {
+                font-size: 14px
+            }
+
+            .ask-number strong {
+                font-size: 80px
+            }
+
+            .ask-number p {
+                font-size: 17px
+            }
+
+            .tranche {
+                grid-template-columns: 82px 1fr;
+                gap: 15px
+            }
+
+            .tranche b,
+            .tranche strong {
+                font-size: 18px
+            }
+
+            .tranche p {
+                font-size: 14px
+            }
+
+            .action {
+                font-size: 15px
+            }
+
+            .controls {
+                position: static;
+                margin: 0 0 10px;
+                justify-content: center
+            }
+
+            .controls .download {
+                margin-left: auto
+            }
+        }
+
+        @media(max-width:520px) {
+            .product {
+                grid-template-columns: 1fr
+            }
+
+            .product figure {
+                height: 210px
+            }
+
+            .product-rail {
+                grid-template-columns: 1fr
+            }
+
+            .product-node:nth-child(odd) {
+                border-right: 0
+            }
+
+            .scenario {
+                grid-template-columns: 1fr;
+                gap: 6px
+            }
+
+            .scenario span,
+            .scenario strong {
+                grid-column: 1;
+                text-align: left
+            }
+
+            .forecast-years {
+                grid-template-columns: 1fr
+            }
+
+            .founder-mini {
+                grid-template-columns: 1fr
+            }
+
+            .portrait {
+                height: 300px
+            }
+
+            .action {
+                width: 100%;
+                justify-content: center;
+                text-align: center
+            }
+        }
+
+        @media print {
+            @page {
+                size: 16in 9in;
+                margin: 0
+            }
+
+            body {
+                padding: 0;
+                background: #fff
+            }
+
+            .controls {
+                display: none !important
+            }
+
+            .deck-shell,
+            .presentation {
+                width: 1920px !important;
+                margin: 0 !important;
+                transform: none !important;
+                zoom: 1 !important;
+                gap: 0 !important
+            }
+
+            .slide {
+                width: 1920px !important;
+                height: 1080px !important;
+                border: 0;
+                border-radius: 0;
+                box-shadow: none;
+                break-after: page
+            }
+        }
+
+        body.exporting {
+            padding: 0;
+            background: #fff
+        }
+
+        body.exporting .controls {
+            display: none
+        }
+
+        body.exporting .deck-shell,
+        body.exporting .presentation {
+            width: 1920px !important;
+            margin: 0 !important;
+            transform: none !important;
+            zoom: 1 !important;
+            gap: 0 !important
+        }
+
+        body.exporting .slide {
+            width: 1920px !important;
+            height: 1080px !important;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none
+        }
+    </style>
 </head>
 
 <body>
-
-  <div id="deck-container">
-    <div id="presentation" aria-label="Flowst pitch deck">
-
-      <!-- SLIDE 1: TITLE -->
-      <div class="slide active" id="slide-1">
-        <div class="flex-center">
-          <img class="brand-mark" src="../assets/brand/flowst-mark-black.png" alt="Flowst mark">
-          <h1 style="font-size: 100px; margin-bottom: 24px; color: var(--text-color);">Flowst</h1>
-          <p style="font-size: 40px; max-width: 1000px; color: #64748b;">Welcome to the future of immersive digital
-            learning experiences with AI</p>
-        </div>
-      </div>
-
-      <!-- SLIDE 2: AGENDA -->
-      <div class="slide" id="slide-2">
-        <span class="slide-tag">Agenda</span>
-        <h1 class="slide-title">Content Walkthrough</h1>
-        <div class="grid-2" style="font-size: 28px; line-height: 1.8;">
-          <div>
-            <div><strong class="highlight">03</strong> The Shift</div>
-            <div><strong class="highlight">04</strong> Why Flowst Matters</div>
-            <div><strong class="highlight">05</strong> The Real Problem</div>
-            <div><strong class="highlight">06</strong> Our Solution</div>
-            <div><strong class="highlight">07</strong> Why Multi-Agent?</div>
-            <div><strong class="highlight">08</strong> The Product Roadmap</div>
-            <div><strong class="highlight">09</strong> Meet the Agents</div>
-            <div><strong class="highlight">10</strong> Why Now?</div>
-            <div><strong class="highlight">11</strong> Market Opportunity</div>
-          </div>
-          <div>
-
-
-            <div><strong class="highlight">12</strong> Unit Economics</div>
-            <div><strong class="highlight">13</strong> Financial Projections</div>
-            <div><strong class="highlight">14</strong> Key Assumptions</div>
-            <div><strong class="highlight">15</strong> Go-to-Market</div>
-            <div><strong class="highlight">16</strong> Competitive Edge</div>
-            <div><strong class="highlight">17</strong> Business Model</div>
-            <div><strong class="highlight">18</strong> 5-Year Roadmap</div>
-            <div><strong class="highlight">19</strong> Traction & Readiness</div>
-            <div><strong class="highlight">20</strong> Founding Team</div>
-            <div><strong class="highlight">21</strong> Milestone Ask</div>
-          </div>
-        </div>
-        <div class="footer-logo">Flowst</div>
-        <div class="footer-number">02</div>
-      </div>
-
-      <!-- SLIDE 3: THE SHIFT -->
-      <div class="slide" id="slide-3">
-        <span class="slide-tag">The Shift</span>
-        <div class="flex-center" style="align-items: flex-start; text-align: left;">
-          <h1 style="font-size: 80px; margin-bottom: 60px; line-height: 1.2;">The next decade belongs to companies that
-            help people <span class="gradient-text">become</span>, not just learn.</h1>
-          <p style="font-size: 36px;">The internet has moved from just passing information to facilitating meaningful
-            interactions and experiences that facilitates the increase in human potential. The internet democratized
-            <strong> information</strong><br> and AI made
-            <strong> intelligence</strong> accessible.
-          </p>
-          <p style="font-size: 36px; margin-bottom: 60px;">But they are yet to be combined to bridge the final gap to
-            human development:
-            <strong class="highlight">Accelerate Expertise</strong> While AI is rapidly evolving, how can we ensure
-            humans are also evolving simultaneously, developing skills for the future and leveraging AI effectively?
-          </p>
-
-          <p style="margin: 0; font-size: 38px; font-weight: 500;">This question is why Flowst exists and with this
-            paternership, it can be nicely positioned as <b>a platform for immersive digital learning experiences</b>
-            with increase in human potential as its core mission</p>
-
-        </div>
-        <div class="footer-logo">Flowst</div>
-        <div class="footer-number">03</div>
-      </div>
-
-      <!-- SLIDE 4: WHY FLOWST MATTERS -->
-      <div class="slide" id="slide-4">
-        <span class="slide-tag">The world with Flowst in it</span>
-        <h1 class="slide-title">Why Flowst Matters</h1>
-        <div class="grid-2">
-          <div>
-            <p style="font-size: 40px; font-weight: 500; color: var(--text-color); margin-bottom: 40px;">The next
-              generation will enter careers where AI models would be collaborators and possibly be competition so the
-              questions still remains how
-              human potential can be increased simultaneously and potentially match AI's rapid evolution.</p>
-            <p>The gap between education and reality is ever increasining particularly in Nigeria's Educational system,
-              still stuck in the 50s.</p>
-            <p>Flowst needs to become the bridge that connects the reality of our learning experience to capacity
-              building through AI with
-              immersive digital experiences.</p>
-          </div>
-          <div class="image-placeholder">
-            <img src="../assets/heroimg.png" alt="Flowst vision" onerror="this.style.display='none'">
-          </div>
-        </div>
-        <div class="footer-logo">Flowst</div>
-        <div class="footer-number">04</div>
-      </div>
-
-      <!-- SLIDE 5: THE REAL PROBLEM -->
-      <div class="slide" id="slide-5">
-        <span class="slide-tag">The Real Problem</span>
-        <h1 class="slide-title">Education is stuck in the past.</h1>
-        <div class="grid-2" style="gap: 40px;">
-          <div class="card">
-            <h3 style="font-size: 36px; margin-bottom: 20px; color: var(--accent-blue);">Content over capability</h3>
-            <p style="font-size: 24px;">Education still prioritizes content consumption over capability building.</p>
-          </div>
-          <div class="card">
-            <h3 style="font-size: 36px; margin-bottom: 20px; color: var(--accent-blue);">Learning is passive</h3>
-            <p style="font-size: 24px;">Learning is passive when learners are not asked to explain, apply, and defend
-              what they know.</p>
-          </div>
-          <div class="card">
-            <h3 style="font-size: 36px; margin-bottom: 20px; color: var(--accent-blue);">Flawed incentives</h3>
-            <p style="font-size: 24px;">Learning systems reward memorization, cramming, and course completions.</p>
-          </div>
-          <div class="card">
-            <h3 style="font-size: 36px; margin-bottom: 20px; color: var(--accent-blue);">Lack of safe AI tools</h3>
-            <p style="font-size: 24px;">Limited tools help young learners safely use AI to its full potential.</p>
-          </div>
-        </div>
-        <div class="footer-logo">Flowst</div>
-        <div class="footer-number">05</div>
-      </div>
-
-      <!-- SLIDE 6: OUR SOLUTION -->
-      <div class="slide" id="slide-6">
-        <span class="slide-tag">Our Solution</span>
-        <h1 class="slide-title">The intelligence & immersive layer for new learning experiences.</h1>
-        <p style="font-size: 36px; max-width: 1200px; margin-bottom: 80px;">New Learning experience where every
-          experience is powered by the same multi-agent intelligence layer, allowing Flowst to expand from a single
-          learning product into a ecosystem for lifelong learning, creation, and expertise development whether on the
-          go, in the office, classroom, home or on the playground, so think from one PWA to immersive learning on the go
-        </p>
-
-        <div
-          style="display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); padding: 60px; border-radius: 32px; border: 1px solid var(--border-color);">
-          <div style="text-align: center;">
-            <div
-              style="font-size: 24px; color: #64748b; font-weight: 600; text-transform: uppercase; margin-bottom: 16px;">
-              Learning with</div>
-            <h3 style="font-size: 40px; color: var(--text-color);">Immersive Software</h3>
-          </div>
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-          <div style="text-align: center;">
-            <div
-              style="font-size: 24px; color: #64748b; font-weight: 600; text-transform: uppercase; margin-bottom: 16px;">
-              Learning with</div>
-            <h3 style="font-size: 40px; color: var(--text-color);">Hardware Devices</h3>
-          </div>
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-          <div style="text-align: center;">
-            <div
-              style="font-size: 24px; color: #64748b; font-weight: 600; text-transform: uppercase; margin-bottom: 16px;">
-              Learning with</div>
-            <h3 style="font-size: 40px; color: var(--text-color);">Spatial AI & Computing </h3>
-          </div>
-        </div>
-        <div class="footer-logo">Flowst</div>
-        <div class="footer-number">06</div>
-      </div>
-
-      <!-- SLIDE 7: WHY MULTI AGENT -->
-      <div class="slide" id="slide-7">
-        <span class="slide-tag">Why Multi-Agent?</span>
-        <h1 class="slide-title">Learning is multidisciplinary.</h1>
-        <div class="grid-2">
-          <div>
-            <p style="font-size: 40px; font-weight: 500; margin-bottom: 40px;">Learning is like healthcare. You don't
-              see one doctor for everything; you see specialists.</p>
-            <p>Each specialist contributes to a better outcome. Flowst applies the same principle to learning because
-              learning itself is multidisciplinary.</p>
-            <p>Flowst is not built around AI capabilities. It is built around how people actually retain and apply
-              knowledge.</p>
-          </div>
-          <div class="image-placeholder">
-            <img src="../assets/flowstagents.png" alt="Flowst Agents" onerror="this.style.display='none'">
-          </div>
-        </div>
-        <div class="footer-logo">Flowst</div>
-        <div class="footer-number">07</div>
-      </div>
-
-
-
-      <!-- SLIDE 9: MEET THE AGENTS -->
-      <div class="slide" id="slide-8">
-        <span class="slide-tag">Meet the Team</span>
-        <h1 class="slide-title">The Learning Mode Agents</h1>
-        <p style="margin-bottom: 10px; font-weight: 500;">Designed to reduce anxiety and manage cognitive load.</p>
-        <div class="grid-2" style="gap: 10px;">
-          <div class="card" style="display: flex; gap: 24px; align-items: flex-start;">
-            <img src="../assets/mascots/miro-avatar.png" alt="Miro"
-              style="width: 100px; height: 100px; border-radius: 80%;">
-            <div>
-              <h3 style="font-size: 32px; color: var(--accent-blue); margin-bottom: 12px;">Miro <span
-                  style="color: #94a3b8; font-size: 24px; font-weight: 400;">| The Planner</span></h3>
-              <p style="font-size: 22px; margin: 0;">Orchestrates the entire learning journey, mapping the path to
-                mastery.</p>
-            </div>
-          </div>
-          <div class="card" style="display: flex; gap: 24px; align-items: flex-start;">
-            <img src="../assets/mascots/sofia-avatar.png" alt="Sofia"
-              style="width: 100px; height: 100px; border-radius: 80%;">
-            <div>
-              <h3 style="font-size: 32px; color: var(--accent-blue); margin-bottom: 12px;">Sofia <span
-                  style="color: #94a3b8; font-size: 24px; font-weight: 400;">| The Clarity Coach</span></h3>
-              <p style="font-size: 22px; margin: 0;">Helps learners build mental models through conversation and guided
-                analogies.</p>
-            </div>
-          </div>
-          <div class="card" style="display: flex; gap: 24px; align-items: flex-start;">
-            <img src="../assets/mascots/amira-avatar.png" alt="Amira"
-              style="width: 100px; height: 100px; border-radius: 80%;">
-            <div>
-              <h3 style="font-size: 32px; color: var(--accent-blue); margin-bottom: 12px;">Amira <span
-                  style="color: #94a3b8; font-size: 24px; font-weight: 400;">| The Voice</span></h3>
-              <p style="font-size: 22px; margin: 0;">Transforms understanding into confident communication through
-                natural voice interactions.</p>
-            </div>
-          </div>
-          <div class="card" style="display: flex; gap: 24px; align-items: flex-start;">
-            <img src="../assets/mascots/kia-avatar.png" alt="Kia"
-              style="width: 100px; height: 100px; border-radius: 80%;">
-            <div>
-              <h3 style="font-size: 32px; color: var(--accent-blue); margin-bottom: 12px;">Kia <span
-                  style="color: #94a3b8; font-size: 24px; font-weight: 400;">| The Assessor</span></h3>
-              <p style="font-size: 22px; margin: 0;">Observes interactions to identify gaps in understanding and suggest
-                improvements before moving forward.</p>
-            </div>
-          </div>
-        </div>
-        <div class="footer-logo">Flowst</div>
-        <div class="footer-number">08</div>
-      </div>
-
-      <!-- SLIDE 10 WHY NOW -->
-      <div class="slide" id="slide-9">
-        <span class="slide-tag">Why Now</span>
-        <h1 class="slide-title">There's never been a better time</h1>
-        <div class="grid-3" style="margin-bottom: 60px;">
-          <div class="card">
-            <h3 style="font-size: 32px; margin-bottom: 16px; color: var(--accent-blue);">AI</h3>
-            <p style="font-size: 20px;">AI is changing how people learn, work, trade, build and even connect</p>
-          </div>
-          <div class="card">
-            <h3 style="font-size: 32px; margin-bottom: 16px; color: var(--accent-blue);">Future of Work</h3>
-            <p style="font-size: 20px;">The future of work increasingly rewards adaptability and expertise.</p>
-          </div>
-          <div class="card">
-            <h3 style="font-size: 32px; margin-bottom: 16px; color: var(--accent-blue);">Immersive Tech</h3>
-            <p style="font-size: 20px;">Accessible information and AI are driving demand for more technology that
-              requires and improves human interaction.</p>
-          </div>
-        </div>
-        <p style="font-size: 28px; line-height: 1.6;">These shifts are happening simultaneously. While the global
-          economy increasingly rewards expertise, creativity, and adaptability, meanwhile, Nigeria is at a point of a
-          growing culture of
-          discouraging learning while yet to catch up with the fact that cognitive health and well-being are essential
-          for success.</p>
-        <div class="footer-logo">Flowst</div>
-        <div class="footer-number">9</div>
-      </div>
-
-      <!-- SLIDE 12: MARKET OPPORTUNITY -->
-      <div class="slide" id="slide-11">
-        <span class="slide-tag">Local First</span>
-        <h1 class="slide-title">Market Opportunity</h1>
-        <div class="grid-3">
-          <div class="card">
-            <div style="font-size: 24px; color: #64748b; font-weight: 600; margin-bottom: 8px;">TAM (The Vision)</div>
-            <h2 style="font-size: 64px; margin-bottom: 24px; color: var(--accent-blue);">$1T+</h2>
-            <ul style="font-size: 20px; line-height: 1.6; margin-left: 20px;">
-              <li>Global EdTech</li>
-              <li>AI in Traditional Education</li>
-              <li>Lifelong & Corporate Learning</li>
-              <li>AI Workforce Development</li>
-            </ul>
-          </div>
-          <div class="card">
-            <div style="font-size: 24px; color: #64748b; font-weight: 600; margin-bottom: 8px;">SAM (The Mission)</div>
-            <h2 style="font-size: 64px; margin-bottom: 24px; color: var(--accent-blue);">$210B</h2>
-            <ul style="font-size: 20px; line-height: 1.6; margin-left: 20px;">
-              <li>Secondary Schools</li>
-              <li>University Students</li>
-              <li>Early Career Professionals</li>
-              <li>AI Literacy Upskilling</li>
-            </ul>
-          </div>
-          <div class="card">
-            <div style="font-size: 24px; color: #64748b; font-weight: 600; margin-bottom: 8px;">SOM (Beachhead)</div>
-            <h2 style="font-size: 64px; margin-bottom: 24px; color: var(--accent-blue);">$12M</h2>
-            <p style="font-size: 20px; margin-bottom: 16px; font-weight: 600;">AI Literacy Pilots in Nigerian Secondary
-              Schools</p>
-            <p style="font-size: 18px; line-height: 1.5; margin: 0; color: #64748b;">Targeting 1,000 top schools across
-              NG with a realistic test run target of an average 50 paying families per school in Year 1.</p>
-          </div>
-        </div>
-        <div class="footer-logo">Flowst</div>
-        <div class="footer-number">10</div>
-      </div>
-
-      <!-- SLIDE 12: UNIT ECONOMICS -->
-      <div class="slide" id="slide-12">
-        <span class="slide-tag">Unit Economics</span>
-        <h1 class="slide-title">Robust Per-User Economics</h1>
-        <div class="grid-2" style="gap: 40px; margin-top: 40px;">
-          <div class="card" style="padding: 40px;">
-
-            <ul style="font-size: 24px; line-height: 1.8; margin-left: 20px;">
-              <li><strong>Avg Revenue Per User :</strong> $20.00 / month</li>
-              <li><strong>AI API Costs on Avg:</strong> $2.50 / month</li>
-              <li><strong>Avg Cloud Hosting & DB:</strong> $0.50 / month</li>
-              <li><strong>Avg Streaming Bandwidth:</strong> $0.50 / month</li>
-              <li><strong>Avg Total Cost of Goods Sold:</strong> $3.50 / month</li>
-              <li><strong>Avg Target Margin:</strong> 82.5% Gross Margin per user</li>
-            </ul>
-          </div>
-          <div class="card"
-            style="padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 24px;">
-            <div style="font-size: 32px; font-weight: 700; color: var(--accent-blue);">$20.00</div>
-            <div style="font-size: 20px; color: #64748b;">Average recurring revenue per user under individual
-              subscription pricing.</div>
-            <div style="font-size: 32px; font-weight: 700; color: #10b981;">82.5%</div>
-            <div style="font-size: 20px; color: #64748b;">Target contribution margin after predictable technical costs.
-            </div>
-          </div>
-        </div>
-        <div class="footer-logo">Flowst</div>
-        <div class="footer-number">11</div>
-      </div>
-
-      <!-- SLIDE 13: 3-YEAR PROJECTIONS -->
-      <div class="slide" id="slide-13">
-        <span class="slide-tag">Scaled Finance</span>
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 32px;">
-          <h1 class="slide-title" style="margin-top: 0;">3-Year Financial Projections</h1>
-          <div style="max-width: 720px; text-align: right;">
-            <p style="font-size: 20px !important; line-height: 1.35 !important; color: #475569; margin: 0;">
-              <em>Baseline projections assume conservative adoption and growth; GTM execution is not included here. Baseline reflects individual subscriptions only; institutional revenue not included.</em>
-            </p>
-          </div>
-        </div>
-        <div class="grid-3" style="gap: 24px; margin-top: 10px;">
-          <div class="card" style="padding: 32px;">
-            <h3 style="font-size: 28px; margin-bottom: 24px; color: var(--accent-blue);">Year 1</h3>
-            <p style="font-size: 22px; margin-bottom: 16px;"><strong>600</strong> Partnered Schools Across 6 States</p>
-            <p style="font-size: 22px; margin-bottom: 16px;"><strong>30,000</strong> Paying Students</p>
-            <p style="font-size: 22px; margin-bottom: 16px;"><strong>$7.2M</strong> ARR</p>
-            <p style="font-size: 22px;"><strong>$1.26M</strong> COGS</p>
-          </div>
-          <div class="card" style="padding: 32px;">
-            <h3 style="font-size: 28px; margin-bottom: 24px; color: var(--accent-blue);">Year 2</h3>
-            <p style="font-size: 22px; margin-bottom: 16px;"><strong>1,200</strong> Partnered Schools more states</p>
-            <p style="font-size: 22px; margin-bottom: 16px;"><strong>60,000</strong> Paying Students</p>
-            <p style="font-size: 22px; margin-bottom: 16px;"><strong>$14.4M</strong> ARR</p>
-            <p style="font-size: 22px;"><strong>$2.52M</strong> COGS</p>
-          </div>
-          <div class="card" style="padding: 32px;">
-            <h3 style="font-size: 28px; margin-bottom: 24px; color: var(--accent-blue);">Year 3</h3>
-            <p style="font-size: 22px; margin-bottom: 16px;"><strong>2,500</strong> Partnered Schools, Institutions,
-              Enterprises</p>
-            <p style="font-size: 22px; margin-bottom: 16px;"><strong>125,000</strong> Avg Paying per person </p>
-            <p style="font-size: 22px; margin-bottom: 16px;"><strong>$30M</strong> ARR</p>
-            <p style="font-size: 22px;"><strong>$5.25M</strong> COGS</p>
-          </div>
-        </div>
-        <div style="margin-top: 32px; display: flex; gap: 24px; flex-wrap: wrap;">
-          <div class="card" style="padding: 28px; flex: 1; min-width: 320px;">
-            <p style="font-size: 20px; color: #64748b; margin-bottom: 12px;"><strong>Gross Profit Forecast</strong></p>
-            <p style="font-size: 28px; font-weight: 700;">$5.94M → $24.75M</p>
-          </div>
-          <div class="card" style="padding: 28px; flex: 1; min-width: 320px;">
-            <p style="font-size: 20px; color: #64748b; margin-bottom: 12px;"><strong>Margin</strong></p>
-            <p style="font-size: 28px; font-weight: 700;">82.5%</p>
-          </div>
-        </div>
-
-        <div class="footer-logo">Flowst</div>
-        <div class="footer-number">13</div>
-      </div>
-
-      <!-- SLIDE 14: GROWTH ASSUMPTIONS -->
-        <div class="slide" id="slide-14">
-          <span class="slide-tag">Assumptions</span>
-          <h1 class="slide-title">Core Growth Assumptions</h1>
-          <div class="grid-2" style="gap: 40px; margin-top: 40px;">
-            <div class="card" style="padding: 40px;">
-              <ul style="font-size: 10px; line-height: 1.8; margin-left: 20px;">
-                <li><strong>The 10% School Conversion Moat:</strong> 50 active paying students per partnered campus out
-                  of a 500-student body via Phase 2 competitions.</li>
-                <li><strong>Wider Digital Adoption in Nigeria:</strong> Rising trust in online-first education, as seen in
-                  Miva Open University's growth, supports faster onboarding and sustained engagement for digital
-                  learning products.</li>
-                <li><strong>Retention Stability:</strong> 6-month minimum subscription built into competition
-                  eligibility rules.</li>
-                <li><strong>Founder-led Sales:</strong> Execution across 6 target states keeps Year 1 acquisition
-                  minimal</li>
-                <li><strong>State Representative Network:</strong> Leverage local educators and administrators to drive
-                  adoption and provide feedback.</li>
-              </ul>
-            </div>
-            <div class="card"
-              style="padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 24px;">
-              <div style="font-size: 24px; color: var(--accent-blue); font-weight: 700;">Why this works</div>
-              <p style="font-size: 20px; line-height: 1.6; color: #64748b;">Competition-driven engagement creates a
-                durable acquisition loop that converts school excitement into parent-paid student subscriptions while
-                using FOMO as a moat to prepare for future growth.</p>
-              <p style="font-size: 20px; line-height: 1.6; color: #64748b;">A software-first cost base and simple
-                per-user COGS keep margins healthy as scale grows.</p>
-            </div>
-          </div>
-          <div class="footer-logo">Flowst</div>
-          <div class="footer-number">15</div>
-        </div>
-
-        <!-- SLIDE 15: GO TO MARKET -->
-        <div class="slide" id="slide-15">
-          <span class="slide-tag">Phygital Go-to-Market Approach</span>
-          <h1 class="slide-title">Validate small, build proof, then scale distribution.</h1>
-          <div class="grid-2">
-            <div>
-              <div style="margin-bottom: 26px;">
-                <h3 style="font-size: 21px; color: var(--accent-blue);">Phase 1 - Classroom Pedagogy Pilot (Targeting September, pending school outreach)</h3>
-                <p style="font-size: 18px; margin-top: 8px;">Partner with a single classroom and teacher to test how Flowst's agents support real learning over a 30-60 day period, using whatever screen infrastructure the school already has. The goal is not scale; it is validating that the pedagogy actually works before building anything bigger on top of it.</p>
-              </div>
-              <div style="margin-bottom: 26px;">
-                <h3 style="font-size: 21px; color: var(--accent-blue);">Phase 2 - B2C Curiosity Campaign</h3>
-                <p style="font-size: 18px; margin-top: 8px;">Using data and insight from Phase 1, launch a broader consumer-facing social campaign and student competition: build or create something from curiosity, document the process, and present how it works. This drives awareness, community, and a wave of students who want Flowst in their school.</p>
-              </div>
-              <div style="margin-bottom: 26px;">
-                <h3 style="font-size: 21px; color: var(--accent-blue);">Phase 3 - B2B Classroom Integration</h3>
-                <p style="font-size: 18px; margin-top: 8px;">With validated pedagogy and organic student demand as leverage, pitch schools on Flowst as a teacher's classroom assistant, at $799/month, including hardware support where needed, subject to funding secured for hardware deployment.</p>
-              </div>
-              <div>
-                <h3 style="font-size: 21px; color: var(--accent-blue);">Phase 4 & 5 - Recognition & Expansion</h3>
-                <p style="font-size: 18px; margin-top: 8px;">Announce competition winners, formalize additional school partnerships, and expand into more classrooms and states.</p>
-              </div>
-            </div>
-            <div class="image-placeholder" style="background: transparent; box-shadow: none;">
-              <img src="../assets/flowst-agents.png" alt="Completed Session"
-                style="object-fit: contain; width: 100%; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);"
-                onerror="this.style.display='none'">
-            </div>
-          </div>
-          <div class="footer-logo">Flowst</div>
-          <div class="footer-number">16</div>
-        </div>
-
-        <!-- SLIDE 16: COMPETITIVE EDGE -->
-        <div class="slide" id="slide-16">
-          <span class="slide-tag">Competitive Edge</span>
-          <h1 class="slide-title">Why We will Win</h1>
-
-          <div class="grid-3">
-            <div class="card">
-              <h3 style="font-size: 28px; margin-bottom: 24px; color: var(--accent-blue);">The Gap</h3>
-              <ul style="font-size: 20px; margin-left: 20px;">
-                <li>Current platforms give content</li>
-                <li>AI chatbots give answers</li>
-                <li>Traditional education rewards memorization</li>
-              </ul>
-            </div>
-            <div class="card">
-              <h3 style="font-size: 28px; margin-bottom: 24px; color: var(--accent-blue);">Our Differentiators</h3>
-              <ul style="font-size: 20px; margin-left: 20px;">
-                <li>Multi-agent orchestration</li>
-                <li>Voice-based reflection</li>
-                <li>Personalized AI-native journeys</li>
-                <li>Active participation focus</li>
-              </ul>
-            </div>
-            <div class="card">
-              <h3 style="font-size: 28px; margin-bottom: 24px; color: var(--accent-blue);">Versus Competitors</h3>
-              <p style="font-size: 18px; margin-bottom: 12px;"><strong>Gizmo:</strong> Valuable for memory, but its moat
-                is tied to one assistant and a different learning outcome.</p>
-              <p style="font-size: 18px;"><strong>uLesson:</strong> Optimizes education delivery. Flowst builds a new
-                way
-                for people to develop expertise in the age of AI.</p>
-            </div>
-          </div>
-          <div class="footer-logo">Flowst</div>
-          <div class="footer-number">17</div>
-        </div>
-
-        <!-- SLIDE 17: BUSINESS MODEL -->
-        <div class="slide" id="slide-17">
-          <span class="slide-tag">One Model Several Markets</span>
-          <h1 class="slide-title">Business Model</h1>
-          <div class="grid-4" style="gap: 20px;">
-            <div class="card" style="padding: 32px;">
-              <h3 style="font-size: 24px; margin-bottom: 12px;">Explorer (Free)</h3>
-              <p style="font-size: 16px; margin-bottom: 24px; color: #64748b;">Discover a better way to learn.</p>
-              <ul style="font-size: 16px; margin-left: 20px; line-height: 1.4;">
-                <li>Limited usage</li>
-                <li>Core learning modes</li>
-              </ul>
-            </div>
-            <div class="card"
-              style="padding: 32px; border-color: var(--accent-blue); background: rgba(64, 166, 255, 0.05);">
-              <h3 style="font-size: 24px; margin-bottom: 12px; color: var(--accent-blue);">Pro ($20/mo)</h3>
-              <p style="font-size: 16px; margin-bottom: 24px; color: #64748b;">For individuals ready to learn without
-                limits.</p>
-              <ul style="font-size: 16px; margin-left: 20px; line-height: 1.4;">
-                <li>Unlimited usage</li>
-                <li>Access to new modes</li>
-                <li>Advanced analytics</li>
-              </ul>
-            </div>
-            <div class="card" style="padding: 32px;">
-              <h3 style="font-size: 24px; margin-bottom: 12px;">Institutions ($799/mo)</h3>
-              <p style="font-size: 16px; margin-bottom: 24px; color: #64748b;">For schools & universities.</p>
-              <ul style="font-size: 16px; margin-left: 20px; line-height: 1.4;">
-                <li>Admin & teacher dashboards</li>
-                <li>Bulk onboarding</li>
-                <li>AI Challenge toolkits</li>
-                <li>Progress analytics</li>
-              </ul>
-            </div>
-            <div class="card" style="padding: 32px;">
-              <h3 style="font-size: 24px; margin-bottom: 12px;">Communities & Enterprise</h3>
-              <p style="font-size: 16px; margin-bottom: 24px; color: #64748b;">Custom pricing.</p>
-              <ul style="font-size: 16px; margin-left: 20px; line-height: 1.4;">
-                <li>Role-based learning paths</li>
-                <li>Internal knowledge training</li>
-                <li>Custom AI competitions</li>
-              </ul>
-            </div>
-          </div>
-          <div class="footer-logo">Flowst</div>
-          <div class="footer-number">18</div>
-        </div>
-
-        <!-- SLIDE 18: ROADMAP -->
-        <div class="slide" id="slide-18">
-          <span class="slide-tag">5 Year</span>
-          <h1 class="slide-title">Roadmap</h1>
-          <div class="flex-center" style="align-items: stretch; margin-top: 60px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; position: relative;">
-              <div
-                style="position: absolute; top: 50%; left: 0; right: 0; height: 4px; background: #e2e8f0; z-index: 1;">
-              </div>
-
-              <div
-                style="position: relative; z-index: 2; background: var(--bg-color); padding: 20px; text-align: center;">
-                <div
-                  style="width: 24px; height: 24px; border-radius: 50%; background: rgb(111, 214, 183); margin: 0 auto 20px;">
+    <div class="controls" aria-label="Pitch controls"><button id="prev" type="button"
+            aria-label="Previous slide">←</button><span class="indicator"><span id="pageNum">1</span> / 10</span><button
+            id="next" type="button" aria-label="Next slide">→</button><button class="download" id="download"
+            type="button">Download PDF</button></div>
+    <main class="deck-shell" id="shell">
+        <div class="presentation" id="presentation">
+            <section class="slide cover" id="slide-1" data-slide="1" aria-labelledby="t1">
+                <div class="head">
+                    <div class="brand"><img src="/assets/brand/flowst-mark-black.png" alt=""><span>Flowst</span></div>
+                    <span class="index">01</span>
                 </div>
-                <h3 style="font-size: 28px; margin-bottom: 12px;">Phase 1 ✔️</h3>
-                <p style="font-size: 20px; margin: 0;">Core product experience <br><b>PWA</b> Year 1</br></p>
-              </div>
-
-              <div
-                style="position: relative; z-index: 2; background: var(--bg-color); padding: 20px; text-align: center;">
-                <div
-                  style="width: 24px; height: 24px; border-radius: 50%; background: rgb(110, 128, 122); margin: 0 auto 20px;">
+                <div class="cover-copy">
+                    <h1 id="t1">The next decade belongs to companies that help people become, not just learn.</h1>
+                    <p class="definition"><strong>Flowst is an AI-powered learning-support layer</strong> that adds
+                        personalized feedback, active participation across institutions, online courses, home study and
+                        anywhere learning takes place.</p>
+                    <div class="cover-bottom"></div>
                 </div>
-                <h3 style="font-size: 28px; margin-bottom: 12px;">Phase 2</h3>
-                <p style="font-size: 20px; margin: 0;">Core product experience <br><b>Mobile</b> Year 3</br>
-                </p>
-              </div>
-
-              <div
-                style="position: relative; z-index: 2; background: var(--bg-color); padding: 20px; text-align: center;">
-                <div style="width: 24px; height: 24px; border-radius: 50%; background: #0c0f13; margin: 0 auto 20px;">
+                <div class="footer"><span class="source">Flowst investor conversation deck · August
+                        2026</span><strong>01 / 10</strong></div>
+            </section>
+            <section class="slide warm" id="slide-2" data-slide="2" aria-labelledby="t2">
+                <div class="head"><span class="label">The learning gap</span><span class="index">02</span></div>
+                <h2 class="title" id="t2">Traditional learning still struggles with personalized feedback for learners
+                </h2>
+                <div class="problem-layout">
+                    <div class="problem-thesis"><strong>The issue is not access alone. It is the quality and continuity
+                            of support around learning.</strong>
+                        <p>Flowst responds to current evidence, pacing, modality, and participation choices, without
+                            reducing learners to fixed labels.</p>
+                    </div>
+                    <div class="problem-lines">
+                        <div class="problem-line"><b>01</b>
+                            <div><strong>One pathway can hide many different needs.</strong><span>Common pace,
+                                    interaction, and assessment leave misconceptions and confidence invisible.</span>
+                            </div>
+                        </div>
+                        <div class="problem-line"><b>02</b>
+                            <div><strong>Completion can conceal weak understanding.</strong><span>Cramming and scores
+                                    rarely reveal reasoning, explanation quality, or transfer.</span></div>
+                        </div>
+                        <div class="problem-line"><b>03</b>
+                            <div><strong>Useful human feedback is scarce.</strong><span>Individual guidance is valuable,
+                                    but difficult to provide consistently at scale.</span></div>
+                        </div>
+                        <div class="problem-line"><b>04</b>
+                            <div><strong>Learning context keeps breaking.</strong><span>Evidence fragments across
+                                    school, home, platforms, work, and application.</span></div>
+                        </div>
+                        <div class="problem-line"><b>05</b>
+                            <div><strong>Participation remains too narrow.</strong><span>Speaking first, or taking the
+                                    same route, should not be the price of being seen.</span></div>
+                        </div>
+                    </div>
                 </div>
-                <h3 style="font-size: 28px; margin-bottom: 12px;">Phase 3</h3>
-                <p style="font-size: 20px; margin: 0;">Core product experience <br><b>Hardware Devices</b> Year 5</br>
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="footer-logo">Flowst</div>
-          <div class="footer-number">19</div>
+                <div class="footer"><span class="source">Flowst problem thesis; intended learning impact remains subject
+                        to pilot validation.</span><strong>02 / 10</strong></div>
+            </section>
+            <section class="slide dark" id="slide-3" data-slide="3" aria-labelledby="t3">
+                <div class="head"><span class="label">Why now</span><span class="index">03</span></div>
+                <h2 class="title" id="t3">AI creates an opportunity for a complimentary architecture for traditional
+                    education</h2>
+                <div class="timing-layout">
+                    <div class="timing-side">
+                        <div><small>The new tension</small><strong>Producing an answer is becoming easier than proving
+                                understanding.</strong>
+                            <p>The next learning layer must make recall, reasoning, revision, explanation, and
+                                application visible, not merely generate more content.</p>
+                        </div>
+                        <div class="evidence-chain">
+                            <span>Recall</span><span>Reason</span><span>Explain</span><span>Revise</span><span>Apply</span>
+                        </div>
+                    </div>
+                    <div class="timing-side">
+                        <div><small>The proving ground</small><strong>Nigeria compresses the opportunity, and the
+                                constraints, into one market.</strong>
+                            <p>Curriculum reform, institutional digitization, teacher capacity, and AI adoption are
+                                advancing at different speeds. A system that works here can be resilient elsewhere.</p>
+                        </div>
+                        <p class="cultural">Cultural context: the “Olodo uprising” reflects a public debate about
+                            attention, education, and definitions of success, not evidence of cognitive decline.</p>
+                    </div>
+                </div>
+                <div class="footer"><span class="source">Sources: <a
+                            href="https://www.unesco.org/sdg4education2030/en/knowledge-hub/naija-teacher-ai-ai-powered-system-transforming-teacher-capacity-scale">UNESCO
+                            Nigeria teacher-AI initiative</a> · <a
+                            href="https://blogs.worldbank.org/en/developmenttalk/addressing-the-learning-crisis-with-generative-ai--lessons-from-">World
+                            Bank Edo AI pilot</a> · <a
+                            href="https://guardian.ng/life/explainar-what-is-the-olodo-uprising/">Guardian cultural
+                            overview</a>.</span><strong>03 / 10</strong></div>
+            </section>
+            <section class="slide" id="slide-4" data-slide="4" aria-labelledby="t4">
+                <div class="head"><span class="label">The Solution</span><span class="index">04</span></div>
+                <h2 class="title compact" id="t4">One learning loop can travel across every place learning happens.</h2>
+                <div class="loop" aria-label="Flowst learning loop">
+                    <div class="loop-step"><b>01</b><strong>Objective or intent</strong>
+                        <p>An educator sets direction, or a learner begins with a goal.</p>
+                    </div>
+                    <div class="loop-step"><b>02</b><strong>Specialist agents</strong>
+                        <p>Five coordinated roles choose the most useful interaction.</p>
+                    </div>
+                    <div class="loop-step"><b>03</b><strong>Active participation</strong>
+                        <p>Learners explain, visualize, practise, build, and respond.</p>
+                    </div>
+                    <div class="loop-step"><b>04</b><strong>Learning evidence</strong>
+                        <p>The system captures what is secure and what remains unclear.</p>
+                    </div>
+                    <div class="loop-step"><b>05</b><strong>Personalized feedback</strong>
+                        <p>Each learner receives a relevant next step grounded in evidence.</p>
+                    </div>
+                    <div class="loop-step"><b>06</b><strong>Human action</strong>
+                        <p>Learners continue; educators retain authority and intervene.</p>
+                    </div>
+                </div>
+                <div class="product-rail">
+                    <div class="product-node"><small>Current</small><strong>Flowst School</strong><span>Governed
+                            institutional learning</span></div>
+                    <div class="product-node"><small>Current</small><strong>Flowst Home</strong><span>Independent and
+                            continuing learning</span></div>
+                    <div class="product-node"><small>Current</small><strong>Flowst Games</strong><span>Learning through
+                            play and competition</span></div>
+                    <div class="product-node future"><small>Future fourth product</small><strong>Flowst
+                            Community</strong><span>Marketplace and learning network</span></div>
+                </div>
+                <p class="integration-bridge">Online-course and LMS integrations connect across the platform</p>
+                <div class="footer"><span class="source">Product model: Flowst internal product
+                        architecture.</span><strong>04 / 10</strong></div>
+            </section>
+            <section class="slide blue" id="slide-5" data-slide="5" aria-labelledby="t5">
+                <div class="head"><span class="label">Products + customers</span><span class="index">05</span></div>
+                <h2 class="title compact" id="t5">The same intelligence layer serves learning at different moments.</h2>
+                <div class="products">
+                    <article class="product">
+                        <figure><img src="/assets/products/flowst-school.png" alt="Flowst School learning experience">
+                        </figure>
+                        <div class="product-copy">
+                            <h3>Flowst School</h3><span class="audience">Secondary, tertiary, and structured online
+                                programs</span>
+                            <p>Governed experiences, evidence, integrations, and educator reporting.</p><strong
+                                class="price">From $799 / month</strong>
+                        </div>
+                    </article>
+                    <article class="product">
+                        <figure><img src="/assets/products/flowst-home.png"
+                                alt="Flowst Home independent learning experience"></figure>
+                        <div class="product-copy">
+                            <h3>Flowst Home</h3><span class="audience">Independent, professional, and lifelong
+                                learners</span>
+                            <p>Continuous personalized feedback, premium journeys, and partner access.</p><strong
+                                class="price">Pro at $20 / month</strong>
+                        </div>
+                    </article>
+                    <article class="product">
+                        <figure><img src="/assets/products/flowst-games.png"
+                                alt="Flowst Games social learning experience"></figure>
+                        <div class="product-copy">
+                            <h3>Flowst Games</h3><span class="audience">Venues, events, competitions, and
+                                sponsors</span>
+                            <p>Social learning formats that make participation and progress visible.</p><strong
+                                class="price">Venue, event + sponsor revenue</strong>
+                        </div>
+                    </article>
+                </div>
+                <div class="community-row">
+                    <h3>Flowst Community </h3>
+                    <p>A learning marketplace and network built after recurring users, trusted evidence, and marketplace
+                        supply exist.</p><strong>Transaction fees first, paid creators and educators
+                        later.</strong>
+                </div>
+
+                 <div class="community-row">
+                    <h3>Flowst Integration</h3>
+                    <p>A learning plugin built for exisiting online learning platforms.</p><strong>Digital platforms and institution tools
+                        later.</strong>
+                </div>
+                <div class="footer"><span class="source">Current product scope and pricing</span><strong>05 /
+                        10</strong></div>
+            </section>
+            <section class="slide" id="slide-6" data-slide="6" aria-labelledby="t6">
+                <div class="head"><span class="label">Revenue architecture</span><span class="index">06</span></div>
+                <h2 class="title compact" id="t6">Multiple revenue paths enter the same learning system.</h2>
+                <div class="revenue-layout">
+                    <div class="margin-anchor"><span>Target contribution margin</span><strong>82.5%</strong>
+                        <p>Software economics leave room to deepen the product while expanding distribution.</p>
+                        <div class="equation">$20.00 ARPU − $3.50 technical COGS</div>
+                    </div>
+                    <div>
+                        <div class="streams">
+                            <div class="stream"><b>01</b><strong>Institutional subscriptions</strong><span>School and
+                                    program plans, seats, educator reporting, and configured rollouts.</span></div>
+                            <div class="stream"><b>02</b><strong>Learner subscriptions</strong><span>Recurring Home
+                                    access, premium learning journeys, and partner experiences.</span></div>
+                            <div class="stream"><b>03</b><strong>Play + participation</strong><span>Venue licenses,
+                                    events, competitions, and sponsorship-led learning formats.</span></div>
+                            <div class="stream"><b>04</b><strong>Platform integrations</strong><span>LMS, course, API,
+                                    and embedded-agent fees through licensing, usage, implementation, or revenue
+                                    share.</span></div>
+                            <div class="stream"><b>05</b><strong>Marketplace take rate <em>,
+                                        future</em></strong><span>Transactions between learners, educators, mentors,
+                                    creators, and institutions.</span></div>
+                        </div>
+                        <p class="reach-note">Integrations let Flowst reach learners without owning every course,
+                            institution, or audience.</p>
+                    </div>
+                </div>
+                <div class="footer"><span class="source">Pricing, ARPU, COGS, margin, and channel model are management
+                        assumptions. 82.5% = ($20 − $3.50) ÷ $20.</span><strong>06 / 10</strong></div>
+            </section>
+            <section class="slide warm" id="slide-7" data-slide="7" aria-labelledby="t7">
+                <div class="head"><span class="label">Market + earning potential</span><span class="index">07</span>
+                </div>
+                <h2 class="title compact" id="t7">Schools open the door. The earning potential extends across learning.
+                </h2>
+                <div class="market-layout">
+                    <div class="forecast-anchor"><small>Three-year management case</small>
+                        <div class="forecast-years">
+                            <div class="forecast-year"><span>Year 1</span><strong>$7.2M</strong></div>
+                            <div class="forecast-year"><span>Year 2</span><strong>$14.4M</strong></div>
+                            <div class="forecast-year"><span>Year 3</span><strong>$30M</strong></div>
+                        </div>
+                        <p>The base case models learner subscriptions distributed through 600, 1,200, then 2,500 school
+                            relationships at 50 paying learners per institution.</p>
+                    </div>
+                    <div>
+                        <div class="scenarios">
+                            <div class="scenario"><b>School</b><span>600 institutions × $799 / month</span><strong>≈
+                                    $5.75M</strong></div>
+                            <div class="scenario"><b>Home</b><span>30,000 Pro learners × $20 /
+                                    month</span><strong>$7.2M</strong></div>
+                            <div class="scenario"><b>Games</b><span>500 venues × $250 /
+                                    month</span><strong>$1.5M</strong></div>
+                            <div class="scenario"><b>Integrations</b><span>25 partners × $24k /
+                                    year</span><strong>$600k</strong></div>
+                            <div class="scenario future"><b>Community</b><span>$10M GMV × illustrative 10% take
+                                    rate</span><strong>$1M</strong></div>
+                        </div>
+                        <p class="market-note"><strong>Illustrative standalone scenarios.</strong> Games excludes events and sponsors; integrations exclude usage fees.
+                            Community represents future upside, not the base forecast.</p>
+                    </div>
+                </div>
+                <div class="footer"><span class="source">All market, acquisition, pricing, retention, and earning
+                        scenarios are Flowst internal management estimates.</span><strong>07 / 10</strong></div>
+            </section>
+            <section class="slide dark" id="slide-8" data-slide="8" aria-labelledby="t8">
+                <div class="head"><span class="label">Technology + defensibility</span><span class="index">08</span>
+                </div>
+                <h2 class="title compact" id="t8">The moat is portable, governed learning evidence, not a model or
+                    content library.</h2>
+                <div class="architecture" aria-label="Flowst technical architecture">
+                    <div class="arch-step"><small>01</small><strong>Responsive PWA</strong></div>
+                    <div class="arch-step"><small>02</small><strong>Agent orchestration</strong></div>
+                    <div class="arch-step"><small>03</small><strong>Multimodal intelligence</strong></div>
+                    <div class="arch-step"><small>04</small><strong>Evidence + feedback layer</strong></div>
+                    <div class="arch-step"><small>05</small><strong>Governance + privacy</strong></div>
+                </div>
+                <div class="defence">
+                    <div>
+                        <div class="comparison">
+                            <div class="compare-row"><b>Content platforms</b><span>Deliver libraries and track
+                                    completion.</span><strong>Flowst adds explanation, evidence, and next
+                                    steps.</strong></div>
+                            <div class="compare-row"><b>General AI chatbots</b><span>Answer prompts in isolated
+                                    conversations.</span><strong>Flowst coordinates bounded specialist roles.</strong>
+                            </div>
+                            <div class="compare-row"><b>Social + professional networks</b><span>Make attention and
+                                    credentials visible.</span><strong>Flowst makes learning progress useful and
+                                    portable.</strong></div>
+                            <div class="compare-row"><b>Gamified learning</b><span>Rewards engagement inside one
+                                    experience.</span><strong>Flowst connects play to a broader evidence loop.</strong>
+                            </div>
+                        </div>
+                        <p class="moat">Teacher authority + specialist orchestration + longitudinal evidence across
+                            contexts.</p>
+                    </div>
+                    <aside class="agent-system">
+                        <div>
+                            <h3>Five roles. One coordinated system.</h3>
+                            <p>Miro, Sofia, Amira, Neo, and Kai orchestrate, clarify, guide, visualize, and practise
+                                within the same governed loop.</p>
+                            <div class="orbit">
+                                <figure><img src="/assets/mascots/miro/avatar.png" alt="Miro">
+                                    <figcaption>Miro</figcaption>
+                                </figure>
+                                <figure><img src="/assets/mascots/sofia/avatar.png" alt="Sofia">
+                                    <figcaption>Sofia</figcaption>
+                                </figure>
+                                <figure><img src="/assets/mascots/amira/avatar.png" alt="Amira">
+                                    <figcaption>Amira</figcaption>
+                                </figure>
+                                <figure><img src="/assets/mascots/neo/avatar.png" alt="Neo">
+                                    <figcaption>Neo</figcaption>
+                                </figure>
+                                <figure><img src="/assets/mascots/kai/avatar.png" alt="Kai">
+                                    <figcaption>Kai</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                        <p class="implementation"><strong>Current implementation:</strong> Qwen and Amazon Nova
+                            multimodal integrations sit behind a provider-flexible orchestration layer.</p>
+                    </aside>
+                </div>
+                <div class="footer"><span class="source">Architecture, integrations, and positioning: Flowst internal
+                        product documentation and category-level comparison.</span><strong>08 / 10</strong></div>
+            </section>
+            <section class="slide" id="slide-9" data-slide="9" aria-labelledby="t9">
+                <div class="head"><span class="label">Traction + sequencing</span><span class="index">09</span></div>
+                <h2 class="title compact" id="t9">Prove the learning loop first. Expand only when each stage earns the
+                    next.</h2>
+                <div class="sequence">
+                    <div class="stage"><b>NOW</b><strong>Nigeria classroom + institution alpha</strong>
+                        <p>Measure participation, recall, explanation quality, teacher usefulness, and
+                            personalized-feedback quality.</p>
+                    </div>
+                    <div class="stage"><b>NEXT</b><strong>Home continuation</strong>
+                        <p>Test recurring learner use and whether evidence remains useful beyond a governed session.</p>
+                    </div>
+                    <div class="stage"><b>EXPAND</b><strong>Tertiary, integrations + Games</strong>
+                        <p>Add channels only after the shared support layer and standalone economics are credible.</p>
+                    </div>
+                    <div class="stage"><b>LATER</b><strong>Flowst Community</strong>
+                        <p>Launch after recurring users, trusted evidence, and marketplace supply exist.</p>
+                    </div>
+                </div>
+                <div class="traction-proof"><span>Functional prototype</span><span>Secured classroom
+                        alpha</span><span>Distribution pipeline</span></div>
+                <div class="risks">
+                    <div class="risk"><b>Learning proof</b><strong>The method must earn trust.</strong>
+                        <p>Use pre/post evidence, educator review, and clear pilot thresholds.</p>
+                    </div>
+                    <div class="risk"><b>Sequencing + pricing</b><strong>Product breadth can outrun focus.</strong>
+                        <p>Use stage gates and require credible standalone economics before expansion.</p>
+                    </div>
+                    <div class="risk"><b>Reliability + trust</b><strong>Learner data and AI outputs need
+                            boundaries.</strong>
+                        <p>Use consent, bounded records, telemetry, fallbacks, and human authority.</p>
+                    </div>
+                </div>
+                <div class="footer"><span class="source">Prototype, alpha, and distribution status are company-reported
+                        traction claims. Risk register: Flowst management assessment.</span><strong>09 / 10</strong>
+                </div>
+            </section>
+            <section class="slide dark" id="slide-10" data-slide="10" aria-labelledby="t10">
+                <div class="head">
+                    <div class="brand"><img src="/assets/brand/flowst-mark-white.png" alt=""><span>Flowst</span></div>
+                    <span class="index">10</span>
+                </div>
+                <h2 class="title compact" id="t10">Fund the evidence. Then build the learning layer that can travel.
+                </h2>
+                <div class="close-layout">
+                    <div class="founder-mini">
+                        <figure class="portrait"><img src="/assets/esther.jpg"
+                                alt="Esther Bawo Tsotso, founder and CTO of Flowst"></figure>
+                        <div class="founder-copy">
+                            <h3>Esther Bawo Tsotso</h3>
+                            <p class="role">Founder & CTO · Design-focused software engineer · Former teacher</p>
+                            <p>Direct classroom understanding meets hands-on ownership of the product, orchestration,
+                                multimodal integrations, and deployment.</p>
+                        </div>
+                    </div>
+                    <div class="ask-area">
+                        <div class="ask-top">
+                            <div class="ask-number"><span>Milestone-tranched round</span><strong>$150k</strong>
+                                <p>At a $4.6M pre-money valuation, structured around evidence and channel readiness.</p>
+                            </div>
+                            <div class="tranches">
+                                <div class="tranche"><b>$15k</b>
+                                    <div><strong>Classroom alpha</strong>
+                                        <p>Run the 30-day pilot and deliver the learning, feedback, and usage evidence
+                                            investors need to assess.</p>
+                                    </div>
+                                </div>
+                                <div class="tranche"><b>$135k</b>
+                                    <div><strong>Shared support layer + distribution</strong>
+                                        <p>Deepen the core system, add focused engineering capacity, and prepare the
+                                            first repeatable revenue channels.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><a class="action" href="/partnerships">Open the product and diligence conversation
+                            <span>→</span></a>
+                    </div>
+                </div>
+                <div class="footer"><span class="source">Fundraising terms and milestone allocation: Flowst management
+                        proposal.</span><strong>10 / 10</strong></div>
+            </section>
         </div>
-
-        <!-- SLIDE 19: TRACTION -->
-        <div class="slide" id="slide-19">
-          <span class="slide-tag">Current Traction</span>
-          <h1 class="slide-title">Current Traction & Operational Readiness</h1>
-          <div class="grid-3" style="gap: 28px; margin-top: 32px;">
-            <div class="card" style="padding: 36px;">
-              <h3 style="font-size: 30px; margin-bottom: 18px; color: var(--accent-blue);">Functional Prototype</h3>
-              <p style="font-size: 24px; margin: 0;">100% of core multi-agent logic built, compiled, and integrated with the Gemini multi-modal API framework.</p>
-            </div>
-            <div class="card" style="padding: 36px;">
-              <h3 style="font-size: 30px; margin-bottom: 18px; color: var(--accent-blue);">Secured Distribution Pipeline</h3>
-              <p style="font-size: 24px; margin: 0;">Exclusive agreement locked for a 30-day closed-loop classroom Alpha Pilot launching immediately upon the school resumption cycle.</p>
-            </div>
-            <div class="card" style="padding: 36px;">
-              <h3 style="font-size: 30px; margin-bottom: 18px; color: var(--accent-blue);">Zero-Cost Marketing Engine</h3>
-              <p style="font-size: 24px; margin: 0;">Built around school-sanctioned student challenge dynamics to eliminate customer acquisition costs.</p>
-            </div>
-          </div>
-          <div class="footer-logo">Flowst</div>
-          <div class="footer-number">20</div>
-        </div>
-
-        <!-- SLIDE 20: THE BALANCED FOUNDING TEAM -->
-        <div class="slide" id="slide-20">
-          <span class="slide-tag">The Founder</span>
-          <h1 class="slide-title">Engineering Capability + Pedagogical Authority</h1>
-          <div class="grid-2" style="gap: 40px; margin-top: 12px; align-items: stretch; grid-template-columns: 1fr;">
-            <div class="card" style="padding: 40px;">
-              <h3 style="font-size: 30px; margin-bottom: 16px; color: var(--accent-blue);">Esther Bawo Tsotso</h3>
-              <p style="font-size: 22px; margin-bottom: 20px;"><strong>Founder & CTO</strong></p>
-              <ul class="founder-list" style="padding-left: 22px; margin: 0;">
-                <li>Software Engineering, MIVA.</li>
-                <li>AltSchool Best Learner '26'.</li>
-                <li>Former Teacher.</li>
-                <li>Leads technical and multi-agent orchestration and design, token routing, and local deployment telemetry.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="footer-logo">Flowst</div>
-          <div class="footer-number">21</div>
-        </div>
-
-        <!-- SLIDE 21: MILESTONE-TRENCHED ASK -->
-        <div class="slide" id="slide-21">
-          <span class="slide-tag">The Milestone-Trenched Ask</span>
-          <h1 class="slide-title">$150,000 Milestone-Trenched Round</h1>
-          <p style="font-size: 30px; max-width: 1500px; margin-bottom: 40px;"><strong>The Ask:</strong> Seeking a $150,000 Milestone-Trenched Round at a market-standard $4.6M Pre-Money valuation baseline.</p>
-          <div class="grid-2" style="gap: 32px;">
-            <div class="card" style="padding: 38px;">
-              <h3 style="font-size: 30px; margin-bottom: 16px; color: var(--accent-blue);">Tranche 1: Phase 1 ($15,000)</h3>
-              <p style="font-size: 23px; margin: 0;">Dedicated strictly to running the 30-day classroom Alpha Pilot, optimizing cloud token overhead, and delivering a verified Telemetry Report on student retention.</p>
-            </div>
-            <div class="card" style="padding: 38px;">
-              <h3 style="font-size: 30px; margin-bottom: 16px; color: var(--accent-blue);">Tranche 2: Phase 2 ($135,000)</h3>
-              <p style="font-size: 23px; margin: 0;">Automatically unlocked against Phase 1 telemetry validation metrics to scale engineering and expand to 600 partnered schools across 6 states.</p>
-            </div>
-          </div>
-          <div class="footer-logo">Flowst</div>
-          <div class="footer-number">22</div>
-        </div>
-
-        <!-- SLIDE 22: CLOSING -->
-        <div class="slide" id="slide-22">
-          <div class="flex-center">
-            <div class="brand-row">
-              <img class="brand-mark" src="../assets/brand/flowst-mark-black.png" alt="Flowst mark">
-              <h1 style="font-size: 80px; margin: 0; color: #06101c;">Flowst</h1>
-            </div>
-
-            <p
-              style="font-size: 46px; max-width: 1200px; margin-top: 24px; line-height: 1.6; color: rgba(248, 250, 252, 0.95); letter-spacing: 3px;">
-              Welcome to the future of immersive digital learning experiences where increase in human capacity and
-              potential is the foundational structure and at the core of our mission
-
-            </p>
-          </div>
-          <div class="footer-logo">Flowst</div>
-          <div class="footer-number">23</div>
-        </div>
-
-        <!-- SLIDE 23: END -->
-        <div class="slide" id="slide-23"
-          style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f8fafc;">
-          <div class="flex-center">
-            <h1 style="font-size: 64px; color: #f8fafc; text-shadow: 0 8px 20px rgba(0,0,0,0.35);">Thank you.</h1>
-          </div>
-          <div class="footer-logo">Flowst</div>
-          <div class="footer-number">24</div>
-        </div>
-
-      </div>
-    </div>
-
+    </main>
     <script>
-      // Navigation Logic
-      let currentSlide = 1;
-      const totalSlides = document.querySelectorAll('.slide').length;
-      const pageIndicator = document.querySelector('.page-indicator');
-      if (pageIndicator) {
-        pageIndicator.innerHTML = `<span id="pageNum">1</span> / ${totalSlides}`;
-      }
-      const isExporting = false;
-
-      function fitDeckToViewport() {
-        const container = document.getElementById('deck-container');
-        const presentation = document.getElementById('presentation');
-        if (!container || !presentation) return;
-
-        if (document.body.classList.contains('exporting-pdf')) {
-          presentation.style.zoom = '1';
-          presentation.style.transform = 'none';
-          container.style.minHeight = 'auto';
-          return;
-        }
-
-        const isMobileLayout = window.matchMedia('(max-width: 900px)').matches;
-        if (isMobileLayout) {
-          presentation.style.zoom = '1';
-          presentation.style.transform = 'none';
-          container.style.minHeight = 'auto';
-          return;
-        }
-
-        const horizontalPadding = 64;
-        const viewportWidth = Math.max(window.innerWidth - horizontalPadding, 360);
-        const baseWidth = 1920;
-        const scale = Math.min(viewportWidth / baseWidth, 1);
-
-        if (window.CSS && CSS.supports && CSS.supports('zoom', '1')) {
-          presentation.style.zoom = String(scale);
-          presentation.style.transform = 'none';
-          container.style.minHeight = 'auto';
-        } else {
-          presentation.style.zoom = '1';
-          presentation.style.transform = `scale(${scale})`;
-
-          const slidesCount = document.querySelectorAll('.slide').length || 1;
-          const baseHeight = 1080;
-          const slideGap = 48;
-          const scaledDeckHeight = (baseHeight * slidesCount + slideGap * (slidesCount - 1)) * scale;
-          container.style.minHeight = `${Math.ceil(scaledDeckHeight) + 120}px`;
-        }
-      }
-
-      function updateSlides() {
-        const slides = document.querySelectorAll('.slide');
-        slides.forEach((slide, index) => {
-          slide.classList.toggle('active', index + 1 === currentSlide);
-        });
-
-        const targetSlide = slides[currentSlide - 1];
-        if (targetSlide) {
-          targetSlide.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      }
-
-      fitDeckToViewport();
-      window.addEventListener('resize', fitDeckToViewport);
-
-
-      document.addEventListener('keydown', (e) => {
-        const editingDeck = document.activeElement?.closest?.('#presentation');
-        if (editingDeck && !e.ctrlKey && !e.metaKey && !e.altKey) return;
-
-        if (e.key === 'ArrowRight' || e.key === 'Space') {
-          if (currentSlide < totalSlides) {
-            currentSlide++;
-            updateSlides();
-          }
-        } else if (e.key === 'ArrowLeft') {
-          if (currentSlide > 1) {
-            currentSlide--;
-            updateSlides();
-          }
-        }
-      });
+        (function () {
+            var slides = Array.from(document.querySelectorAll(".slide")), current = 0, page = document.getElementById("pageNum"), shell = document.getElementById("shell"), deck = document.getElementById("presentation");
+            function fit() { if (document.body.classList.contains("exporting") || matchMedia("(max-width:900px)").matches) { shell.style.zoom = "1"; shell.style.transform = "none"; shell.style.marginBottom = "0"; return } var scale = Math.min(Math.max(innerWidth - 64, 360) / 1920, 1); if (CSS.supports && CSS.supports("zoom", "1")) { shell.style.zoom = String(scale); shell.style.transform = "none"; shell.style.marginBottom = "0" } else { shell.style.zoom = "1"; shell.style.transform = "scale(" + scale + ")"; shell.style.marginBottom = -((deck.offsetHeight || 0) * (1 - scale)) + "px" } }
+            function set(i) { current = Math.max(0, Math.min(slides.length - 1, i)); page.textContent = String(current + 1) }
+            function go(d) { var n = Math.max(0, Math.min(slides.length - 1, current + d)); set(n); slides[n].scrollIntoView({ behavior: "smooth", block: "center" }) }
+            document.getElementById("prev").onclick = function () { go(-1) }; document.getElementById("next").onclick = function () { go(1) };
+            document.addEventListener("keydown", function (e) { if (e.target && /input|textarea|select|button/i.test(e.target.tagName)) return; if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.code === "Space") { e.preventDefault(); go(1) } if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); go(-1) } });
+            var observer = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting && entry.intersectionRatio > .55) set(slides.indexOf(entry.target)) }) }, { threshold: [.55] }); slides.forEach(function (s) { observer.observe(s) });
+            document.getElementById("download").onclick = async function () { var button = this, old = button.textContent; button.textContent = "Preparing…"; button.disabled = true; document.body.classList.add("exporting"); fit(); try { if (document.fonts && document.fonts.ready) await document.fonts.ready; await html2pdf().set({ margin: 0, filename: "Flowst-Investor-Pitch.pdf", image: { type: "jpeg", quality: .98 }, html2canvas: { scale: 1, useCORS: true, backgroundColor: "#f4f8fd", windowWidth: 1920 }, jsPDF: { unit: "px", format: [1920, 1080], orientation: "landscape", hotfixes: ["px_scaling"] }, pagebreak: { mode: [] } }).from(deck).save() } catch (error) { console.error(error); print() } finally { document.body.classList.remove("exporting"); button.textContent = old; button.disabled = false; fit() } };
+            fit(); addEventListener("resize", fit); addEventListener("load", fit);
+        }());
     </script>
 </body>
 

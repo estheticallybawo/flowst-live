@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { ChangeEvent, CSSProperties, ReactNode } from "react";
 
 /**
- * Flowst Input — soft field on a white surface. Optionally renders an
+ * Flowst Input ,  soft field on a white surface. Optionally renders an
  * attached soft-rectangle action button inside the same control.
  */
 interface InputProps {
