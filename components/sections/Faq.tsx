@@ -44,7 +44,7 @@ const ITEMS: AccordionItem[] = [
   },
   {
     q: "Is there science behind how Flowst helps people learn?",
-    a: "Yes. Flowst is inspired by research showing active learning methods—like retrieval practice, elaboration, reflection, and explaining ideas in your own words—lead to deeper understanding than passive reading.",
+    a: "Yes. Flowst is inspired by research showing active learning methods, like retrieval practice, elaboration, reflection, and explaining ideas in your own words, lead to deeper understanding than passive reading.",
   },
 ];
 

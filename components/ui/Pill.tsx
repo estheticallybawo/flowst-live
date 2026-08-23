@@ -2,17 +2,15 @@ import type { CSSProperties, ReactNode } from "react";
 import type { PillColor } from "@/lib/agents";
 
 /**
- * Flowst emphasis Pill — solid pastel chip labels like the hero reference.
+ * Flowst emphasis Pill ,  solid pastel chip labels like the hero reference.
  * Text stays dark; color lives in the pill fill.
  */
 const FILLS: Record<PillColor, string> = {
   amber: "#f5e5c8d0",
   mint: "#c89eebd0",
   sage: "#dde6a9be",
-  rose: "#ffc5bad3",
   blue: "#c9dbffd0",
   orange: "#ffd39ac4",
-  magenta: "#f4a9cfc7",
   lavender: "#c7c2ffc9",
 };
 

@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { eyebrowToneClass } from "@/lib/eyebrows";
 
 /** Shared layout primitives for marketing sections. */
 
@@ -30,18 +31,9 @@ export function Section({
 }
 
 export function Eyebrow({ children }: { children: ReactNode }) {
+  const label = typeof children === "string" ? children : "Flowst";
   return (
-    <div
-      style={{
-        fontFamily: "var(--font-body)",
-        fontSize: "0.8rem",
-        fontWeight: 600,
-        letterSpacing: "0.14em",
-        textTransform: "uppercase",
-        color: "var(--color-soft-muted)",
-        marginBottom: "0.9rem",
-      }}
-    >
+    <div className={`marketing-eyebrow ${eyebrowToneClass(label)}`} style={{ marginBottom: "0.9rem" }}>
       {children}
     </div>
   );

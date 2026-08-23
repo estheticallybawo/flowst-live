@@ -3,7 +3,7 @@
 import type { CSSProperties, MouseEvent, ReactNode } from "react";
 
 /**
- * Flowst Button — soft-rectangle CTA, not a pill.
+ * Flowst Button ,  soft-rectangle CTA, not a pill.
  * - solid/accent: flat Flowst grey primary CTA
  * - glass: frosted nav/surface CTA
  * - ghost: quiet secondary CTA

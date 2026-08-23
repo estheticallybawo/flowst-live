@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL } from "../site.ts";
 
 interface WelcomeEmailOptions {
   name?: string;

@@ -7,6 +7,7 @@ import { Pill } from "../ui/Pill";
 const AGENT_PILL_COLORS: Record<AgentId, PillColor> = {
   miro: "lavender",
   sofia: "amber",
+  neo: "blue",
   amira: "orange",
   kai: "mint",
 };
@@ -60,10 +61,10 @@ function ProfileList({ items }: { items: readonly string[] }) {
 
 export function AgentProfileView({ agent }: { agent: AgentProfile }) {
   return (
-    <main className="agent-profile__main">
-      <Link href="/#agents" className="profile-back-link">
+    <div className="agent-profile__main">
+      <Link href="/agents" className="profile-back-link">
         <span aria-hidden="true">←</span>
-        Back to active agents
+        Back to all agents
       </Link>
 
       <div className="agent-profile__hero">
@@ -127,11 +128,11 @@ export function AgentProfileView({ agent }: { agent: AgentProfile }) {
           <ProfileList items={agent.goals} />
         </ProfileSection>
 
-        <Link href="/#agents" className="agent-card__link profile-section--wide">
-          Explore the other active agents
+        <Link href="/agents" className="agent-card__link profile-section--wide">
+          Explore the other agents
           <Arrow size={18} />
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

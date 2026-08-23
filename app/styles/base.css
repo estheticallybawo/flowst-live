@@ -82,10 +82,9 @@ input, textarea, select, button { box-sizing: border-box; }
 .flowst-pill--amber  { background: var(--pill-amber); }
 .flowst-pill--mint   { background: var(--pill-mint); }
 .flowst-pill--sage   { background: var(--pill-sage); }
-.flowst-pill--rose   { background: var(--pill-rose); }
+.flowst-pill--mint   { background: var(--pill-mint); }
 .flowst-pill--blue   { background: var(--pill-blue); }
 .flowst-pill--orange { background: var(--pill-orange); }
-.flowst-pill--magenta{ background: var(--pill-magenta); }
 .flowst-pill--lavender { background: var(--pill-lavender); }
 
 @media (prefers-reduced-motion: reduce) {

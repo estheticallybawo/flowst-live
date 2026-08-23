@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import type { CSSProperties } from "react";
 
 /**
- * Flowst Accordion — neumorphic FAQ stack. Each item expands with a smooth
+ * Flowst Accordion ,  neumorphic FAQ stack. Each item expands with a smooth
  * grid-template-rows transition. Accessible: button headers, aria-expanded,
  * region semantics. `items` is [{ q, a }]; `defaultOpen` is the initially
  * open index (or -1).

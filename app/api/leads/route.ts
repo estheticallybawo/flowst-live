@@ -1,283 +1,142 @@
-import { renderWelcomeEmail } from "@/lib/email/welcome";
+import { renderWelcomeEmail } from "../../../lib/email/welcome.ts";
 
-export type LeadType = "notify" | "demo";
+export type LeadType = "notify" | "demo" | "contact" | "feature_request";
+interface BaseLead { type: LeadType; name?: string; email: string; source: string; createdAt: string; }
+export interface NotifyLead extends BaseLead { type: "notify"; }
+export interface DemoLead extends BaseLead { type: "demo"; organization?: string; role?: string; audienceSize?: string; message?: string; }
+export interface ContactLead extends BaseLead { type: "contact"; name: string; reason: string; organization?: string; message: string; privacyAccepted: true; }
+export interface FeatureRequestLead extends BaseLead { type: "feature_request"; name: string; productArea: string; problem: string; proposedImprovement: string; beneficiaries: string; importance: string; supportingDetail?: string; privacyAccepted: true; }
+export type LeadPayload = NotifyLead | DemoLead | ContactLead | FeatureRequestLead;
 
-export interface LeadPayload {
-  type: LeadType;
-  name?: string;
-  email: string;
-  organization?: string;
-  role?: string;
-  audienceSize?: string;
-  message?: string;
-  source: string;
-  createdAt: string;
-}
-
-interface DestinationResult {
-  ok: boolean;
-  status: number;
-  error?: string;
-}
-
+interface DestinationResult { ok: boolean; status: number; }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const BREVO_CONTACTS_URL = "https://api.brevo.com/v3/contacts";
-const BREVO_TRANSACTIONAL_EMAIL_URL = "https://api.brevo.com/v3/smtp/email";
-const GENERIC_LEAD_ERROR = "We couldn't add you to the list yet. Please try again.";
+const BREVO_EMAIL_URL = "https://api.brevo.com/v3/smtp/email";
+const GENERIC_ERROR = "We couldn't deliver your request yet. Please try again.";
 
-function clean(value: unknown): string | undefined {
+function clean(value: unknown, max = 1000): string | undefined {
   if (typeof value !== "string") return undefined;
-  const trimmed = value.trim();
-  return trimmed.length ? trimmed.slice(0, 1000) : undefined;
+  const normalized = value.replace(/\0/g, "").replace(/\r\n/g, "\n").trim();
+  return normalized ? normalized.slice(0, max) : undefined;
+}
+function listId(value?: string) { const id = value ? Number.parseInt(value, 10) : NaN; return Number.isFinite(id) ? id : undefined; }
+function escapeHtml(value: string) { return value.replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;" })[char] || char); }
+
+async function postWebhook(payload: LeadPayload): Promise<DestinationResult | null> {
+  const url = process.env.FLOWST_LEAD_WEBHOOK_URL;
+  if (!url) return null;
+  try {
+    const headers: Record<string,string> = { "content-type": "application/json" };
+    if (process.env.FLOWST_LEAD_WEBHOOK_SECRET) headers.authorization = `Bearer ${process.env.FLOWST_LEAD_WEBHOOK_SECRET}`;
+    const response = await fetch(url, { method: "POST", headers, body: JSON.stringify(payload) });
+    return { ok: response.ok, status: response.ok ? 200 : 502 };
+  } catch { return { ok: false, status: 502 }; }
 }
 
-function parseListId(value: string | undefined): number | undefined {
-  if (!value) return undefined;
-  const id = Number.parseInt(value, 10);
-  return Number.isFinite(id) ? id : undefined;
-}
-
-function firstName(name: string | undefined): string | undefined {
-  if (!name) return undefined;
-  return name.trim().split(/\s+/)[0];
-}
-
-function compactAttributes(attributes: Record<string, string | undefined>): Record<string, string> {
-  const compacted: Record<string, string> = {};
-
-  for (const [key, value] of Object.entries(attributes)) {
-    if (typeof value === "string" && value.length > 0) {
-      compacted[key] = value;
-    }
-  }
-
-  return compacted;
-}
-
-function brevoAttributes(payload: LeadPayload) {
-  const attributes: Record<string, string | undefined> = {
-    FIRSTNAME: firstName(payload.name),
-  };
-
-  // Keep custom Flowst metadata opt-in because Brevo rejects unknown contact
-  // attributes. Create these attributes in Brevo first, then set this env var.
-  if (process.env.BREVO_ENABLE_CUSTOM_ATTRIBUTES === "true") {
-    attributes.FLOWST_TYPE = payload.type;
-    attributes.FLOWST_SOURCE = payload.source;
-    attributes.FLOWST_CREATED_AT = payload.createdAt;
-    attributes.ORGANIZATION = payload.organization;
-    attributes.ROLE = payload.role;
-    attributes.AUDIENCE_SIZE = payload.audienceSize;
-    attributes.MESSAGE = payload.message;
-  }
-
-  return compactAttributes(attributes);
-}
-
-async function postBrevoContact({
-  apiKey,
-  listId,
-  payload,
-  attributes,
-}: {
-  apiKey: string;
-  listId: number;
-  payload: LeadPayload;
-  attributes: Record<string, string>;
-}) {
-  const body: Record<string, unknown> = {
-    email: payload.email,
-    listIds: [listId],
-    updateEnabled: true,
-  };
-
-  if (Object.keys(attributes).length > 0) {
-    body.attributes = attributes;
-  }
-
-  return fetch(BREVO_CONTACTS_URL, {
-    method: "POST",
-    headers: {
-      accept: "application/json",
-      "api-key": apiKey,
-      "content-type": "application/json",
-    },
-    body: JSON.stringify(body),
-  });
-}
-
-async function sendToBrevo(payload: LeadPayload): Promise<DestinationResult | null> {
+async function postBrevoContact(payload: NotifyLead | DemoLead): Promise<DestinationResult | null> {
   const apiKey = process.env.BREVO_API_KEY;
-  if (!apiKey) return null;
-
-  const listId = parseListId(
-    payload.type === "demo"
-      ? (process.env.BREVO_DEMO_LIST_ID ?? process.env.BREVO_WAITLIST_LIST_ID)
-      : process.env.BREVO_WAITLIST_LIST_ID,
-  );
-
-  if (!listId) {
-    return {
-      ok: false,
-      status: 503,
-      error: GENERIC_LEAD_ERROR,
-    };
-  }
-
-  const attributes = brevoAttributes(payload);
-  const firstResponse = await postBrevoContact({ apiKey, listId, payload, attributes });
-
-  if (firstResponse.ok) return { ok: true, status: 200 };
-
-  // If Brevo rejects contact attributes, still capture the email by retrying
-  // without attributes. This avoids showing a failure when the contact can be saved.
-  if (Object.keys(attributes).length > 0) {
-    const retryResponse = await postBrevoContact({
-      apiKey,
-      listId,
-      payload,
-      attributes: {},
-    });
-
-    if (retryResponse.ok) return { ok: true, status: 200 };
-  }
-
-  return { ok: false, status: 502, error: GENERIC_LEAD_ERROR };
+  const targetList = listId(payload.type === "demo" ? process.env.BREVO_DEMO_LIST_ID ?? process.env.BREVO_WAITLIST_LIST_ID : process.env.BREVO_WAITLIST_LIST_ID);
+  if (!apiKey || !targetList) return null;
+  const attributes: Record<string,string> = {};
+  if (payload.name) attributes.FIRSTNAME = payload.name.split(/\s+/)[0];
+  const response = await fetch(BREVO_CONTACTS_URL, {
+    method: "POST",
+    headers: { accept: "application/json", "api-key": apiKey, "content-type": "application/json" },
+    body: JSON.stringify({ email: payload.email, listIds: [targetList], updateEnabled: true, ...(Object.keys(attributes).length ? { attributes } : {}) }),
+  });
+  return { ok: response.ok, status: response.ok ? 200 : 502 };
 }
 
-async function sendWelcomeEmail(payload: LeadPayload): Promise<DestinationResult | null> {
-  if (payload.type !== "notify") return null;
-  if (process.env.BREVO_SEND_WELCOME_EMAIL !== "true") return null;
+async function sendWelcome(payload: NotifyLead) {
+  if (process.env.BREVO_SEND_WELCOME_EMAIL !== "true" || !process.env.BREVO_API_KEY || !process.env.BREVO_SENDER_EMAIL) return;
+  const rendered = renderWelcomeEmail({ name: payload.name });
+  try {
+    await fetch(BREVO_EMAIL_URL, {
+      method: "POST",
+      headers: { accept: "application/json", "api-key": process.env.BREVO_API_KEY, "content-type": "application/json" },
+      body: JSON.stringify({
+        sender: { name: process.env.BREVO_SENDER_NAME ?? "Flowst", email: process.env.BREVO_SENDER_EMAIL },
+        to: [{ email: payload.email, ...(payload.name ? { name: payload.name } : {}) }],
+        replyTo: { name: process.env.BREVO_SENDER_NAME ?? "Flowst", email: process.env.BREVO_REPLY_TO_EMAIL ?? process.env.BREVO_SENDER_EMAIL },
+        subject: rendered.subject, htmlContent: rendered.html, textContent: rendered.text,
+      }),
+    });
+  } catch (error) { console.error("Flowst welcome email failed.", error instanceof Error ? error.message : "Unknown error"); }
+}
 
+function supportRows(payload: ContactLead | FeatureRequestLead): Array<[string,string]> {
+  if (payload.type === "contact") return [["Type","Contact"],["Name",payload.name],["Email",payload.email],["Reason",payload.reason],["Organization",payload.organization ?? ", "],["Message",payload.message],["Source",payload.source],["Created",payload.createdAt]];
+  return [["Type","Feature request"],["Name",payload.name],["Email",payload.email],["Product area",payload.productArea],["Problem",payload.problem],["Proposed improvement",payload.proposedImprovement],["Beneficiaries",payload.beneficiaries],["Importance",payload.importance],["Supporting detail",payload.supportingDetail ?? ", "],["Source",payload.source],["Created",payload.createdAt]];
+}
+
+async function postSupportEmail(payload: ContactLead | FeatureRequestLead): Promise<DestinationResult | null> {
   const apiKey = process.env.BREVO_API_KEY;
   const senderEmail = process.env.BREVO_SENDER_EMAIL;
-
-  if (!apiKey || !senderEmail) return null;
-
-  const { subject, html, text } = renderWelcomeEmail({ name: payload.name });
-  const senderName = process.env.BREVO_SENDER_NAME ?? "Flowst";
-  const replyToEmail = process.env.BREVO_REPLY_TO_EMAIL ?? senderEmail;
-
-  const body: Record<string, unknown> = {
-    sender: {
-      name: senderName,
-      email: senderEmail,
-    },
-    to: [
-      {
-        email: payload.email,
-        ...(payload.name ? { name: payload.name } : {}),
-      },
-    ],
-    subject,
-    htmlContent: html,
-    textContent: text,
-    replyTo: {
-      name: senderName,
-      email: replyToEmail,
-    },
-  };
-
-  const response = await fetch(BREVO_TRANSACTIONAL_EMAIL_URL, {
-    method: "POST",
-    headers: {
-      accept: "application/json",
-      "api-key": apiKey,
-      "content-type": "application/json",
-    },
-    body: JSON.stringify(body),
-  });
-
-  if (!response.ok) {
-    return { ok: false, status: response.status, error: "Welcome email failed." };
-  }
-
-  return { ok: true, status: 200 };
-}
-
-async function safelySendWelcomeEmail(payload: LeadPayload) {
+  const supportEmail = process.env.FLOWST_SUPPORT_EMAIL;
+  if (!apiKey || !senderEmail || !supportEmail) return null;
+  const rows = supportRows(payload);
+  const html = `<h1>${payload.type === "contact" ? "Flowst contact request" : "Flowst feature request"}</h1><table style="border-collapse:collapse">${rows.map(([label,value]) => `<tr><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">${escapeHtml(label)}</th><td style="white-space:pre-wrap;padding:8px;border-bottom:1px solid #ddd">${escapeHtml(value)}</td></tr>`).join("")}</table>`;
   try {
-    const result = await sendWelcomeEmail(payload);
-
-    if (result && !result.ok) {
-      console.error("Flowst welcome email failed.", { status: result.status });
-    }
-  } catch (error) {
-    console.error(
-      "Flowst welcome email failed.",
-      error instanceof Error ? error.message : "Unknown error",
-    );
-  }
+    const response = await fetch(BREVO_EMAIL_URL, {
+      method: "POST",
+      headers: { accept: "application/json", "api-key": apiKey, "content-type": "application/json" },
+      body: JSON.stringify({
+        sender: { name: process.env.BREVO_SENDER_NAME ?? "Flowst", email: senderEmail },
+        to: [{ email: supportEmail }],
+        replyTo: { name: payload.name, email: payload.email },
+        subject: payload.type === "contact" ? `Flowst contact: ${payload.reason}` : `Flowst feature request: ${payload.productArea}`,
+        htmlContent: html,
+        textContent: rows.map(([label,value]) => `${label}: ${value}`).join("\n\n"),
+      }),
+    });
+    return { ok: response.ok, status: response.ok ? 200 : 502 };
+  } catch { return { ok: false, status: 502 }; }
 }
 
-async function sendToWebhook(payload: LeadPayload): Promise<DestinationResult | null> {
-  const webhookUrl = process.env.FLOWST_LEAD_WEBHOOK_URL;
-  if (!webhookUrl) return null;
-
-  const headers: Record<string, string> = {
-    "content-type": "application/json",
-  };
-
-  if (process.env.FLOWST_LEAD_WEBHOOK_SECRET) {
-    headers.authorization = `Bearer ${process.env.FLOWST_LEAD_WEBHOOK_SECRET}`;
-  }
-
-  const response = await fetch(webhookUrl, {
-    method: "POST",
-    headers,
-    body: JSON.stringify(payload),
-  });
-
-  if (!response.ok) {
-    return { ok: false, status: 502, error: GENERIC_LEAD_ERROR };
-  }
-
-  return { ok: true, status: 200 };
+function base(body: Record<string,unknown>, type: LeadType, email: string): BaseLead {
+  return { type, email, name: clean(body.name, 100), source: clean(body.source, 200) ?? "useflowst.com", createdAt: new Date().toISOString() };
 }
+function required(body: Record<string,unknown>, key: string, max: number): string | null { return clean(body[key], max) ?? null; }
 
 export async function POST(request: Request) {
-  let body: Record<string, unknown>;
+  let body: Record<string,unknown>;
+  try { body = await request.json(); } catch { return Response.json({ ok:false, error:"Invalid JSON payload." }, { status:400 }); }
 
-  try {
-    body = await request.json();
-  } catch {
-    return Response.json({ ok: false, error: "Invalid JSON payload." }, { status: 400 });
+  const type = clean(body.type, 30) as LeadType | undefined;
+  if (!type || !["notify","demo","contact","feature_request"].includes(type)) return Response.json({ ok:false, error:"Unsupported request type." }, { status:400 });
+  if (clean(body.companyWebsite, 200)) return Response.json({ ok:true });
+  const email = clean(body.email, 254)?.toLowerCase();
+  if (!email || !EMAIL_RE.test(email)) return Response.json({ ok:false, error:"A valid email address is required." }, { status:400 });
+
+  if (type === "notify" || type === "demo") {
+    const shared = base(body, type, email);
+    const payload: NotifyLead | DemoLead = type === "notify"
+      ? { ...shared, type }
+      : { ...shared, type, organization: clean(body.organization,150), role: clean(body.role,100), audienceSize: clean(body.audienceSize,50), message: clean(body.message,2000) };
+    const brevo = await postBrevoContact(payload);
+    if (brevo?.ok) { if (payload.type === "notify") void sendWelcome(payload); return Response.json({ ok:true, destination:"brevo" }); }
+    const webhook = await postWebhook(payload);
+    if (webhook?.ok) return Response.json({ ok:true, destination:"webhook" });
+    return Response.json({ ok:false, error:GENERIC_ERROR }, { status:brevo?.status ?? webhook?.status ?? 503 });
   }
 
-  const type = clean(body.type);
-  const email = clean(body.email)?.toLowerCase();
+  if (body.privacyAccepted !== true) return Response.json({ ok:false, error:"Privacy acceptance is required." }, { status:400 });
+  const name = required(body,"name",100);
+  if (!name) return Response.json({ ok:false, error:"Your name is required." }, { status:400 });
 
-  if (type !== "notify" && type !== "demo") {
-    return Response.json({ ok: false, error: "Lead type must be notify or demo." }, { status: 400 });
+  let payload: ContactLead | FeatureRequestLead;
+  if (type === "contact") {
+    const reason = required(body,"reason",100), message = required(body,"message",3000);
+    if (!reason || !message) return Response.json({ ok:false, error:"A reason and message are required." }, { status:400 });
+    payload = { ...base(body,type,email), type, name, reason, organization:clean(body.organization,150), message, privacyAccepted:true };
+  } else {
+    const productArea=required(body,"productArea",100), problem=required(body,"problem",2000), proposedImprovement=required(body,"proposedImprovement",2000), beneficiaries=required(body,"beneficiaries",300), importance=required(body,"importance",100);
+    if (!productArea || !problem || !proposedImprovement || !beneficiaries || !importance) return Response.json({ ok:false, error:"Please complete every required feature-request field." }, { status:400 });
+    payload = { ...base(body,type,email), type, name, productArea, problem, proposedImprovement, beneficiaries, importance, supportingDetail:clean(body.supportingDetail,2000), privacyAccepted:true };
   }
 
-  if (!email || !EMAIL_RE.test(email)) {
-    return Response.json({ ok: false, error: "A valid email address is required." }, { status: 400 });
-  }
-
-  const payload: LeadPayload = {
-    type,
-    email,
-    name: clean(body.name),
-    organization: clean(body.organization),
-    role: clean(body.role),
-    audienceSize: clean(body.audienceSize),
-    message: clean(body.message),
-    source: clean(body.source) ?? "useflowst.com",
-    createdAt: new Date().toISOString(),
-  };
-
-  const brevoResult = await sendToBrevo(payload);
-  if (brevoResult?.ok) {
-    await safelySendWelcomeEmail(payload);
-    return Response.json({ ok: true, destination: "brevo" });
-  }
-
-  const webhookResult = await sendToWebhook(payload);
-  if (webhookResult?.ok) return Response.json({ ok: true, destination: "webhook" });
-
-  const error = brevoResult?.error ?? webhookResult?.error ?? GENERIC_LEAD_ERROR;
-  const status = brevoResult?.status ?? webhookResult?.status ?? 503;
-
-  return Response.json({ ok: false, error }, { status });
+  const [emailResult, webhookResult] = await Promise.all([postSupportEmail(payload), postWebhook(payload)]);
+  const destinations = [emailResult?.ok ? "email" : null, webhookResult?.ok ? "webhook" : null].filter(Boolean);
+  if (destinations.length) return Response.json({ ok:true, destinations });
+  return Response.json({ ok:false, error:GENERIC_ERROR }, { status:emailResult?.status ?? webhookResult?.status ?? 503 });
 }

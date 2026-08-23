@@ -7,10 +7,11 @@ import { AgentAvatar } from "../ui/AgentAvatar";
 import { Section, Eyebrow, SectionTitle } from "./Section";
 
 const GUIDE_COPY: Record<AgentId, string> = {
-  miro: "Miro structures the focused route and closes the learning session with a clear next step.",
-  sofia: "Sofia teaches for clarity, helping an idea make sense before the learner has to explain it.",
-  amira: "Amira creates a supported moment to practise turning quiet understanding into spoken clarity.",
-  kai: "Kai checks understanding, surfaces a review need when it matters, and leads into proof of progress.",
+  miro: "Miro prepares the grounded route and carries relevant context into the next experience.",
+  sofia: "Sofia finds the clearest way into a difficult concept before practice continues.",
+  neo: "Neo makes relationships visible through purposeful diagrams and interactive activities.",
+  amira: "Amira teaches through grounded conversation, guided questions, text, and voice.",
+  kai: "Kai turns recall, explanation, and application into useful evidence of progress.",
 };
 
 export function AgentsLibrary() {

@@ -25,10 +25,11 @@
                   inset 0 1px 1px rgba(255, 255, 255, 0.82);
 
   /* Ambient accent glows (place behind active containers/avatars) */
-  --glow-sofia: 0 0 64px rgba(255, 200, 97, 0.28);
-  --glow-miro: 0 0 64px rgba(129, 121, 223, 0.26);
-  --glow-amira: 0 0 64px rgba(255, 138, 37, 0.25);
-  --glow-kai: 0 0 64px hsla(283, 75%, 63%, 0.192);
+  --glow-sofia: 0 14px 42px rgba(190, 141, 58, 0.14);
+  --glow-neo: 0 14px 42px rgba(74, 130, 168, 0.14);
+  --glow-miro: 0 14px 42px rgba(103, 96, 176, 0.14);
+  --glow-amira: 0 14px 42px rgba(192, 103, 28, 0.14);
+  --glow-kai: 0 14px 42px rgba(132, 87, 164, 0.14);
 
   /* Motion */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */

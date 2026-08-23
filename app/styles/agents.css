@@ -1,11 +1,13 @@
 /* Active agent accents and agent-specific layouts. */
 :root {
-  --agent-sofia: #fad795;
+  --agent-sofia: #e8bd72;
+  --agent-neo: #86afcc;
   --agent-miro: #b3adf5;
   --agent-amira: #fab87f;
   --agent-kai: #c89eeb;
 
-  --agent-sofia-soft: rgba(255, 200, 97, 0.24);
+  --agent-sofia-soft: rgba(232, 189, 114, 0.22);
+  --agent-neo-soft: rgba(134, 175, 204, 0.2);
   --agent-miro-soft: rgba(129, 121, 223, 0.18);
   --agent-amira-soft: rgba(255, 138, 37, 0.18);
   --agent-kai-soft: rgba(158, 30, 190, 0.18);
@@ -13,10 +15,8 @@
   --pill-amber: #FFDFA2;
   --pill-mint: #c89eeb;
   --pill-sage: #DDE6A9;
-  --pill-rose: #ffedba;
   --pill-blue: #C9DBFF;
   --pill-orange: #FFD39A;
-  --pill-magenta: #F4A9CF;
   --pill-lavender: #C7C2FF;
 }
 
@@ -39,15 +39,21 @@
 
 .agent-card,
 .agent-profile {
-  --agent-accent: var(--agent-sofia);
-  --agent-soft: var(--agent-sofia-soft);
-  --agent-glow: var(--glow-sofia);
+  --agent-accent: var(--agent-miro);
+  --agent-soft: var(--agent-miro-soft);
+  --agent-glow: var(--glow-miro);
 }
 
 [data-agent="sofia"] {
   --agent-accent: var(--agent-sofia);
   --agent-soft: var(--agent-sofia-soft);
   --agent-glow: var(--glow-sofia);
+}
+
+[data-agent="neo"] {
+  --agent-accent: var(--agent-neo);
+  --agent-soft: var(--agent-neo-soft);
+  --agent-glow: var(--glow-neo);
 }
 
 [data-agent="miro"] {

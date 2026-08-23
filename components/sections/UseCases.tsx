@@ -25,7 +25,7 @@ const LEARNERS: { icon: keyof typeof ICONS; title: string; body: string; tint: s
     icon: "Heart",
     title: "Lifelong learners",
     body: "Stay curious without losing track of the ideas you want to keep.",
-    tint: "var(--pill-rose)",
+    tint: "var(--pill-mint)",
   },
 ];
 

@@ -9,12 +9,14 @@ import type { AgentId } from "@/lib/agents";
 const SOFT: Record<AgentId, string> = {
   miro: "var(--agent-miro-soft)",
   sofia: "var(--agent-sofia-soft)",
+  neo: "var(--agent-neo-soft)",
   amira: "var(--agent-amira-soft)",
   kai: "var(--agent-kai-soft)",
 };
 const GLOW: Record<AgentId, string> = {
   miro: "var(--glow-miro)",
   sofia: "var(--glow-sofia)",
+  neo: "var(--glow-neo)",
   amira: "var(--glow-amira)",
   kai: "var(--glow-kai)",
 };
@@ -31,7 +33,7 @@ interface AgentAvatarProps {
 export function AgentAvatar({
   src,
   alt = "",
-  agent = "sofia",
+  agent = "amira",
   size = 120,
   glow = true,
   style,

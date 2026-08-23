@@ -10,6 +10,7 @@ import type { AgentId } from "@/lib/agents";
 const GLOWS: Record<AgentId, string> = {
   miro: "var(--glow-miro)",
   sofia: "var(--glow-sofia)",
+  neo: "var(--glow-neo)",
   amira: "var(--glow-amira)",
   kai: "var(--glow-kai)",
 };

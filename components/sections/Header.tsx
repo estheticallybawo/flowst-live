@@ -1,121 +1,167 @@
 "use client";
 
-import { useState } from "react";
-import { Button } from "../ui/Button";
-import { DEMO_GATE_URL } from "@/lib/site";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { useNotify } from "@/components/NotifyProvider";
+import { NAVIGATION_GROUPS, PRIMARY_LINKS } from "@/lib/navigation";
 
-const LINKS = [
-  { label: "About", href: "#how-it-works" },
-  { label: "Features", href: "#Features" },
-  { label: "Roadmap", href: "#roadmap" },
-  { label: "Blog", href: "#blog" },
-  { label: "Partnership", href: "#institutions" },
-  { label: "FAQ", href: "#faq" },
-];
+function isActive(pathname: string, href: string) {
+  return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+}
 
 export function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const { notify } = useNotify();
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [navVisible, setNavVisible] = useState(true);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    let previousPosition = window.scrollY;
+    let animationFrame: number | null = null;
+
+    const updateVisibility = () => {
+      const currentPosition = window.scrollY;
+
+      if (currentPosition <= 32 || currentPosition < previousPosition || openMenu || mobileOpen) {
+        setNavVisible(true);
+      } else if (currentPosition > previousPosition && currentPosition > 96) {
+        setNavVisible(false);
+      }
+
+      previousPosition = currentPosition;
+      animationFrame = null;
+    };
+
+    const handleScroll = () => {
+      if (animationFrame === null) {
+        animationFrame = window.requestAnimationFrame(updateVisibility);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
+    };
+  }, [openMenu, mobileOpen]);
+
+  useEffect(() => {
+    setNavVisible(true);
+  }, [pathname]);
+  useEffect(() => {
+    const close = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("pointerdown", close);
+    window.addEventListener("keydown", escape);
+    return () => {
+      window.removeEventListener("pointerdown", close);
+      window.removeEventListener("keydown", escape);
+    };
+  }, []);
+
+  const closeAll = () => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+  };
 
   return (
-    <header
-      style={{
-        position: "sticky",
-        top: 16,
-        zIndex: 40,
-        marginTop: 16,
-        display: "flex",
-        justifyContent: "center",
-        padding: "0 16px",
-      }}
-    >
-      <nav
-        style={{
-          width: "100%",
-          maxWidth: "var(--container-max)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "1.5rem",
-          background: "var(--color-surface-glass-strong)",
-          border: "1px solid var(--color-glass-border)",
-          borderRadius: "var(--radius-pill)",
-          boxShadow: "var(--shadow-pill), var(--shadow-inner-soft)",
-          backdropFilter: "blur(var(--blur-glass))",
-          WebkitBackdropFilter: "blur(var(--blur-glass))",
-          padding: "0.55rem 0.7rem 0.55rem 1.4rem",
-          position: "relative",
-        }}
-      >
-        <a
-          href="/#top"
-          style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}
-          aria-label="Flowst home"
-        >
+    <header ref={headerRef} className={`site-header${navVisible || openMenu || mobileOpen ? "" : " is-hidden"}`}>
+      <nav className="site-nav" aria-label="Main navigation">
+        <Link href="/" className="site-logo" aria-label="Flowst home" onClick={closeAll}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/brand/flowst-mark-black.png" alt="" style={{ height: 22, width: "auto" }} />
-          <span style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "1.15rem" }}>
-            Flowst
-          </span>
-        </a>
+          <img src="/assets/brand/flowst-mark-black.png" alt="" />
+          <span>Flowst</span>
+        </Link>
+
         <button
+          className="mobile-menu-toggle"
           type="button"
-          className="nav-toggle"
-          aria-expanded={menuOpen}
-          aria-controls="header-nav"
-          onClick={() => setMenuOpen((open) => !open)}
-          style={{
-            display: "none",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 40,
-            height: 40,
-            border: "1px solid var(--color-glass-border)",
-            borderRadius: "50%",
-            background: "transparent",
-            color: "var(--color-foreground)",
-            cursor: "pointer",
-          }}
+          aria-expanded={mobileOpen}
+          aria-controls="site-navigation"
+          onClick={() => setMobileOpen((value) => !value)}
         >
-          <span aria-hidden="true" style={{ fontSize: "1.25rem", lineHeight: 1 }}>
-            {menuOpen ? "✕" : "☰"}
-          </span>
+          <span className="sr-only">Toggle navigation</span>
+          <span aria-hidden="true">{mobileOpen ? "Close" : "Menu"}</span>
         </button>
-        <div
-          id="header-nav"
-          className={`nav-links ${menuOpen ? "nav-open" : ""}`}
-          style={{ display: "flex", gap: "1.9rem", alignItems: "center" }}
-        >
-          {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              style={{
-                fontFamily: "var(--font-body)",
-                fontSize: "0.95rem",
-                color: "var(--color-foreground)",
-                opacity: 0.85,
-                transition: "opacity var(--dur-fast) var(--ease-soft)",
-              }}
-              onClick={() => setMenuOpen(false)}
-              onMouseEnter={(e) => (e.currentTarget.style.opacity = "1")}
-              onMouseLeave={(e) => (e.currentTarget.style.opacity = "0.85")}
-            >
-              {link.label}
-            </a>
-          ))}
-          <Button
-            variant="accent"
-            href={DEMO_GATE_URL}
-            className="nav-menu-cta"
-            style={{ width: "80%", display: menuOpen ? "inline-flex" : "none" }}
-            onClick={() => setMenuOpen(false)}
+
+        <div id="site-navigation" className={`site-navigation${mobileOpen ? " is-open" : ""}`}>
+          <div className="site-nav__groups">
+            {NAVIGATION_GROUPS.map((group) => {
+              const active = group.items.some((item) => isActive(pathname, item.href));
+              const open = openMenu === group.label;
+              return (
+                <div
+                  className="nav-group"
+                  key={group.label}
+                  onMouseEnter={() => setOpenMenu(group.label)}
+                  onMouseLeave={() => setOpenMenu(null)}
+                >
+                  <button
+                    type="button"
+                    className={`nav-group__trigger${active ? " is-active" : ""}`}
+                    aria-expanded={open}
+                    aria-controls={`menu-${group.label.toLowerCase()}`}
+                    onClick={() => setOpenMenu(open ? null : group.label)}
+                    onFocus={() => setOpenMenu(group.label)}
+                  >
+                    {group.label}<span aria-hidden="true">⌄</span>
+                  </button>
+                  <div
+                    id={`menu-${group.label.toLowerCase()}`}
+                    className={`nav-dropdown${open ? " is-open" : ""}`}
+                  >
+                    {group.items.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={isActive(pathname, item.href) ? "is-active" : undefined}
+                        aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                        onClick={closeAll}
+                      >
+                        <strong>{item.label}</strong>
+                        <span>{item.description}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+            {PRIMARY_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`nav-direct${isActive(pathname, item.href) ? " is-active" : ""}`}
+                aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                onClick={closeAll}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="nav-notify"
+            onClick={() => {
+              closeAll();
+              notify("useflowst.com/navigation");
+            }}
           >
-            Try demo
-          </Button>
+            Get Notified
+          </button>
         </div>
-        <Button className="desktop-cta" variant="accent" href={DEMO_GATE_URL}>
-          Try demo
-        </Button>
       </nav>
     </header>
   );

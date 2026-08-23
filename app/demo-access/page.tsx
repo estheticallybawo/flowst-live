@@ -101,8 +101,7 @@ export default async function DemoAccessPage({
               lineHeight: 1.65,
             }}
           >
-            Flowst is still in a controlled pre-launch window. Access codes help us keep the demo
-            stable for judges, early users, and the people shaping the first release.
+            The current learning demo represents Flowst's earlier guided-learning experience while the expanded School, Home, and Games experiences are being developed. Access codes help us keep it stable for early testers.
           </p>
           <div
             style={{

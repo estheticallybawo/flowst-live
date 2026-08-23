@@ -1,40 +1,170 @@
-import { NotifyProvider } from "@/components/NotifyProvider";
-import { Header } from "@/components/sections/Header";
-import { Hero } from "@/components/sections/Hero";
-import { Journey } from "@/components/sections/Curiosity";
-import { LearningMode } from "@/components/sections/Science";
-import { ForLearners } from "@/components/sections/UseCases";
-import { LearningFlow } from "@/components/sections/HowItWorks";
-import { AgentsLibrary } from "@/components/sections/AgentsLibrary";
-import { Roadmap } from "@/components/sections/Roadmap";
-import { ExpertiseOutcomes } from "@/components/sections/Proof";
-import { FutureVision } from "@/components/sections/Pillars";
-import { Faq } from "@/components/sections/Faq";
-import { PartnerBanner } from "@/components/sections/PartnerBanner";
-import { MailSignup } from "@/components/sections/MailSignup";
-import { Footer } from "@/components/sections/Footer";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SiteShell } from "@/components/marketing/SiteShell";
+import { ClosingStatement, Eyebrow, LinkArrow, PageHero } from "@/components/marketing/Primitives";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: "Flowst | Learning experiences that adapt",
+  description: "Personalized, immersive learning experiences across Flowst School, Flowst Home, and Flowst Games.",
+};
+
+const products = [
+  {
+    number: "01",
+    eyebrow: "Flowst School",
+    title: "Learning experiences that adapt.",
+    copy: "Teachers shape the curriculum, review what students receive, and decide what happens next.",
+    href: "/school",
+    points: ["Teacher-governed", "Objective-led", "Evidence-informed"],
+  },
+  {
+    number: "02",
+    eyebrow: "Flowst Home",
+    title: "Learning that continues with you.",
+    copy: "Pick up from your latest understanding, then recall, explain, and apply what matters.",
+    href: "/home-learning",
+    points: ["Continuous context", "Hints before answers", "Visible progress"],
+  },
+  {
+    number: "03",
+    eyebrow: "Flowst Games",
+    title: "Turn learning into shared fun.",
+    copy: "Quick challenges make memory, logic, language, mathematics, and strategy social.",
+    href: "/games",
+    points: ["Join by QR", "Play together", "Keep records private"],
+  },
+];
+
+const agents = [
+  { name: "Miro", role: "Prepares the path", image: "/assets/mascots/miro/avatar.png" },
+  { name: "Sofia", role: "Builds clarity", image: "/assets/mascots/Sofia/avatar.png" },
+  { name: "Amira", role: "Teaches through conversation", image: "/assets/mascots/amira/avatar.png" },
+  { name: "Neo", role: "Makes ideas visual", image: "/assets/mascots/neo/avatar.png" },
+  { name: "Kai", role: "Finds learning evidence", image: "/assets/mascots/kai/avatar.png" },
+];
+
+const faqs = [
+  ["What is Flowst?", "Flowst is a connected set of adaptive learning experiences for school, home, and shared play."],
+  ["Does Flowst replace teachers?", "No. In Flowst School, teachers define objectives, review experiences, and retain authority over instructional decisions."],
+  ["How does Flowst personalize learning?", "Flowst responds to observable evidence such as recall, explanation, application, and support needed, not fixed learning-style labels."],
+];
+
+export default function HomePage() {
   return (
-    <NotifyProvider>
-      <div id="top" className="flowst-canvas" style={{ minHeight: "100vh", paddingBottom: "1px" }}>
-        <Header />
-        <main>
-          <Hero />
-          <LearningFlow />
-          <ForLearners />
-          <Journey />
-          <LearningMode />
-          <AgentsLibrary />
-          <Roadmap />
-          <ExpertiseOutcomes />
-          <FutureVision />
-          <Faq />
-          <PartnerBanner />
-          <MailSignup />
-        </main>
-        <Footer />
-      </div>
-    </NotifyProvider>
+    <SiteShell>
+      <PageHero
+        eyebrow="School · Home · Games"
+        title={<>Learning experiences <span className="home-hero__accent">that adapt.</span></>}
+        intro="Personalized, immersive learning for the classroom, the home, and the moments people choose to learn together."
+        source="useflowst.com/home"
+        demo
+        className="home-page-hero"
+      >
+        <div className="hero-learning-scene" aria-label="Five Flowst agents shaping one connected learning experience">
+          <div className="hero-learning-scene__signal">
+            <p><span aria-hidden="true" />Learning in motion</p>
+            <strong>One idea.<br />More ways to make it click.</strong>
+            <div aria-label="Connected Flowst experiences">
+              <span>School</span>
+              <span>Home</span>
+              <span>Games</span>
+            </div>
+          </div>
+          <div className="hero-learning-scene__agents" aria-hidden="true">
+            {agents.map((agent) => (
+              <img
+                className={`hero-scene-agent hero-scene-agent--${agent.name.toLowerCase()}`}
+                src={agent.image}
+                alt=""
+                key={agent.name}
+              />
+            ))}
+          </div>
+          <p className="hero-learning-scene__caption">Prepare · clarify · teach · visualize · understand</p>
+        </div>
+      </PageHero>
+
+      <section className="product-index marketing-container" aria-labelledby="product-index-title">
+        <div className="section-lead">
+          <Eyebrow>Three connected experiences</Eyebrow>
+          <h2 id="product-index-title">Start where learning happens.</h2>
+          <p>Each product has a distinct role. Together, they keep purpose, progress, and participation connected.</p>
+        </div>
+        <div className="product-index__list">
+          {products.map((product) => (
+            <article className="product-index__item" key={product.href}>
+              <span className="product-index__number">{product.number}</span>
+              <div>
+                <Eyebrow>{product.eyebrow}</Eyebrow>
+                <h3>{product.title}</h3>
+                <p>{product.copy}</p>
+                <div className="product-index__meta">{product.points.map((point) => <span key={point}>{point}</span>)}</div>
+              </div>
+              <LinkArrow href={product.href}>Explore</LinkArrow>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="narrative-block marketing-container">
+        <div className="section-lead">
+          <Eyebrow>About Flowst</Eyebrow>
+          <h2>Why we’re unique. Why Flowst. Why now.</h2>
+          <p>Flowst connects School, Home, and Games through adaptive learning experiences grounded in evidence, strengthened by specialized agents, and shaped by human authority.</p>
+          <LinkArrow href="/about">Explore the Flowst story</LinkArrow>
+        </div>
+      </section>
+      <section className="narrative-block marketing-container">
+        <div className="section-lead">
+          <Eyebrow>Five connected agents</Eyebrow>
+          <h2>One responsibility each.</h2>
+          <p>Miro, Sofia, Amira, Neo, and Kai prepare, clarify, teach, visualize, and interpret progress without blurring their boundaries.</p>
+          <LinkArrow href="/agents">Meet the agents</LinkArrow>
+        </div>
+        <div className="agent-sequence">
+          {agents.map((agent) => (
+            <Link href={`/agents/${agent.name.toLowerCase()}`} key={agent.name}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={agent.image} alt="" />
+              <span>{agent.role}</span>
+              <strong>{agent.name}</strong>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="narrative-block marketing-container">
+        <div className="section-lead">
+          <Eyebrow>Evidence-based adaptation</Eyebrow>
+          <h2>Responsive, without putting learners in boxes.</h2>
+          <p>Flowst responds to what a learner recalls, explains, applies, and needs help with, not a permanent label about how they learn.</p>
+          <LinkArrow href="/how-flowst-adapts">See how Flowst adapts</LinkArrow>
+        </div>
+        <div className="evidence-lines">
+          <p><span>01</span>Recall over rereading</p>
+          <p><span>02</span>Reasoning over guessing</p>
+          <p><span>03</span>Useful feedback over a single score</p>
+        </div>
+      </section>
+
+      <section className="narrative-block narrative-block--faq marketing-container">
+        <div className="section-lead">
+          <Eyebrow>Common questions</Eyebrow>
+          <h2>A little clarity before you explore.</h2>
+        </div>
+        <div className="faq-preview">
+          {faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+          <LinkArrow href="/support/faq">Read the full FAQ</LinkArrow>
+        </div>
+      </section>
+
+      <ClosingStatement
+        title="Flowst"
+        copy="Join a growing community of learners using a specialized team of agents for personalized, immersive, and adaptive learning guidance, to understand more, retain more, and become more confident."
+        source="useflowst.com/home-closing"
+        secondaryHref="/demo-access"
+        secondaryLabel="Try the current learning demo"
+        secondaryFirst
+      />
+    </SiteShell>
   );
 }

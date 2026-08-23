@@ -1,79 +1,53 @@
+import Link from "next/link";
+import { EnvelopeSimple, InstagramLogo, LinkedinLogo, XLogo } from "@phosphor-icons/react/dist/ssr";
+import { COMPANY_LINKS, LEGAL_LINKS, NAVIGATION_GROUPS } from "@/lib/navigation";
+
+const SOCIAL_LINKS = [
+  { label: "Flowst on X", href: "https://x.com/useflowst", Icon: XLogo },
+  { label: "Flowst on Instagram", href: "https://www.instagram.com/useflowst/", Icon: InstagramLogo },
+  { label: "Flowst on LinkedIn", href: "https://www.linkedin.com/company/useflowst/", Icon: LinkedinLogo },
+] as const;
+
 export function Footer() {
   return (
-    <div
-      style={{
-        maxWidth: "var(--container-max)",
-        margin: "5rem auto 0",
-        padding: "0 16px 3.5rem",
-      }}
-    >
-      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "0.9rem" }}>
-        <a
-          href="#top"
-          style={{
-            color: "var(--color-muted)",
-            fontSize: "0.9rem",
-            fontWeight: 600,
-            textDecoration: "none",
-          }}
-        >
-          Back to top
-        </a>
+    <footer className="site-footer marketing-container">
+      <div className="site-footer__brand">
+        <Link href="/" className="site-logo" aria-label="Flowst home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/assets/brand/flowst-mark-black.png" alt="" />
+          <span>Flowst</span>
+        </Link>
+        <p>Personalized, immersive, adaptive learning, across school, home, and shared play.</p>
       </div>
-      <footer
-        style={{
-          padding: "3rem clamp(1.25rem, 3vw, 2.25rem)",
-          borderRadius: "var(--radius-xl)",
-          background: "#EEF5FF",
-          border: "1px solid rgba(27, 126, 218, 0.14)",
-          boxShadow: "var(--shadow-card-soft), var(--shadow-inner-soft)",
-        }}
-      >
-        <div
-          className="footer-grid"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1.3fr 1fr",
-            gap: "2rem",
-            alignItems: "start",
-          }}
-        >
-          <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/brand/flowst-mark-black.png" alt="" style={{ height: 22 }} />
-              <span style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "1.15rem" }}>
-                Flowst
-              </span>
-            </div>
-            <p
-              style={{
-                marginTop: "0.9rem",
-                color: "var(--color-muted)",
-                fontSize: "0.9rem",
-                maxWidth: 320,
-                lineHeight: 1.55,
-              }}
-            >
-              A multi-agents assisted learning platform for understanding deeply, thinking clearly, and speaking with confidence.
-            </p>
+      <div className="site-footer__links">
+        {NAVIGATION_GROUPS.map((group) => (
+          <div key={group.label}>
+            <h2>{group.label}</h2>
+            {group.items.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
           </div>
-          <div
-            style={{
-              justifySelf: "end",
-              maxWidth: 340,
-              fontSize: "0.82rem",
-              color: "var(--color-soft-muted)",
-              lineHeight: 1.6,
-            }}
-          >
-            <div>@useflowst on TikTok, Instagram, and Facebook</div>
-            <div style={{ marginTop: "0.5rem" }}>
-              Built for guided learning paths. Secure payments by Paystack inside the app.
-            </div>
-          </div>
+        ))}
+        <div>
+          <h2>Company</h2>
+          {COMPANY_LINKS.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+          {LEGAL_LINKS.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
         </div>
-      </footer>
-    </div>
+      </div>
+      <div className="site-footer__bottom">
+        <span>© {new Date().getFullYear()} Flowst</span>
+        <div className="site-footer__contact">
+          <a className="site-footer__email" href="mailto:info@useflowst.com">
+            <EnvelopeSimple size={18} weight="regular" aria-hidden="true" />
+            <span>info@useflowst.com</span>
+          </a>
+          <nav className="site-footer__socials" aria-label="Flowst social links">
+            {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}>
+                <Icon size={18} weight="regular" aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </footer>
   );
 }

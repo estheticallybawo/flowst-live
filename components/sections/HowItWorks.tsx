@@ -15,7 +15,7 @@ export function LearningFlow() {
       <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left" }}>
         <Eyebrow>ABOUT</Eyebrow>
         <SectionTitle style={{ maxWidth: 1180 }}>
-         A multi-agents assisted learning platform for building understanding, confidence, and expertise.
+         A connected learning experience for building understanding, confidence, and expertise.
         </SectionTitle>
       </div>
       <div

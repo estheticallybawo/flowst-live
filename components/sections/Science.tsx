@@ -39,7 +39,7 @@ export function LearningMode() {
           lineHeight: 1.6,
         }}
       >
-        A multi-agents assisted learning platform that helps you understand what you are learning, retain it, and make it your own.
+        A connected learning experience that helps you understand what you are learning, retain it, and make it your own.
       </p>
       <div className="learning-mode-grid" style={{ marginTop: "2.5rem" }}>
         <GlassCard

@@ -1,4 +1,4 @@
-# Flowst Learning Mode — Miro → Sofia → Amira Product Flow
+# Flowst Learning Mode ,  Miro → Sofia → Amira Product Flow
 
 **Product:** Flowst AI  
 **Flow Name:** Learn it. See it. Own it.  

@@ -1,4 +1,4 @@
-/* Flowst UI line icons — thin, rounded, black, currentColor.
+/* Flowst UI line icons ,  thin, rounded, black, currentColor.
    Closest match to the brand's specified Supercons set (see ICONOGRAPHY
    in the design system readme). Feather/Lucide-weight strokes (1.7px).
 
