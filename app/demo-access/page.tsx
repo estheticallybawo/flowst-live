@@ -28,7 +28,7 @@ export default async function DemoAccessPage({
         minHeight: "100dvh",
         padding: "clamp(1rem, 4vw, 2rem)",
         background:
-          "radial-gradient(circle at 20% 10%, rgba(199, 194, 255, 0.3), transparent 28%), radial-gradient(circle at 84% 22%, rgba(255, 211, 154, 0.34), transparent 24%), var(--color-background)",
+          "radial-gradient(circle at 20% 10%, rgba(299, 194, 255, 0.3), transparent 28%), radial-gradient(circle at 84% 22%, rgba(255, 211, 154, 0.34), transparent 24%), var(--color-background)",
       }}
     >
       <section

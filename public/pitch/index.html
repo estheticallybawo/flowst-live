@@ -511,512 +511,450 @@
             background: var(--blue)
         }
 
-        .products {
+        .earning-products {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            margin-top: 42px
+            gap: 26px;
+            margin-top: 30px
         }
 
-        .product {
+        .earning-product {
             display: grid;
-            grid-template-rows: 220px auto;
-            min-width: 0
+            grid-template-rows: auto 1fr;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            background: rgba(255, 255, 255, .58)
         }
 
-        .product figure {
-            position: relative;
+        .earning-product figure {
             margin: 0;
             overflow: hidden;
-            border-radius: 28px;
-            background: var(--pale)
+            aspect-ratio: 16 / 9
         }
 
-        .product img {
+        .earning-product img {
             width: 100%;
             height: 100%;
             display: block;
             object-fit: cover
         }
 
-        .product-copy {
-            padding: 22px 4px 0
+        .earning-product>div {
+            padding: 20px 22px 22px
         }
 
-        .product-copy h3 {
-            margin: 0;
-            font: 600 25px/1.18 var(--display)
-        }
-
-        .product-copy .audience {
-            display: block;
-            margin-top: 8px;
+        .earning-product small,
+        .extension-products small {
             color: var(--blue);
-            font-size: 17px;
-            font-weight: 700
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .07em;
+            text-transform: uppercase
         }
 
-        .product-copy p {
-            margin: 10px 0 0;
+        .earning-product h3,
+        .extension-products h3 {
+            margin: 9px 0 0;
+            font: 600 23px/1.15 var(--display)
+        }
+
+        .earning-product p,
+        .extension-products p {
+            margin: 9px 0 0;
             color: var(--muted);
-            font-size: 18px;
-            line-height: 1.4
+            font-size: 16px;
+            line-height: 1.35
         }
 
-        .product-copy .price {
+        .earning-product strong,
+        .extension-products strong {
             display: block;
-            margin-top: 13px;
-            font: 600 21px/1 var(--display)
+            margin-top: 12px;
+            font-size: 15px;
+            line-height: 1.35
         }
 
-        .community-row {
+        .extension-products {
             display: grid;
-            grid-template-columns: 260px 1fr 470px;
-            gap: 34px;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+            margin-top: 24px
+        }
+
+        .extension-products article {
+            display: grid;
+            grid-template-columns: 190px 1fr 1.15fr;
+            column-gap: 22px;
+            align-items: start;
+            padding: 20px 0;
+            border-block: 1px solid var(--line)
+        }
+
+        .extension-products article small {
+            grid-column: 1;
+            grid-row: 1 / span 2
+        }
+
+        .extension-products article h3,
+        .extension-products article p,
+        .extension-products article strong {
+            margin-top: 0
+        }
+
+        .market-opportunity {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 58px
+        }
+
+        .market-opportunity article {
+            min-height: 330px;
+            padding: 34px;
+            border-top: 2px solid var(--blue);
+            background: rgba(255, 255, 255, .55)
+        }
+
+        .market-opportunity .beachhead {
+            border-radius: 28px;
+            border-top: 0;
+            background: var(--ink);
+            color: #fff
+        }
+
+        .market-opportunity small {
+            color: var(--blue);
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .06em;
+            text-transform: uppercase
+        }
+
+        .market-opportunity .beachhead small {
+            color: #bdd9f2
+        }
+
+        .market-opportunity strong {
+            display: block;
+            margin-top: 30px;
+            font: 600 92px/.9 var(--display);
+            letter-spacing: -.065em
+        }
+
+        .market-opportunity p {
+            max-width: 430px;
+            margin: 28px 0 0;
+            color: var(--muted);
+            font-size: 19px;
+            line-height: 1.42
+        }
+
+        .market-opportunity .beachhead p {
+            color: rgba(255, 255, 255, .68)
+        }
+
+        .market-formula {
+            display: grid;
+            grid-template-columns: 230px 1fr auto;
+            gap: 30px;
             align-items: center;
             margin-top: 30px;
             padding: 23px 0;
             border-block: 1px solid var(--line)
         }
 
-        .community-row h3 {
-            margin: 0;
+        .market-formula span {
             color: var(--blue);
-            font: 600 23px/1.2 var(--display)
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase
         }
 
-        .community-row h3 small {
-            font-size: 13px
+        .market-formula strong {
+            font: 600 22px/1.25 var(--display)
         }
 
-        .community-row p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 18px;
-            line-height: 1.38
+        .market-formula b {
+            font: 600 20px/1.2 var(--display)
         }
 
-        .community-row strong {
-            font: 600 18px/1.35 var(--display)
-        }
-
-        .revenue-layout {
+        .financial-case {
             display: grid;
-            grid-template-columns: .68fr 1.32fr;
-            gap: 90px;
-            align-items: end;
-            margin-top: 50px
+            grid-template-columns: .7fr 1.3fr;
+            gap: 52px;
+            align-items: stretch;
+            margin-top: 45px
         }
 
-        .margin-anchor {
-            padding: 40px 42px;
+        .financial-case > *,
+        .forecast-table {
+            min-width: 0
+        }
+
+        .margin-dominant {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 440px;
+            padding: 42px;
             border-radius: 32px;
             background: var(--blue);
             color: #fff
         }
 
-        .margin-anchor span {
+        .margin-dominant small {
             color: #d8e8f5;
-            font-size: 19px;
-            font-weight: 600
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase
         }
 
-        .margin-anchor strong {
+        .margin-dominant strong {
             display: block;
-            margin-top: 12px;
-            font: 600 102px/.95 var(--display);
-            letter-spacing: -.065em
+            margin-top: 28px;
+            font: 600 112px/.9 var(--display);
+            letter-spacing: -.075em
         }
 
-        .margin-anchor p {
-            margin: 18px 0 0;
-            color: rgba(255, 255, 255, .76);
-            font-size: 20px;
-            line-height: 1.42
+        .margin-dominant p {
+            margin: 30px 0 0;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, .3);
+            font: 600 20px/1.35 var(--display)
         }
 
-        .equation {
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, .28);
-            font: 600 21px/1.3 var(--display)
+        .margin-dominant span {
+            margin-top: 16px;
+            color: rgba(255, 255, 255, .64);
+            font-size: 15px
         }
 
-        .streams {
+        .forecast-table {
+            align-self: center;
             border-top: 1px solid var(--line)
         }
 
-        .stream {
+        .forecast-row {
             display: grid;
-            grid-template-columns: 58px 270px 1fr;
-            gap: 22px;
-            align-items: start;
-            padding: 18px 0;
+            grid-template-columns: 1.45fr repeat(3, 1fr);
+            gap: 20px;
+            align-items: center;
+            min-height: 77px;
             border-bottom: 1px solid var(--line)
         }
 
-        .stream b {
-            padding-top: 4px;
+        .forecast-row>span:not(:first-child),
+        .forecast-row>b {
+            text-align: right
+        }
+
+        .forecast-head {
+            min-height: 55px;
             color: var(--blue);
-            font: 600 15px/1 var(--display)
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase
         }
 
-        .stream strong {
-            font: 600 21px/1.26 var(--display)
+        .forecast-row strong {
+            font: 600 18px/1.25 var(--display)
         }
 
-        .stream span {
+        .forecast-row b {
+            font: 600 29px/1 var(--display)
+        }
+
+        .forecast-row strong small {
+            display: block;
+            margin-top: 5px;
             color: var(--muted);
-            font-size: 18px;
+            font: 700 12px/1.2 var(--body)
+        }
+
+        .forecast-row.total {
+            background: rgba(49, 95, 136, .07)
+        }
+
+        .forecast-row.total strong,
+        .forecast-row.total b {
+            color: var(--blue)
+        }
+
+        .forecast-row span {
+            color: var(--muted);
+            font-size: 18px
+        }
+
+        .assumption-note {
+            max-width: 1100px;
+            margin: 25px 0 0 auto;
+            color: var(--muted);
+            font-size: 15px;
             line-height: 1.4
         }
 
-        .reach-note {
-            margin-top: 23px;
-            color: var(--blue);
-            font: 600 20px/1.4 var(--display)
-        }
-
-        .market-layout {
-            display: grid;
-            grid-template-columns: .83fr 1.17fr;
-            gap: 94px;
-            align-items: end;
-            margin-top: 48px
-        }
-
-        .forecast-anchor {
-            padding: 42px;
-            border-radius: 34px;
-            background: var(--ink);
-            color: #fff
-        }
-
-        .forecast-anchor small {
-            color: #bdd9f2;
-            font-size: 17px;
-            font-weight: 700;
-            text-transform: uppercase
-        }
-
-        .forecast-years {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            margin-top: 34px
-        }
-
-        .forecast-year {
-            padding-top: 22px;
-            border-top: 1px solid rgba(255, 255, 255, .22)
-        }
-
-        .forecast-year span {
-            color: rgba(255, 255, 255, .58);
-            font-size: 16px
-        }
-
-        .forecast-year strong {
-            display: block;
-            margin-top: 9px;
-            font: 600 39px/1 var(--display)
-        }
-
-        .forecast-anchor p {
-            margin: 30px 0 0;
-            color: rgba(255, 255, 255, .67);
-            font-size: 19px;
-            line-height: 1.45
-        }
-
-        .scenarios {
+        .risk-pairs {
+            margin-top: 34px;
             border-top: 1px solid var(--line)
         }
 
-        .scenario {
+        .risk-pair {
             display: grid;
-            grid-template-columns: 160px 1fr 170px;
-            gap: 22px;
-            align-items: center;
-            padding: 17px 0;
+            grid-template-columns: 1fr 1fr;
             border-bottom: 1px solid var(--line)
         }
 
-        .scenario b {
-            color: var(--blue);
-            font: 600 16px/1 var(--display)
-        }
-
-        .scenario span {
-            color: var(--muted);
-            font-size: 18px
-        }
-
-        .scenario strong {
-            text-align: right;
-            font: 600 26px/1 var(--display)
-        }
-
-        .scenario.future b,
-        .scenario.future strong {
-            color: #76631f
-        }
-
-        .market-note {
-            margin-top: 19px;
-            color: var(--muted);
-            font-size: 16px;
-            line-height: 1.38
-        }
-
-        .architecture {
+        .risk-pair>div {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            margin-top: 42px;
-            border-block: 1px solid rgba(255, 255, 255, .22)
+            grid-template-columns: 55px 220px 1fr;
+            gap: 18px;
+            align-items: center;
+            min-height: 102px;
+            padding: 14px 32px 14px 0
         }
 
-        .arch-step {
-            position: relative;
-            padding: 22px 26px;
-            border-right: 1px solid rgba(255, 255, 255, .18)
-        }
-
-        .arch-step:last-child {
-            border: 0
-        }
-
-        .arch-step small {
-            color: #bdd9f2;
-            font: 600 13px/1 var(--display)
-        }
-
-        .arch-step strong {
+        .risk-pair>div+div {
             display: block;
-            margin-top: 10px;
-            font: 600 19px/1.26 var(--display)
+            padding: 25px 0 20px 38px;
+            border-left: 1px solid var(--line)
         }
 
-        .arch-step:not(:last-child):after {
-            content: "→";
-            position: absolute;
-            right: -9px;
-            top: 48%;
-            z-index: 2;
-            color: #86b7dc;
-            font-size: 21px
-        }
-
-        .defence {
-            display: grid;
-            grid-template-columns: 1.18fr .82fr;
-            gap: 78px;
-            margin-top: 38px
-        }
-
-        .comparison {
-            border-top: 1px solid rgba(255, 255, 255, .2)
-        }
-
-        .compare-row {
-            display: grid;
-            grid-template-columns: 300px 1fr 1fr;
-            gap: 24px;
-            padding: 16px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, .18)
-        }
-
-        .compare-row b {
-            color: #bdd9f2;
-            font: 600 14px/1.3 var(--display);
+        .risk-head {
+            min-height: 38px;
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .07em;
             text-transform: uppercase
         }
 
-        .compare-row span {
-            color: rgba(255, 255, 255, .56);
-            font-size: 17px
+        .risk-head span {
+            padding: 10px 0
         }
 
-        .compare-row strong {
-            font-size: 18px
+        .risk-head span+span {
+            padding-left: 38px;
+            border-left: 1px solid var(--line)
         }
 
-        .agent-system {
-            display: grid;
-            grid-template-rows: auto auto 1fr
-        }
-
-        .agent-system h3 {
-            margin: 0;
-            font: 600 25px/1.25 var(--display)
-        }
-
-        .agent-system p {
-            margin: 14px 0 0;
-            color: rgba(255, 255, 255, .63);
-            font-size: 18px;
-            line-height: 1.44
-        }
-
-        .orbit {
-            display: flex;
-            gap: 15px;
-            margin-top: 23px
-        }
-
-        .orbit figure {
-            flex: 1;
-            margin: 0;
-            text-align: center
-        }
-
-        .orbit img {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid rgba(255, 255, 255, .3)
-        }
-
-        .orbit figcaption {
-            margin-top: 6px;
-            color: rgba(255, 255, 255, .66);
-            font-size: 13px
-        }
-
-        .implementation {
-            align-self: end;
-            margin: 22px 0 0;
-            padding-top: 18px;
-            border-top: 1px solid rgba(255, 255, 255, .18);
-            color: #d8e8f5 !important;
-            font-size: 15px !important
-        }
-
-        .moat {
-            margin-top: 20px;
-            color: #bdd9f2;
-            font: 600 19px/1.4 var(--display)
-        }
-
-        .sequence {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            margin-top: 42px;
-            border-top: 2px solid var(--blue)
-        }
-
-        .stage {
-            position: relative;
-            padding: 28px 30px 0 0
-        }
-
-        .stage:before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: -11px;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: var(--blue);
-            box-shadow: 0 0 0 5px var(--paper)
-        }
-
-        .stage:not(:last-child):after {
-            content: "→";
-            position: absolute;
-            right: 22px;
-            top: 23px;
-            color: var(--blue);
-            font-size: 26px
-        }
-
-        .stage b {
+        .risk-pair b {
             color: var(--blue);
             font: 600 14px/1 var(--display)
         }
 
-        .stage strong {
-            display: block;
-            margin-top: 12px;
-            max-width: 310px;
-            font: 600 20px/1.27 var(--display)
+        .risk-pair strong {
+            font: 600 18px/1.2 var(--display)
         }
 
-        .stage p {
-            max-width: 340px;
-            margin: 8px 0 0;
+        .risk-pair p {
+            margin: 0;
             color: var(--muted);
             font-size: 16px;
-            line-height: 1.38
+            line-height: 1.35
         }
 
-        .traction-proof {
-            display: flex;
-            gap: 22px;
-            margin-top: 25px;
-            color: var(--blue);
-            font-weight: 700;
-            font-size: 17px
-        }
-
-        .traction-proof span:not(:last-child):after {
-            content: "·";
-            margin-left: 22px;
-            color: var(--soft)
-        }
-
-        .risks {
+        .gtm-stages {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
-            margin-top: 36px;
-            padding-top: 26px;
-            border-top: 1px solid var(--line)
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-top: 46px
         }
 
-        .risk b {
+        .gtm-stages article {
+            position: relative;
+            min-height: 360px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 26px;
+            background: rgba(255, 255, 255, .07)
+        }
+
+        .gtm-stages article:not(:last-child):after {
+            content: "→";
+            position: absolute;
+            right: -18px;
+            top: 50%;
+            z-index: 2;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #fff;
             color: var(--blue);
+            text-align: center;
+            font-size: 22px;
+            line-height: 32px
+        }
+
+        .gtm-stages b {
+            color: #bdd9f2;
             font: 600 14px/1 var(--display);
             text-transform: uppercase
         }
 
-        .risk strong {
+        .gtm-stages strong {
             display: block;
-            margin-top: 11px;
-            font: 600 19px/1.25 var(--display)
+            margin-top: 34px;
+            font: 600 22px/1.22 var(--display)
         }
 
-        .risk p {
-            margin: 8px 0 0;
-            color: var(--muted);
-            font-size: 16px;
-            line-height: 1.38
+        .gtm-stages p {
+            margin: 18px 0 0;
+            color: rgba(255, 255, 255, .65);
+            font-size: 17px;
+            line-height: 1.42
         }
 
-        .close-layout {
+        .gtm-stages small {
+            position: absolute;
+            left: 30px;
+            right: 30px;
+            bottom: 28px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, .2);
+            color: #d8e8f5;
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .gtm-callout {
             display: grid;
-            grid-template-columns: .62fr 1.38fr;
-            gap: 80px;
-            align-items: stretch;
-            margin-top: 40px
+            grid-template-columns: 220px 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, .22)
         }
 
-        .founder-mini {
+        .gtm-callout span {
+            color: #bdd9f2;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase
+        }
+
+        .gtm-callout strong {
+            font: 600 19px/1.35 var(--display)
+        }
+
+        .founder-slide {
             display: grid;
-            grid-template-rows: 330px auto;
-            min-width: 0
+            grid-template-columns: .72fr 1.28fr;
+            gap: 76px;
+            align-items: center;
+            margin-top: 45px
         }
 
-        .portrait {
+        .founder-portrait {
+            height: 650px;
             margin: 0;
             overflow: hidden;
-            border-radius: 30px;
+            border-radius: 32px;
             background: #dcecff
         }
 
-        .portrait img {
+        .founder-portrait img {
             width: 100%;
             height: 100%;
             display: block;
@@ -1024,38 +962,62 @@
             object-position: center 24%
         }
 
-        .founder-copy {
-            padding-top: 22px
+        .founder-story small {
+            color: var(--blue);
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase
         }
 
-        .founder-copy h3 {
-            margin: 0;
-            font: 600 28px/1.18 var(--display)
+        .founder-story h2 {
+            max-width: 940px;
+            margin: 22px 0 0;
+            font: 600 76px/.96 var(--display);
+            letter-spacing: -.055em
         }
 
-        .founder-copy .role {
-            margin: 8px 0 0;
-            color: #bdd9f2;
-            font-size: 18px;
+        .founder-role {
+            margin: 22px 0 0;
+            color: var(--blue);
+            font-size: 20px;
             font-weight: 700
         }
 
-        .founder-copy p {
-            margin: 14px 0 0;
-            color: rgba(255, 255, 255, .64);
-            font-size: 17px;
-            line-height: 1.43
+        .founder-story>p:not(.founder-role) {
+            max-width: 760px;
+            margin: 28px 0 0;
+            color: var(--muted);
+            font-size: 22px;
+            line-height: 1.48
         }
 
-        .ask-area {
-            align-self: center
-        }
-
-        .ask-top {
+        .founder-lines {
             display: grid;
-            grid-template-columns: .88fr 1.12fr;
-            gap: 48px;
-            align-items: end
+            margin-top: 32px;
+            border-top: 1px solid var(--line)
+        }
+
+        .founder-lines span {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--line);
+            font: 600 17px/1.3 var(--display)
+        }
+
+        .founder-thesis {
+            display: block;
+            max-width: 860px;
+            margin-top: 28px;
+            color: var(--blue);
+            font-size: 17px;
+            line-height: 1.42
+        }
+
+        .ask-layout {
+            display: grid;
+            grid-template-columns: .7fr 1.3fr;
+            gap: 82px;
+            align-items: end;
+            margin-top: 70px
         }
 
         .ask-number span {
@@ -1067,16 +1029,15 @@
 
         .ask-number strong {
             display: block;
-            margin-top: 15px;
-            font: 600 112px/.95 var(--display);
-            letter-spacing: -.07em
+            margin-top: 18px;
+            font: 600 136px/.9 var(--display);
+            letter-spacing: -.075em
         }
 
         .ask-number p {
-            margin: 20px 0 0;
+            margin: 24px 0 0;
             color: rgba(255, 255, 255, .66);
-            font-size: 20px;
-            line-height: 1.43
+            font-size: 22px
         }
 
         .tranches {
@@ -1085,34 +1046,34 @@
 
         .tranche {
             display: grid;
-            grid-template-columns: 120px 1fr;
-            gap: 24px;
-            padding: 23px 0;
+            grid-template-columns: 135px 1fr;
+            gap: 28px;
+            padding: 28px 0;
             border-bottom: 1px solid rgba(255, 255, 255, .22)
         }
 
         .tranche b {
             color: #bdd9f2;
-            font: 600 23px/1 var(--display)
+            font: 600 27px/1 var(--display)
         }
 
         .tranche strong {
             display: block;
-            font: 600 20px/1.25 var(--display)
+            font: 600 21px/1.24 var(--display)
         }
 
         .tranche p {
-            margin: 7px 0 0;
+            margin: 9px 0 0;
             color: rgba(255, 255, 255, .6);
-            font-size: 16px;
-            line-height: 1.38
+            font-size: 17px;
+            line-height: 1.4
         }
 
         .action {
             display: inline-flex;
             align-items: center;
             gap: 18px;
-            margin-top: 30px;
+            margin-top: 42px;
             padding: 17px 24px;
             border-radius: 15px;
             background: #fff;
@@ -1124,6 +1085,54 @@
 
         .action span {
             color: var(--blue)
+        }
+
+        .thank-you {
+            display: grid;
+            grid-template-rows: auto 1fr
+        }
+
+        .thank-you-copy {
+            align-self: center;
+            max-width: 1450px
+        }
+
+        .thank-you-copy h2 {
+            margin: 0;
+            font: 600 170px/.9 var(--display);
+            letter-spacing: -.075em
+        }
+
+        .thank-you-copy p {
+            max-width: 1250px;
+            margin: 50px 0 0;
+            color: var(--muted);
+            font: 600 42px/1.2 var(--display);
+            letter-spacing: -.025em
+        }
+
+        .thank-actions {
+            display: flex;
+            gap: 18px;
+            margin-top: 55px
+        }
+
+        .thank-actions a {
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 24px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700
+        }
+
+        .thank-actions a:last-child {
+            background: var(--blue);
+            color: #fff
         }
 
         .controls {
@@ -1692,6 +1701,232 @@
             }
         }
 
+        @media(max-width:900px) {
+            .earning-products,
+            .extension-products,
+            .market-opportunity,
+            .financial-case,
+            .risk-pair,
+            .gtm-stages,
+            .founder-slide,
+            .ask-layout {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                margin-top: 30px
+            }
+
+            .earning-product {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr
+            }
+
+            .earning-product figure {
+                min-height: 0
+            }
+
+            .earning-product h3,
+            .extension-products h3 {
+                font-size: 19px
+            }
+
+            .earning-product p,
+            .extension-products p,
+            .earning-product strong,
+            .extension-products strong {
+                font-size: 14px
+            }
+
+            .extension-products article {
+                grid-template-columns: 1fr;
+                gap: 8px
+            }
+
+            .extension-products article small {
+                grid-row: auto
+            }
+
+            .market-opportunity article {
+                min-height: 0;
+                padding: 26px
+            }
+
+            .market-opportunity strong {
+                margin-top: 16px;
+                font-size: 66px
+            }
+
+            .market-opportunity p {
+                margin-top: 16px;
+                font-size: 16px
+            }
+
+            .market-formula {
+                grid-template-columns: 1fr;
+                gap: 10px
+            }
+
+            .market-formula strong,
+            .market-formula b {
+                font-size: 17px
+            }
+
+            .financial-case > *,
+        .forecast-table {
+            min-width: 0
+        }
+
+        .margin-dominant {
+                min-height: 0;
+                padding: 28px
+            }
+
+            .margin-dominant strong {
+                font-size: 76px
+            }
+
+            .forecast-row {
+                grid-template-columns: 1.3fr repeat(3, .75fr);
+                gap: 8px;
+                min-height: 66px
+            }
+
+            .forecast-row strong,
+            .forecast-row span {
+                font-size: 13px
+            }
+
+            .forecast-row b {
+                font-size: 18px
+            }
+
+            .assumption-note {
+                font-size: 13px
+            }
+
+            .risk-pair>div {
+                grid-template-columns: 36px 1fr;
+                gap: 10px;
+                min-height: 0;
+                padding: 18px 0
+            }
+
+            .risk-pair>div+div {
+                padding: 18px 0;
+                border-left: 0
+            }
+
+            .risk-pair>div>p {
+                grid-column: 2
+            }
+
+            .risk-pair p {
+                font-size: 14px
+            }
+
+            .risk-head {
+                display: none
+            }
+
+            .gtm-stages article {
+                min-height: 0;
+                padding: 24px
+            }
+
+            .gtm-stages article:not(:last-child):after {
+                display: none
+            }
+
+            .gtm-stages strong {
+                margin-top: 18px;
+                font-size: 19px
+            }
+
+            .gtm-stages p {
+                font-size: 15px
+            }
+
+            .gtm-stages small {
+                position: static;
+                display: block;
+                margin-top: 18px
+            }
+
+            .gtm-callout {
+                grid-template-columns: 1fr;
+                gap: 10px
+            }
+
+            .founder-portrait {
+                height: 420px
+            }
+
+            .founder-story h2 {
+                font-size: 52px
+            }
+
+            .founder-story>p:not(.founder-role) {
+                font-size: 18px
+            }
+
+            .ask-number strong {
+                font-size: 82px
+            }
+
+            .thank-you-copy h2 {
+                font-size: 82px
+            }
+
+            .thank-you-copy p {
+                margin-top: 30px;
+                font-size: 28px
+            }
+
+            .thank-actions {
+                flex-direction: column;
+                align-items: stretch
+            }
+
+            .thank-actions a {
+                justify-content: center;
+                text-align: center
+            }
+        }
+
+        @media(max-width:520px) {
+            .earning-product {
+                grid-template-columns: 1fr
+            }
+
+            .earning-product figure {
+                height: auto
+            }
+
+            .forecast-table {
+                overflow: visible
+            }
+
+            .forecast-row {
+                min-width: 0
+            }
+
+            .forecast-row.total b {
+                font: 700 15px/1 var(--body)
+            }
+
+            .founder-portrait {
+                height: 350px
+            }
+
+            .founder-story h2 {
+                font-size: 42px
+            }
+
+            .tranche {
+                grid-template-columns: 76px 1fr;
+                gap: 14px
+            }
+        }
+
         @media print {
             @page {
                 size: 16in 9in;
@@ -1756,7 +1991,7 @@
 
 <body>
     <div class="controls" aria-label="Pitch controls"><button id="prev" type="button"
-            aria-label="Previous slide">←</button><span class="indicator"><span id="pageNum">1</span> / 10</span><button
+            aria-label="Previous slide">←</button><span class="indicator"><span id="pageNum">1</span> / 12</span><button
             id="next" type="button" aria-label="Next slide">→</button><button class="download" id="download"
             type="button">Download PDF</button></div>
     <main class="deck-shell" id="shell">
@@ -1771,10 +2006,9 @@
                     <p class="definition"><strong>Flowst is an AI-powered learning-support layer</strong> that adds
                         personalized feedback, active participation across institutions, online courses, home study and
                         anywhere learning takes place.</p>
-                    <div class="cover-bottom"></div>
                 </div>
-                <div class="footer"><span class="source">Flowst investor conversation deck · August
-                        2026</span><strong>01 / 10</strong></div>
+                <div class="footer"><span class="source">Flowst investor conversation deck ·
+                        2026</span><strong>01 / 12</strong></div>
             </section>
             <section class="slide warm" id="slide-2" data-slide="2" aria-labelledby="t2">
                 <div class="head"><span class="label">The learning gap</span><span class="index">02</span></div>
@@ -1811,7 +2045,7 @@
                     </div>
                 </div>
                 <div class="footer"><span class="source">Flowst problem thesis; intended learning impact remains subject
-                        to pilot validation.</span><strong>02 / 10</strong></div>
+                        to pilot validation.</span><strong>02 / 12</strong></div>
             </section>
             <section class="slide dark" id="slide-3" data-slide="3" aria-labelledby="t3">
                 <div class="head"><span class="label">Why now</span><span class="index">03</span></div>
@@ -1844,7 +2078,7 @@
                             href="https://blogs.worldbank.org/en/developmenttalk/addressing-the-learning-crisis-with-generative-ai--lessons-from-">World
                             Bank Edo AI pilot</a> · <a
                             href="https://guardian.ng/life/explainar-what-is-the-olodo-uprising/">Guardian cultural
-                            overview</a>.</span><strong>03 / 10</strong></div>
+                            overview</a>.</span><strong>03 / 12</strong></div>
             </section>
             <section class="slide" id="slide-4" data-slide="4" aria-labelledby="t4">
                 <div class="head"><span class="label">The Solution</span><span class="index">04</span></div>
@@ -1881,264 +2115,100 @@
                 </div>
                 <p class="integration-bridge">Online-course and LMS integrations connect across the platform</p>
                 <div class="footer"><span class="source">Product model: Flowst internal product
-                        architecture.</span><strong>04 / 10</strong></div>
+                        architecture.</span><strong>04 / 12</strong></div>
             </section>
             <section class="slide blue" id="slide-5" data-slide="5" aria-labelledby="t5">
-                <div class="head"><span class="label">Products + customers</span><span class="index">05</span></div>
-                <h2 class="title compact" id="t5">The same intelligence layer serves learning at different moments.</h2>
-                <div class="products">
-                    <article class="product">
-                        <figure><img src="/assets/products/flowst-school.png" alt="Flowst School learning experience">
-                        </figure>
-                        <div class="product-copy">
-                            <h3>Flowst School</h3><span class="audience">Secondary, tertiary, and structured online
-                                programs</span>
-                            <p>Governed experiences, evidence, integrations, and educator reporting.</p><strong
-                                class="price">From $799 / month</strong>
-                        </div>
-                    </article>
-                    <article class="product">
-                        <figure><img src="/assets/products/flowst-home.png"
-                                alt="Flowst Home independent learning experience"></figure>
-                        <div class="product-copy">
-                            <h3>Flowst Home</h3><span class="audience">Independent, professional, and lifelong
-                                learners</span>
-                            <p>Continuous personalized feedback, premium journeys, and partner access.</p><strong
-                                class="price">Pro at $20 / month</strong>
-                        </div>
-                    </article>
-                    <article class="product">
-                        <figure><img src="/assets/products/flowst-games.png"
-                                alt="Flowst Games social learning experience"></figure>
-                        <div class="product-copy">
-                            <h3>Flowst Games</h3><span class="audience">Venues, events, competitions, and
-                                sponsors</span>
-                            <p>Social learning formats that make participation and progress visible.</p><strong
-                                class="price">Venue, event + sponsor revenue</strong>
-                        </div>
-                    </article>
+                <div class="head"><span class="label">Products + how each earns</span><span class="index">05</span></div>
+                <h2 class="title compact" id="t5">One intelligence layer. Five ways to enter the learning economy.</h2>
+                <div class="earning-products">
+                    <article class="earning-product"><figure><img src="/assets/products/flowst-school.png" alt="Flowst School learning experience"></figure><div><small>Current · institutions</small><h3>Flowst School</h3><p>Governed learning for secondary, tertiary, and structured online programs.</p><strong>From $299 / month · seats, reporting + integrations</strong></div></article>
+                    <article class="earning-product"><figure><img src="/assets/products/flowst-home.png" alt="Flowst Home independent learning experience"></figure><div><small>Current · learners</small><h3>Flowst Home</h3><p>Personalized support for independent, professional, and lifelong learners.</p><strong>Pro at $13 / month · premium journeys + partner access</strong></div></article>
+                    <article class="earning-product"><figure><img src="/assets/products/flowst-games.png" alt="Flowst Games social learning experience"></figure><div><small>Current · venues + sponsors</small><h3>Flowst Games</h3><p>Social learning through venues, events, competitions, and participation.</p><strong>Venue licenses · events · sponsorship revenue</strong></div></article>
                 </div>
-                <div class="community-row">
-                    <h3>Flowst Community </h3>
-                    <p>A learning marketplace and network built after recurring users, trusted evidence, and marketplace
-                        supply exist.</p><strong>Transaction fees first, paid creators and educators
-                        later.</strong>
+                <div class="extension-products">
+                    <article><small>Future fourth product</small><h3>Flowst Community</h3><p>A learning marketplace and network.</p><strong>Transaction fees first; paid creator and institutional tools later.</strong></article>
+                    <article><small>Planned platform extension</small><h3>Flowst Integration</h3><p>Embeddable support for existing courses, LMSs, and learning platforms.</p><strong>Platform, usage, implementation, licensing, or revenue-share fees.</strong></article>
                 </div>
-
-                 <div class="community-row">
-                    <h3>Flowst Integration</h3>
-                    <p>A learning plugin built for exisiting online learning platforms.</p><strong>Digital platforms and institution tools
-                        later.</strong>
-                </div>
-                <div class="footer"><span class="source">Current product scope and pricing</span><strong>05 /
-                        10</strong></div>
+                <div class="footer"><span class="source">Current scope, pricing, and future-product status</span><strong>05 / 12</strong></div>
             </section>
             <section class="slide" id="slide-6" data-slide="6" aria-labelledby="t6">
-                <div class="head"><span class="label">Revenue architecture</span><span class="index">06</span></div>
-                <h2 class="title compact" id="t6">Multiple revenue paths enter the same learning system.</h2>
-                <div class="revenue-layout">
-                    <div class="margin-anchor"><span>Target contribution margin</span><strong>82.5%</strong>
-                        <p>Software economics leave room to deepen the product while expanding distribution.</p>
-                        <div class="equation">$20.00 ARPU − $3.50 technical COGS</div>
-                    </div>
-                    <div>
-                        <div class="streams">
-                            <div class="stream"><b>01</b><strong>Institutional subscriptions</strong><span>School and
-                                    program plans, seats, educator reporting, and configured rollouts.</span></div>
-                            <div class="stream"><b>02</b><strong>Learner subscriptions</strong><span>Recurring Home
-                                    access, premium learning journeys, and partner experiences.</span></div>
-                            <div class="stream"><b>03</b><strong>Play + participation</strong><span>Venue licenses,
-                                    events, competitions, and sponsorship-led learning formats.</span></div>
-                            <div class="stream"><b>04</b><strong>Platform integrations</strong><span>LMS, course, API,
-                                    and embedded-agent fees through licensing, usage, implementation, or revenue
-                                    share.</span></div>
-                            <div class="stream"><b>05</b><strong>Marketplace take rate <em>,
-                                        future</em></strong><span>Transactions between learners, educators, mentors,
-                                    creators, and institutions.</span></div>
-                        </div>
-                        <p class="reach-note">Integrations let Flowst reach learners without owning every course,
-                            institution, or audience.</p>
-                    </div>
+                <div class="head"><span class="label">Market opportunity</span><span class="index">06</span></div>
+                <h2 class="title compact" id="t6">Schools are the entry wedge.</h2>
+                <div class="market-opportunity">
+                    <article><small>Global TAM</small><strong>$1T+</strong><p>EdTech and lifelong learning across institutions, independent study, work, and play.</p></article>
+                    <article><small>Serviceable SAM</small><strong>$210B</strong><p>AI-enhanced secondary, tertiary, workforce, and online learning.</p></article>
+                    <article class="beachhead"><small>Nigeria-first beachhead</small><strong>$11.4M</strong><p>Institution-led distribution creates the first measurable path into a much broader market.</p></article>
                 </div>
-                <div class="footer"><span class="source">Pricing, ARPU, COGS, margin, and channel model are management
-                        assumptions. 82.5% = ($20 − $3.50) ÷ $20.</span><strong>06 / 10</strong></div>
+                <div class="market-formula"><span>Initial beachhead calculation</span><strong>(1,000 × $299 × 12) + (50,000 seats × $13 × 12)</strong><b>≈ $11.4M combined ARR</b></div>
+                <div class="footer"><span class="source">All market figures are directional Flowst internal estimates; category boundaries and exchange rates require external validation.</span><strong>06 / 12</strong></div>
             </section>
             <section class="slide warm" id="slide-7" data-slide="7" aria-labelledby="t7">
-                <div class="head"><span class="label">Market + earning potential</span><span class="index">07</span>
-                </div>
-                <h2 class="title compact" id="t7">Schools open the door. The earning potential extends across learning.
-                </h2>
-                <div class="market-layout">
-                    <div class="forecast-anchor"><small>Three-year management case</small>
-                        <div class="forecast-years">
-                            <div class="forecast-year"><span>Year 1</span><strong>$7.2M</strong></div>
-                            <div class="forecast-year"><span>Year 2</span><strong>$14.4M</strong></div>
-                            <div class="forecast-year"><span>Year 3</span><strong>$30M</strong></div>
-                        </div>
-                        <p>The base case models learner subscriptions distributed through 600, 1,200, then 2,500 school
-                            relationships at 50 paying learners per institution.</p>
-                    </div>
-                    <div>
-                        <div class="scenarios">
-                            <div class="scenario"><b>School</b><span>600 institutions × $799 / month</span><strong>≈
-                                    $5.75M</strong></div>
-                            <div class="scenario"><b>Home</b><span>30,000 Pro learners × $20 /
-                                    month</span><strong>$7.2M</strong></div>
-                            <div class="scenario"><b>Games</b><span>500 venues × $250 /
-                                    month</span><strong>$1.5M</strong></div>
-                            <div class="scenario"><b>Integrations</b><span>25 partners × $24k /
-                                    year</span><strong>$600k</strong></div>
-                            <div class="scenario future"><b>Community</b><span>$10M GMV × illustrative 10% take
-                                    rate</span><strong>$1M</strong></div>
-                        </div>
-                        <p class="market-note"><strong>Illustrative standalone scenarios.</strong> Games excludes events and sponsors; integrations exclude usage fees.
-                            Community represents future upside, not the base forecast.</p>
+                <div class="head"><span class="label">Financial case + contribution margin</span><span class="index">07</span></div>
+                <h2 class="title compact" id="t7">The management case pairs distribution scale with software economics.</h2>
+                <div class="financial-case">
+                    <div class="margin-dominant"><small>Target learner contribution margin</small><strong>73.1%</strong><p>($13 ARPU − $3.50 technical COGS) ÷ $13</p><span>Target economics, not historical performance.</span></div>
+                    <div class="forecast-table" role="table" aria-label="Three-year management forecast">
+                        <div class="forecast-row forecast-head" role="row"><span>Management case</span><span>Year 1</span><span>Year 2</span><span>Year 3</span></div>
+                        <div class="forecast-row" role="row"><strong>Institutional partners</strong><span>600</span><span>1,200</span><span>2,500</span></div>
+                        <div class="forecast-row" role="row"><strong>Paid learner seats <small>50 per partner</small></strong><span>30,000</span><span>60,000</span><span>125,000</span></div>
+                        <div class="forecast-row" role="row"><strong>Base-plan ARR</strong><span>$2.15M</span><span>$4.31M</span><span>$8.97M</span></div>
+                        <div class="forecast-row" role="row"><strong>Learner-seat ARR</strong><span>$4.68M</span><span>$9.36M</span><span>$19.50M</span></div>
+                        <div class="forecast-row total" role="row"><strong>Combined ARR</strong><b>$6.83M</b><b>$13.67M</b><b>$28.47M</b></div>
                     </div>
                 </div>
-                <div class="footer"><span class="source">All market, acquisition, pricing, retention, and earning
-                        scenarios are Flowst internal management estimates.</span><strong>07 / 10</strong></div>
+                <p class="assumption-note">Management case assumption: each institutional partner pays a $299 monthly base plan and supports an average of 50 paid learner seats at $13 per month. The seat count drives the total paid learners; it is not a second learner group. Pricing, acquisition, retention, and costs remain to be validated.</p>
+                <div class="footer"><span class="source">Three-year management case and contribution-margin target: Flowst internal forecast.</span><strong>07 / 12</strong></div>
             </section>
-            <section class="slide dark" id="slide-8" data-slide="8" aria-labelledby="t8">
-                <div class="head"><span class="label">Technology + defensibility</span><span class="index">08</span>
+            <section class="slide" id="slide-8" data-slide="8" aria-labelledby="t8">
+                <div class="head"><span class="label">Principal risks + mitigation</span><span class="index">08</span></div>
+                <h2 class="title compact" id="t8">Name the exposure. Put the response beside it.</h2>
+                <div class="risk-pairs">
+                    <div class="risk-pair risk-head"><span>Exposure</span><span>Mitigation approach</span></div>
+                    <div class="risk-pair"><div><b>01</b><strong>Pedagogy proof</strong><p>The method may not reduce cognitive stress.</p></div><div><p>Run a 30 day classroom pilot with students and teacher feedback.</p></div></div>
+                    <div class="risk-pair"><div><b>02</b><strong>Adoption</strong><p>Student interest may not convert into institutional demand.</p></div><div><p>Build teacher champions and a B2C curiosity campaign before broader institutional sales.</p></div></div>
+                    <div class="risk-pair"><div><b>03</b><strong>AI reliability + cost</strong><p>Latency, output quality, and provider economics can vary.</p></div><div><p>Use provider-flexible routing, fallbacks, telemetry, and usage controls.</p></div></div>
+                    <div class="risk-pair"><div><b>04</b><strong>Safeguarding + privacy</strong><p>Learner records and AI interaction require firm boundaries.</p></div><div><p>Apply consent, data minimization, bounded records, and educator authority.</p></div></div>
+                    <div class="risk-pair"><div><b>05</b><strong>Infrastructure + execution</strong><p>Hardware needs and founder concentration can constrain delivery.</p></div><div><p>Use existing screens first; fund hardware after validated demand; add focused hires and operating partners through stage gates.</p></div></div>
                 </div>
-                <h2 class="title compact" id="t8">The moat is portable, governed learning evidence, not a model or
-                    content library.</h2>
-                <div class="architecture" aria-label="Flowst technical architecture">
-                    <div class="arch-step"><small>01</small><strong>Responsive PWA</strong></div>
-                    <div class="arch-step"><small>02</small><strong>Agent orchestration</strong></div>
-                    <div class="arch-step"><small>03</small><strong>Multimodal intelligence</strong></div>
-                    <div class="arch-step"><small>04</small><strong>Evidence + feedback layer</strong></div>
-                    <div class="arch-step"><small>05</small><strong>Governance + privacy</strong></div>
-                </div>
-                <div class="defence">
-                    <div>
-                        <div class="comparison">
-                            <div class="compare-row"><b>Content platforms</b><span>Deliver libraries and track
-                                    completion.</span><strong>Flowst adds explanation, evidence, and next
-                                    steps.</strong></div>
-                            <div class="compare-row"><b>General AI chatbots</b><span>Answer prompts in isolated
-                                    conversations.</span><strong>Flowst coordinates bounded specialist roles.</strong>
-                            </div>
-                            <div class="compare-row"><b>Social + professional networks</b><span>Make attention and
-                                    credentials visible.</span><strong>Flowst makes learning progress useful and
-                                    portable.</strong></div>
-                            <div class="compare-row"><b>Gamified learning</b><span>Rewards engagement inside one
-                                    experience.</span><strong>Flowst connects play to a broader evidence loop.</strong>
-                            </div>
-                        </div>
-                        <p class="moat">Teacher authority + specialist orchestration + longitudinal evidence across
-                            contexts.</p>
-                    </div>
-                    <aside class="agent-system">
-                        <div>
-                            <h3>Five roles. One coordinated system.</h3>
-                            <p>Miro, Sofia, Amira, Neo, and Kai orchestrate, clarify, guide, visualize, and practise
-                                within the same governed loop.</p>
-                            <div class="orbit">
-                                <figure><img src="/assets/mascots/miro/avatar.png" alt="Miro">
-                                    <figcaption>Miro</figcaption>
-                                </figure>
-                                <figure><img src="/assets/mascots/sofia/avatar.png" alt="Sofia">
-                                    <figcaption>Sofia</figcaption>
-                                </figure>
-                                <figure><img src="/assets/mascots/amira/avatar.png" alt="Amira">
-                                    <figcaption>Amira</figcaption>
-                                </figure>
-                                <figure><img src="/assets/mascots/neo/avatar.png" alt="Neo">
-                                    <figcaption>Neo</figcaption>
-                                </figure>
-                                <figure><img src="/assets/mascots/kai/avatar.png" alt="Kai">
-                                    <figcaption>Kai</figcaption>
-                                </figure>
-                            </div>
-                        </div>
-                        <p class="implementation"><strong>Current implementation:</strong> Qwen and Amazon Nova
-                            multimodal integrations sit behind a provider-flexible orchestration layer.</p>
-                    </aside>
-                </div>
-                <div class="footer"><span class="source">Architecture, integrations, and positioning: Flowst internal
-                        product documentation and category-level comparison.</span><strong>08 / 10</strong></div>
+                <div class="footer"><span class="source">Risk register and mitigation approach: Flowst management assessment.</span><strong>08 / 12</strong></div>
             </section>
-            <section class="slide" id="slide-9" data-slide="9" aria-labelledby="t9">
-                <div class="head"><span class="label">Traction + sequencing</span><span class="index">09</span></div>
-                <h2 class="title compact" id="t9">Prove the learning loop first. Expand only when each stage earns the
-                    next.</h2>
-                <div class="sequence">
-                    <div class="stage"><b>NOW</b><strong>Nigeria classroom + institution alpha</strong>
-                        <p>Measure participation, recall, explanation quality, teacher usefulness, and
-                            personalized-feedback quality.</p>
-                    </div>
-                    <div class="stage"><b>NEXT</b><strong>Home continuation</strong>
-                        <p>Test recurring learner use and whether evidence remains useful beyond a governed session.</p>
-                    </div>
-                    <div class="stage"><b>EXPAND</b><strong>Tertiary, integrations + Games</strong>
-                        <p>Add channels only after the shared support layer and standalone economics are credible.</p>
-                    </div>
-                    <div class="stage"><b>LATER</b><strong>Flowst Community</strong>
-                        <p>Launch after recurring users, trusted evidence, and marketplace supply exist.</p>
-                    </div>
+            <section class="slide dark" id="slide-9" data-slide="9" aria-labelledby="t9">
+                <div class="head"><span class="label">Go-to-market</span><span class="index">09</span></div>
+                <h2 class="title compact" id="t9">Start with pedagogy evidence. Let curiosity create the pull.</h2>
+                <div class="gtm-stages">
+                    <article><b>Phase 1</b><strong>Classroom pedagogy pilot</strong><p>September-targeted, pending outreach: one classroom, one teacher, 30 days, using existing screens.</p><small>Validate pedagogy—not scale.</small></article>
+                    <article><b>Phase 2</b><strong>B2C curiosity campaign</strong><p>A student competition built around creating, documenting, and explaining what they make.</p><small>Turn participation into visible demand.</small></article>
+                    <article><b>Phase 3</b><strong>B2B classroom integration</strong><p>Use pilot evidence and student demand to support the $299/month institutional entry plan.</p><small>Hardware support remains funding-conditional.</small></article>
+                    <article><b>Phases 4–5</b><strong>Winners, partners + expansion</strong><p>Announce winners, formalize additional partnerships, and expand into more classrooms and states.</p><small>Scale only after the evidence earns it.</small></article>
                 </div>
-                <div class="traction-proof"><span>Functional prototype</span><span>Secured classroom
-                        alpha</span><span>Distribution pipeline</span></div>
-                <div class="risks">
-                    <div class="risk"><b>Learning proof</b><strong>The method must earn trust.</strong>
-                        <p>Use pre/post evidence, educator review, and clear pilot thresholds.</p>
-                    </div>
-                    <div class="risk"><b>Sequencing + pricing</b><strong>Product breadth can outrun focus.</strong>
-                        <p>Use stage gates and require credible standalone economics before expansion.</p>
-                    </div>
-                    <div class="risk"><b>Reliability + trust</b><strong>Learner data and AI outputs need
-                            boundaries.</strong>
-                        <p>Use consent, bounded records, telemetry, fallbacks, and human authority.</p>
-                    </div>
-                </div>
-                <div class="footer"><span class="source">Prototype, alpha, and distribution status are company-reported
-                        traction claims. Risk register: Flowst management assessment.</span><strong>09 / 10</strong>
-                </div>
+                <div class="gtm-callout"><span>First proof question</span><strong>Does Flowst improve participation, recall, explanation quality, teacher usefulness, and personalized-feedback quality?</strong></div>
+                <div class="footer"><span class="source">GTM sequence is a management plan. September pilot outreach is pending; outcomes remain unproven.</span><strong>09 / 12</strong></div>
             </section>
-            <section class="slide dark" id="slide-10" data-slide="10" aria-labelledby="t10">
-                <div class="head">
-                    <div class="brand"><img src="/assets/brand/flowst-mark-white.png" alt=""><span>Flowst</span></div>
-                    <span class="index">10</span>
+            <section class="slide warm" id="slide-10" data-slide="10" aria-labelledby="t10">
+                <div class="head"><span class="label">Founder</span><span class="index">10</span></div>
+                <div class="founder-slide">
+                    <figure class="founder-portrait"><img src="/assets/esther.jpg" alt="Esther Bawo Tsotso, founder and CTO of Flowst"></figure>
+                    <div class="founder-story"><small>Founder & CTO</small><h2 id="t10">Esther Bawo Tsotso</h2><p class="founder-role">Design-focused software engineer · Former teacher</p><p>Esther combines direct classroom understanding with hands-on ownership of Flowst’s product direction and technical execution.</p><div class="founder-lines"><span>Classroom insight → learning experience design</span><span>Product direction → agent orchestration</span><span>Technical execution → multimodal integration + deployment</span></div><strong class="founder-thesis">The founder advantage is the ability to connect the learning problem to the system being built</strong></div>
                 </div>
-                <h2 class="title compact" id="t10">Fund the evidence. Then build the learning layer that can travel.
-                </h2>
-                <div class="close-layout">
-                    <div class="founder-mini">
-                        <figure class="portrait"><img src="/assets/esther.jpg"
-                                alt="Esther Bawo Tsotso, founder and CTO of Flowst"></figure>
-                        <div class="founder-copy">
-                            <h3>Esther Bawo Tsotso</h3>
-                            <p class="role">Founder & CTO · Design-focused software engineer · Former teacher</p>
-                            <p>Direct classroom understanding meets hands-on ownership of the product, orchestration,
-                                multimodal integrations, and deployment.</p>
-                        </div>
-                    </div>
-                    <div class="ask-area">
-                        <div class="ask-top">
-                            <div class="ask-number"><span>Milestone-tranched round</span><strong>$150k</strong>
-                                <p>At a $4.6M pre-money valuation, structured around evidence and channel readiness.</p>
-                            </div>
-                            <div class="tranches">
-                                <div class="tranche"><b>$15k</b>
-                                    <div><strong>Classroom alpha</strong>
-                                        <p>Run the 30-day pilot and deliver the learning, feedback, and usage evidence
-                                            investors need to assess.</p>
-                                    </div>
-                                </div>
-                                <div class="tranche"><b>$135k</b>
-                                    <div><strong>Shared support layer + distribution</strong>
-                                        <p>Deepen the core system, add focused engineering capacity, and prepare the
-                                            first repeatable revenue channels.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div><a class="action" href="/partnerships">Open the product and diligence conversation
-                            <span>→</span></a>
+                <div class="footer"><span class="source">Founder profile: Flowst company information.</span><strong>10 / 12</strong></div>
+            </section>
+            <section class="slide dark" id="slide-11" data-slide="11" aria-labelledby="t11">
+                <div class="head"><div class="brand"><img src="/assets/brand/flowst-mark-white.png" alt=""><span>Flowst</span></div><span class="index">11</span></div>
+                <h2 class="title compact" id="t11">Fund the evidence. Then harden the path to market.</h2>
+                <div class="ask-layout">
+                    <div class="ask-number"><span>Milestone-tranched round</span><strong>$100k</strong><p>At a $4.6M pre-money valuation.</p></div>
+                    <div class="tranches">
+                        <div class="tranche"><b>$15k</b><div><strong>Pilot, evidence + brand storytelling</strong><p>Run the 30 day pilot, publish the evidence report, and build brand awareness through clear founder- and learner-led storytelling.</p></div></div>
+                        <div class="tranche"><b>$85k</b><div><strong>Product + distribution readiness</strong><p>Product hardening, B2C campaign, institutional onboarding, focused engineering capacity, and hardware support only where demand is validated.</p></div></div>
                     </div>
                 </div>
-                <div class="footer"><span class="source">Fundraising terms and milestone allocation: Flowst management
-                        proposal.</span><strong>10 / 10</strong></div>
+                <a class="action" href="https://cal.com/estherbawot" target="_blank" rel="noreferrer">Book a product and diligence conversation <span>→</span></a>
+                <div class="footer"><span class="source">Fundraising terms and milestone allocation: Flowst management proposal.</span><strong>11 / 12</strong></div>
+            </section>
+            <section class="slide blue thank-you" id="slide-12" data-slide="12" aria-labelledby="t12">
+                <div class="head"><div class="brand"><img src="/assets/brand/flowst-mark-black.png" alt=""><span>Flowst</span></div><span class="index">12</span></div>
+                <div class="thank-you-copy"><h2 id="t12">Thank you.</h2><p>Let’s help people become more capable.</p><div class="thank-actions"><a href="mailto:info@useflowst.com">info@useflowst.com</a><a href="/partnerships">Explore partnerships <span>→</span></a></div></div>
+                <div class="footer"><span class="source">Flowst · Learning that adapts.</span><strong>12 / 12</strong></div>
             </section>
         </div>
     </main>
