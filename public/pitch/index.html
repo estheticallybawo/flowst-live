@@ -13,7 +13,6 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
             --canvas: #f4f8fd;
@@ -794,6 +793,52 @@
             line-height: 1.4
         }
 
+        .tech-layout {
+            display: grid;
+            grid-template-columns: 1.25fr .75fr;
+            gap: 72px;
+            align-items: stretch;
+            margin-top: 42px
+        }
+
+        .tech-stack { border-top: 1px solid rgba(255, 255, 255, .22) }
+
+        .tech-step {
+            display: grid;
+            grid-template-columns: 54px 270px 1fr;
+            gap: 22px;
+            align-items: center;
+            min-height: 92px;
+            border-bottom: 1px solid rgba(255, 255, 255, .2)
+        }
+
+        .tech-step b { color: #86b7dc; font: 600 14px/1 var(--display) }
+        .tech-step strong { font: 600 20px/1.22 var(--display) }
+        .tech-step p { margin: 0; color: rgba(255, 255, 255, .62); font-size: 17px; line-height: 1.38 }
+
+        .tech-system {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 34px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 28px;
+            background: rgba(255, 255, 255, .07)
+        }
+
+        .tech-system>div>small { color: #bdd9f2; font-size: 14px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase }
+        .tech-system h3 { margin: 18px 0 0; font: 600 27px/1.22 var(--display) }
+        .tech-system>div>p { margin: 16px 0 0; color: rgba(255, 255, 255, .62); font-size: 17px; line-height: 1.42 }
+
+        .agent-roles { display: grid; margin-top: 24px; border-top: 1px solid rgba(255, 255, 255, .2) }
+        .agent-role { display: grid; grid-template-columns: 56px 80px 1fr; gap: 14px; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, .16) }
+        .agent-role img { width: 50px; height: 50px; display: block; border: 1px solid rgba(255, 255, 255, .22); border-radius: 16px; background: #edf4fb; object-fit: cover; object-position: top center }
+        .agent-role strong { color: #bdd9f2; font: 600 15px/1.25 var(--display) }
+        .agent-role span { color: rgba(255, 255, 255, .68); font-size: 16px }
+        .agent-role span small { margin-left: 7px; padding-left: 8px; border-left: 1px solid rgba(189, 217, 242, .35); color: #bdd9f2; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase }
+
+        .tech-note { margin: 28px 0 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .22); color: rgba(255, 255, 255, .58); font-size: 15px; line-height: 1.4 }
+        .tech-note strong { color: #d8e8f5 }
         .risk-pairs {
             margin-top: 34px;
             border-top: 1px solid var(--line)
@@ -1160,11 +1205,6 @@
             background: rgba(255, 255, 255, .1);
             color: #fff;
             font-weight: 700
-        }
-
-        .controls .download {
-            background: #fff;
-            color: var(--ink)
         }
 
         .indicator {
@@ -1649,9 +1689,6 @@
                 justify-content: center
             }
 
-            .controls .download {
-                margin-left: auto
-            }
         }
 
         @media(max-width:520px) {
@@ -1803,6 +1840,15 @@
                 font-size: 13px
             }
 
+            .tech-layout { grid-template-columns: 1fr; gap: 24px; margin-top: 30px }
+            .tech-step { grid-template-columns: 36px 1fr; gap: 10px; padding: 17px 0 }
+            .tech-step p { grid-column: 2; font-size: 14px }
+            .tech-step strong { font-size: 18px }
+            .tech-system { padding: 24px }
+            .tech-system h3 { font-size: 21px }
+            .tech-system>div>p, .agent-role span { font-size: 14px }
+            .agent-role { grid-template-columns: 46px 68px 1fr; gap: 10px }
+            .agent-role img { width: 42px; height: 42px; border-radius: 13px }
             .risk-pair>div {
                 grid-template-columns: 36px 1fr;
                 gap: 10px;
@@ -1991,9 +2037,8 @@
 
 <body>
     <div class="controls" aria-label="Pitch controls"><button id="prev" type="button"
-            aria-label="Previous slide">←</button><span class="indicator"><span id="pageNum">1</span> / 12</span><button
-            id="next" type="button" aria-label="Next slide">→</button><button class="download" id="download"
-            type="button">Download PDF</button></div>
+            aria-label="Previous slide">←</button><span class="indicator"><span id="pageNum">1</span> / 13</span><button
+            id="next" type="button" aria-label="Next slide">→</button></div>
     <main class="deck-shell" id="shell">
         <div class="presentation" id="presentation">
             <section class="slide cover" id="slide-1" data-slide="1" aria-labelledby="t1">
@@ -2008,7 +2053,7 @@
                         anywhere learning takes place.</p>
                 </div>
                 <div class="footer"><span class="source">Flowst investor conversation deck ·
-                        2026</span><strong>01 / 12</strong></div>
+                        2026</span><strong>01 / 13</strong></div>
             </section>
             <section class="slide warm" id="slide-2" data-slide="2" aria-labelledby="t2">
                 <div class="head"><span class="label">The learning gap</span><span class="index">02</span></div>
@@ -2045,7 +2090,7 @@
                     </div>
                 </div>
                 <div class="footer"><span class="source">Flowst problem thesis; intended learning impact remains subject
-                        to pilot validation.</span><strong>02 / 12</strong></div>
+                        to pilot validation.</span><strong>02 / 13</strong></div>
             </section>
             <section class="slide dark" id="slide-3" data-slide="3" aria-labelledby="t3">
                 <div class="head"><span class="label">Why now</span><span class="index">03</span></div>
@@ -2078,7 +2123,7 @@
                             href="https://blogs.worldbank.org/en/developmenttalk/addressing-the-learning-crisis-with-generative-ai--lessons-from-">World
                             Bank Edo AI pilot</a> · <a
                             href="https://guardian.ng/life/explainar-what-is-the-olodo-uprising/">Guardian cultural
-                            overview</a>.</span><strong>03 / 12</strong></div>
+                            overview</a>.</span><strong>03 / 13</strong></div>
             </section>
             <section class="slide" id="slide-4" data-slide="4" aria-labelledby="t4">
                 <div class="head"><span class="label">The Solution</span><span class="index">04</span></div>
@@ -2115,7 +2160,7 @@
                 </div>
                 <p class="integration-bridge">Online-course and LMS integrations connect across the platform</p>
                 <div class="footer"><span class="source">Product model: Flowst internal product
-                        architecture.</span><strong>04 / 12</strong></div>
+                        architecture.</span><strong>04 / 13</strong></div>
             </section>
             <section class="slide blue" id="slide-5" data-slide="5" aria-labelledby="t5">
                 <div class="head"><span class="label">Products + how each earns</span><span class="index">05</span></div>
@@ -2129,7 +2174,7 @@
                     <article><small>Future fourth product</small><h3>Flowst Community</h3><p>A learning marketplace and network.</p><strong>Transaction fees first; paid creator and institutional tools later.</strong></article>
                     <article><small>Planned platform extension</small><h3>Flowst Integration</h3><p>Embeddable support for existing courses, LMSs, and learning platforms.</p><strong>Platform, usage, implementation, licensing, or revenue-share fees.</strong></article>
                 </div>
-                <div class="footer"><span class="source">Current scope, pricing, and future-product status</span><strong>05 / 12</strong></div>
+                <div class="footer"><span class="source">Current scope, pricing, and future-product status</span><strong>05 / 13</strong></div>
             </section>
             <section class="slide" id="slide-6" data-slide="6" aria-labelledby="t6">
                 <div class="head"><span class="label">Market opportunity</span><span class="index">06</span></div>
@@ -2140,7 +2185,7 @@
                     <article class="beachhead"><small>Nigeria-first beachhead</small><strong>$11.4M</strong><p>Institution-led distribution creates the first measurable path into a much broader market.</p></article>
                 </div>
                 <div class="market-formula"><span>Initial beachhead calculation</span><strong>(1,000 × $299 × 12) + (50,000 seats × $13 × 12)</strong><b>≈ $11.4M combined ARR</b></div>
-                <div class="footer"><span class="source">All market figures are directional Flowst internal estimates; category boundaries and exchange rates require external validation.</span><strong>06 / 12</strong></div>
+                <div class="footer"><span class="source">All market figures are directional Flowst internal estimates; category boundaries and exchange rates require external validation.</span><strong>06 / 13</strong></div>
             </section>
             <section class="slide warm" id="slide-7" data-slide="7" aria-labelledby="t7">
                 <div class="head"><span class="label">Financial case + contribution margin</span><span class="index">07</span></div>
@@ -2157,11 +2202,37 @@
                     </div>
                 </div>
                 <p class="assumption-note">Management case assumption: each institutional partner pays a $299 monthly base plan and supports an average of 50 paid learner seats at $13 per month. The seat count drives the total paid learners; it is not a second learner group. Pricing, acquisition, retention, and costs remain to be validated.</p>
-                <div class="footer"><span class="source">Three-year management case and contribution-margin target: Flowst internal forecast.</span><strong>07 / 12</strong></div>
+                <div class="footer"><span class="source">Three-year management case and contribution-margin target: Flowst internal forecast.</span><strong>07 / 13</strong></div>
             </section>
-            <section class="slide" id="slide-8" data-slide="8" aria-labelledby="t8">
-                <div class="head"><span class="label">Principal risks + mitigation</span><span class="index">08</span></div>
-                <h2 class="title compact" id="t8">Name the exposure. Put the response beside it.</h2>
+            <section class="slide dark" id="slide-8" data-slide="8" aria-labelledby="t8">
+                <div class="head"><span class="label">Technology</span><span class="index">08</span></div>
+                <h2 class="title compact" id="t8">Flowst coordinates AI around learning evidence, not just answers.</h2>
+                <div class="tech-layout">
+                    <div class="tech-stack" aria-label="Flowst product architecture">
+                        <div class="tech-step"><b>01</b><strong>Responsive PWA</strong><p>One accessible experience across classroom screens, learner devices, and partner platforms.</p></div>
+                        <div class="tech-step"><b>02</b><strong>Agent orchestration</strong><p>A coordination layer selects the right specialist role, interaction, and next step.</p></div>
+                        <div class="tech-step"><b>03</b><strong>Multimodal intelligence</strong><p>Text, voice, image, and activity inputs support richer ways to explain and participate.</p></div>
+                        <div class="tech-step"><b>04</b><strong>Evidence + feedback layer</strong><p>Learning signals become personalized feedback and useful educator context.</p></div>
+                        <div class="tech-step"><b>05</b><strong>Governance + privacy</strong><p>Consent, bounded records, educator authority, and usage controls shape every deployment.</p></div>
+                    </div>
+                    <aside class="tech-system">
+                        <div><small>Five specialist roles</small><h3>One coordinated learning system.</h3><p>Each agent has a bounded job inside the same evidence loop.</p>
+                            <div class="agent-roles">
+                                <div class="agent-role"><img src="/assets/mascots/miro/avatar.png" alt="Miro"><strong>Miro</strong><span>Orchestrates</span></div>
+                                <div class="agent-role"><img src="/assets/mascots/sofia/avatar.png" alt="Sofia"><strong>Sofia</strong><span>Clarifies</span></div>
+                                <div class="agent-role"><img src="/assets/mascots/amira/avatar.png" alt="Amira"><strong>Amira</strong><span>Guides</span></div>
+                                <div class="agent-role"><img src="/assets/mascots/neo/avatar.png" alt="Neo"><strong>Neo</strong><span>Visualizes <small>Coming soon</small></span></div>
+                                <div class="agent-role"><img src="/assets/mascots/kai/avatar.png" alt="Kai"><strong>Kai</strong><span>Practises</span></div>
+                            </div>
+                        </div>
+                        <p class="tech-note"><strong>Current prototype:</strong> Qwen and Amazon Nova multimodal integrations sit behind provider-flexible orchestration. The product thesis does not depend on one model vendor.</p>
+                    </aside>
+                </div>
+                <div class="footer"><span class="source">Architecture and current integrations: Flowst internal product documentation.</span><strong>08 / 13</strong></div>
+            </section>
+            <section class="slide" id="slide-9" data-slide="9" aria-labelledby="t9">
+                <div class="head"><span class="label">Principal risks + mitigation</span><span class="index">09</span></div>
+                <h2 class="title compact" id="t9">Name the exposure. Put the response beside it.</h2>
                 <div class="risk-pairs">
                     <div class="risk-pair risk-head"><span>Exposure</span><span>Mitigation approach</span></div>
                     <div class="risk-pair"><div><b>01</b><strong>Pedagogy proof</strong><p>The method may not reduce cognitive stress.</p></div><div><p>Run a 30 day classroom pilot with students and teacher feedback.</p></div></div>
@@ -2170,11 +2241,11 @@
                     <div class="risk-pair"><div><b>04</b><strong>Safeguarding + privacy</strong><p>Learner records and AI interaction require firm boundaries.</p></div><div><p>Apply consent, data minimization, bounded records, and educator authority.</p></div></div>
                     <div class="risk-pair"><div><b>05</b><strong>Infrastructure + execution</strong><p>Hardware needs and founder concentration can constrain delivery.</p></div><div><p>Use existing screens first; fund hardware after validated demand; add focused hires and operating partners through stage gates.</p></div></div>
                 </div>
-                <div class="footer"><span class="source">Risk register and mitigation approach: Flowst management assessment.</span><strong>08 / 12</strong></div>
+                <div class="footer"><span class="source">Risk register and mitigation approach: Flowst management assessment.</span><strong>09 / 13</strong></div>
             </section>
-            <section class="slide dark" id="slide-9" data-slide="9" aria-labelledby="t9">
-                <div class="head"><span class="label">Go-to-market</span><span class="index">09</span></div>
-                <h2 class="title compact" id="t9">Start with pedagogy evidence. Let curiosity create the pull.</h2>
+            <section class="slide dark" id="slide-10" data-slide="10" aria-labelledby="t10">
+                <div class="head"><span class="label">Go-to-market</span><span class="index">10</span></div>
+                <h2 class="title compact" id="t10">Start with pedagogy evidence. Let curiosity create the pull.</h2>
                 <div class="gtm-stages">
                     <article><b>Phase 1</b><strong>Classroom pedagogy pilot</strong><p>September-targeted, pending outreach: one classroom, one teacher, 30 days, using existing screens.</p><small>Validate pedagogy—not scale.</small></article>
                     <article><b>Phase 2</b><strong>B2C curiosity campaign</strong><p>A student competition built around creating, documenting, and explaining what they make.</p><small>Turn participation into visible demand.</small></article>
@@ -2182,19 +2253,19 @@
                     <article><b>Phases 4–5</b><strong>Winners, partners + expansion</strong><p>Announce winners, formalize additional partnerships, and expand into more classrooms and states.</p><small>Scale only after the evidence earns it.</small></article>
                 </div>
                 <div class="gtm-callout"><span>First proof question</span><strong>Does Flowst improve participation, recall, explanation quality, teacher usefulness, and personalized-feedback quality?</strong></div>
-                <div class="footer"><span class="source">GTM sequence is a management plan. September pilot outreach is pending; outcomes remain unproven.</span><strong>09 / 12</strong></div>
+                <div class="footer"><span class="source">GTM sequence is a management plan. September pilot outreach is pending; outcomes remain unproven.</span><strong>10 / 13</strong></div>
             </section>
-            <section class="slide warm" id="slide-10" data-slide="10" aria-labelledby="t10">
-                <div class="head"><span class="label">Founder</span><span class="index">10</span></div>
+            <section class="slide warm" id="slide-11" data-slide="11" aria-labelledby="t11">
+                <div class="head"><span class="label">Founder</span><span class="index">11</span></div>
                 <div class="founder-slide">
                     <figure class="founder-portrait"><img src="/assets/esther.jpg" alt="Esther Bawo Tsotso, founder and CTO of Flowst"></figure>
-                    <div class="founder-story"><small>Founder & CTO</small><h2 id="t10">Esther Bawo Tsotso</h2><p class="founder-role">Design-focused software engineer · Former teacher</p><p>Esther combines direct classroom understanding with hands-on ownership of Flowst’s product direction and technical execution.</p><div class="founder-lines"><span>Classroom insight → learning experience design</span><span>Product direction → agent orchestration</span><span>Technical execution → multimodal integration + deployment</span></div><strong class="founder-thesis">The founder advantage is the ability to connect the learning problem to the system being built</strong></div>
+                    <div class="founder-story"><small>Founder & CTO</small><h2 id="t11">Esther Bawo Tsotso</h2><p class="founder-role">Design-focused software engineer · Former teacher</p><p>Esther combines direct classroom understanding with hands-on ownership of Flowst’s product direction and technical execution.</p><div class="founder-lines"><span>Classroom insight → learning experience design</span><span>Product direction → agent orchestration</span><span>Technical execution → multimodal integration + deployment</span></div><strong class="founder-thesis">The founder advantage is the ability to connect the learning problem to the system being built</strong></div>
                 </div>
-                <div class="footer"><span class="source">Founder profile: Flowst company information.</span><strong>10 / 12</strong></div>
+                <div class="footer"><span class="source">Founder profile: Flowst company information.</span><strong>11 / 13</strong></div>
             </section>
-            <section class="slide dark" id="slide-11" data-slide="11" aria-labelledby="t11">
-                <div class="head"><div class="brand"><img src="/assets/brand/flowst-mark-white.png" alt=""><span>Flowst</span></div><span class="index">11</span></div>
-                <h2 class="title compact" id="t11">Fund the evidence. Then harden the path to market.</h2>
+            <section class="slide dark" id="slide-12" data-slide="12" aria-labelledby="t12">
+                <div class="head"><div class="brand"><img src="/assets/brand/flowst-mark-white.png" alt=""><span>Flowst</span></div><span class="index">12</span></div>
+                <h2 class="title compact" id="t12">Fund the evidence. Then harden the path to market.</h2>
                 <div class="ask-layout">
                     <div class="ask-number"><span>Milestone-tranched round</span><strong>$100k</strong><p>At a $4.6M pre-money valuation.</p></div>
                     <div class="tranches">
@@ -2203,12 +2274,12 @@
                     </div>
                 </div>
                 <a class="action" href="https://cal.com/estherbawot" target="_blank" rel="noreferrer">Book a product and diligence conversation <span>→</span></a>
-                <div class="footer"><span class="source">Fundraising terms and milestone allocation: Flowst management proposal.</span><strong>11 / 12</strong></div>
+                <div class="footer"><span class="source">Fundraising terms and milestone allocation: Flowst management proposal.</span><strong>12 / 13</strong></div>
             </section>
-            <section class="slide blue thank-you" id="slide-12" data-slide="12" aria-labelledby="t12">
-                <div class="head"><div class="brand"><img src="/assets/brand/flowst-mark-black.png" alt=""><span>Flowst</span></div><span class="index">12</span></div>
-                <div class="thank-you-copy"><h2 id="t12">Thank you.</h2><p>Let’s help people become more capable.</p><div class="thank-actions"><a href="mailto:info@useflowst.com">info@useflowst.com</a><a href="/partnerships">Explore partnerships <span>→</span></a></div></div>
-                <div class="footer"><span class="source">Flowst · Learning that adapts.</span><strong>12 / 12</strong></div>
+            <section class="slide blue thank-you" id="slide-13" data-slide="13" aria-labelledby="t13">
+                <div class="head"><div class="brand"><img src="/assets/brand/flowst-mark-black.png" alt=""><span>Flowst</span></div><span class="index">13</span></div>
+                <div class="thank-you-copy"><h2 id="t13">Thank you.</h2><p>Let’s help people become more capable.</p><div class="thank-actions"><a href="mailto:info@useflowst.com">info@useflowst.com</a><a href="/partnerships">Explore partnerships <span>→</span></a></div></div>
+                <div class="footer"><span class="source">Flowst · Learning that adapts.</span><strong>13 / 13</strong></div>
             </section>
         </div>
     </main>
@@ -2221,7 +2292,6 @@
             document.getElementById("prev").onclick = function () { go(-1) }; document.getElementById("next").onclick = function () { go(1) };
             document.addEventListener("keydown", function (e) { if (e.target && /input|textarea|select|button/i.test(e.target.tagName)) return; if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.code === "Space") { e.preventDefault(); go(1) } if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); go(-1) } });
             var observer = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting && entry.intersectionRatio > .55) set(slides.indexOf(entry.target)) }) }, { threshold: [.55] }); slides.forEach(function (s) { observer.observe(s) });
-            document.getElementById("download").onclick = async function () { var button = this, old = button.textContent; button.textContent = "Preparing…"; button.disabled = true; document.body.classList.add("exporting"); fit(); try { if (document.fonts && document.fonts.ready) await document.fonts.ready; await html2pdf().set({ margin: 0, filename: "Flowst-Investor-Pitch.pdf", image: { type: "jpeg", quality: .98 }, html2canvas: { scale: 1, useCORS: true, backgroundColor: "#f4f8fd", windowWidth: 1920 }, jsPDF: { unit: "px", format: [1920, 1080], orientation: "landscape", hotfixes: ["px_scaling"] }, pagebreak: { mode: [] } }).from(deck).save() } catch (error) { console.error(error); print() } finally { document.body.classList.remove("exporting"); button.textContent = old; button.disabled = false; fit() } };
             fit(); addEventListener("resize", fit); addEventListener("load", fit);
         }());
     </script>

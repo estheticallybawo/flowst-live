@@ -9,12 +9,12 @@ const slide = (number: number) => {
   return pitch.slice(start, end === -1 ? pitch.indexOf("</main>", start) : end);
 };
 
-test("investor pitch is an exact twelve-slide conversation deck", () => {
-  assert.equal((pitch.match(/<section class="slide/g) ?? []).length, 12);
+test("investor pitch is an exact thirteen-slide conversation deck", () => {
+  assert.equal((pitch.match(/<section class="slide/g) ?? []).length, 13);
   assert.match(pitch, /The next decade belongs to companies that help people become, not just learn/);
   assert.match(pitch, /AI-powered learning-support layer/);
   assert.doesNotMatch(pitch, /Agenda/i);
-  assert.equal((pitch.match(/\d{2} \/ 12/g) ?? []).length, 12);
+  assert.equal((pitch.match(/\d{2} \/ 13/g) ?? []).length, 13);
 });
 
 test("products and revenue are merged without repeating margin economics", () => {
@@ -51,8 +51,21 @@ test("financial case reconciles forecast scale and target contribution margin", 
   assert.match(finance, /not a second learner group/);
 });
 
-test("principal risks and mitigations share slide eight", () => {
-  const risks = slide(8);
+test("technology slide explains the architecture and current implementation", () => {
+  const technology = slide(8);
+  for (const layer of ["Responsive PWA", "Agent orchestration", "Multimodal intelligence", "Evidence + feedback layer", "Governance + privacy"]) {
+    assert.ok(technology.includes(layer));
+  }
+  for (const agent of ["Miro", "Sofia", "Amira", "Neo", "Kai"]) assert.ok(technology.includes(agent));
+  for (const agent of ["miro", "sofia", "amira", "neo", "kai"]) assert.match(technology, new RegExp(`/assets/mascots/${agent}/avatar\\.png`));
+  assert.match(technology, /Neo<\/strong><span>Visualizes <small>Coming soon<\/small>/);
+  assert.match(technology, /Qwen and Amazon Nova multimodal integrations/);
+  assert.match(technology, /provider-flexible orchestration/);
+  assert.doesNotMatch(technology, /defensibility/i);
+});
+
+test("principal risks and mitigations share slide nine", () => {
+  const risks = slide(9);
   for (const item of ["Pedagogy proof", "Adoption", "AI reliability + cost", "Safeguarding + privacy", "Infrastructure + execution"]) {
     assert.ok(risks.includes(item));
   }
@@ -63,20 +76,20 @@ test("principal risks and mitigations share slide eight", () => {
 });
 
 test("go-to-market, founder, ask, and closing each have a dedicated slide", () => {
-  const gtm = slide(9);
+  const gtm = slide(10);
   assert.match(gtm, /September-targeted, pending outreach/);
   assert.match(gtm, /Validate pedagogy—not scale/);
   assert.match(gtm, /B2C curiosity campaign/);
   assert.match(gtm, /\$299\/month/);
   assert.match(gtm, /Hardware support remains funding-conditional/);
 
-  const founder = slide(10);
+  const founder = slide(11);
   assert.match(founder, /Esther Bawo Tsotso/);
   assert.match(founder, /Founder &amp; CTO|Founder & CTO/);
   assert.match(founder, /Design-focused software engineer/);
   assert.match(founder, /Former teacher/);
 
-  const ask = slide(11);
+  const ask = slide(12);
   for (const claim of ["$100k", "$4.6M", "$15k", "$85k"]) assert.ok(ask.includes(claim));
   assert.match(ask, /Pilot, evidence \+ brand storytelling/);
   assert.match(ask, /brand awareness/);
@@ -84,7 +97,7 @@ test("go-to-market, founder, ask, and closing each have a dedicated slide", () =
   assert.match(ask, /href="https:\/\/cal\.com\/estherbawot"/);
   assert.doesNotMatch(ask, /exit strategy/i);
 
-  const closing = slide(12);
+  const closing = slide(13);
   assert.match(closing, /Thank you\./);
   assert.match(closing, /help people become more capable/);
   assert.match(closing, /info@useflowst\.com/);
@@ -97,17 +110,15 @@ test("claims remain measured and obsolete investor sections are removed", () => 
   assert.match(pitch, /outreach is pending/);
   assert.doesNotMatch(pitch, /Technology \+ defensibility/);
   assert.doesNotMatch(pitch, /Traction \+ sequencing/);
-  assert.doesNotMatch(pitch, /Qwen and Amazon Nova multimodal integrations/);
 });
 
-test("pitch route, controls, responsive styling, and export are available", () => {
+test("pitch route, navigation controls, and responsive styling are available", () => {
   assert.ok(existsSync("app/pitch/page.tsx"));
   assert.match(readFileSync("app/pitch/page.tsx", "utf8"), /redirect\("\/pitch\/index\.html"\)/);
-  assert.match(pitch, /id="download"/);
-  assert.match(pitch, /<span id="pageNum">1<\/span> \/ 12/);
-  assert.match(pitch, /Flowst-Investor-Pitch\.pdf/);
+  assert.doesNotMatch(pitch, /id="download"/);
+  assert.doesNotMatch(pitch, /Download PDF/);
+  assert.doesNotMatch(pitch, /html2pdf/);
+  assert.match(pitch, /<span id="pageNum">1<\/span> \/ 13/);
   assert.match(pitch, /@media\(max-width:900px\)/);
   assert.match(pitch, /@media\(max-width:520px\)/);
-  assert.match(pitch, /pagebreak:\s*\{\s*mode:\s*\[\]\s*\}/);
-  assert.doesNotMatch(pitch, /body\.exporting \.slide\{[^}]*break-after/);
 });

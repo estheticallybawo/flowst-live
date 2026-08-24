@@ -23,6 +23,15 @@ test("product pages use the shared editorial structure and their own artwork", (
   }
 });
 
+test("Flowst Home includes the guided-learning demo video", () => {
+  const source = readFileSync("app/home-learning/page.tsx", "utf8");
+  assert.match(source, /youtube-nocookie\.com\/embed\/YH18H2XXa6Q/);
+  assert.match(source, /title="Flowst Home guided-learning demo"/);
+  assert.match(source, /allowFullScreen/);
+  assert.doesNotMatch(source, /home-demo__agents/);
+  assert.doesNotMatch(source, /Neo/);
+});
+
 test("the product editorial system includes numbered navigation and a sticky chapter rail", () => {
   const component = readFileSync("components/marketing/ProductEditorial.tsx", "utf8");
   const styles = readFileSync("app/styles/marketing.css", "utf8");

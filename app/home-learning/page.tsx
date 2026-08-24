@@ -53,6 +53,26 @@ export default function HomeLearningPage() {
         chapters={chapters}
       />
 
+      <section className="home-demo marketing-container" aria-labelledby="home-demo-title">
+        <div className="home-demo__copy">
+          <p>Flowst Home in practice</p>
+          <h2 id="home-demo-title">See a learning session unfold.</h2>
+          <span>Watch the guided-learning demo, then explore the current experience for yourself.</span>
+
+          <a href="https://youtu.be/YH18H2XXa6Q?si=QRbFy2oQaqVheEbd" target="_blank" rel="noreferrer">Open on YouTube</a>
+        </div>
+        <div className="home-demo__video">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/YH18H2XXa6Q?rel=0"
+            title="Flowst Home guided-learning demo"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      </section>
+
       <ClosingStatement title="Make the next learning session feel connected." copy="Try the current guided-learning demo or get notified as Flowst Home expands." source="useflowst.com/home-learning-closing" secondaryHref="/demo-access" secondaryLabel="Try the current learning demo" />
     </SiteShell>
   );

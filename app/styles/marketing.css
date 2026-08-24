@@ -1704,6 +1704,73 @@
   .product-editorial__steps li { grid-template-columns: 38px minmax(0, 1fr); }
   .product-editorial__points li { grid-template-columns: 38px minmax(0, 1fr); }
 }
+.home-demo {
+  display: grid;
+  grid-template-columns: minmax(220px, .36fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: end;
+  padding-block: clamp(6rem, 10vw, 10rem);
+  border-top: 1px solid rgba(13,15,20,.1);
+}
+.home-demo__copy { padding-bottom: clamp(.5rem, 2vw, 2rem); }
+.home-demo__copy > p {
+  color: #527da4;
+  font-size: .73rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.home-demo__copy h2 {
+  max-width: 430px;
+  margin-top: 1.25rem;
+  font-size: clamp(2.4rem, 4.5vw, 4.8rem);
+  font-weight: 570;
+  line-height: 1;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.home-demo__copy span {
+  display: block;
+  max-width: 410px;
+  margin-top: 1.5rem;
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.home-demo__copy a {
+  display: inline-flex;
+  margin-top: 1.75rem;
+  padding-bottom: .25rem;
+  border-bottom: 1px solid rgba(49,95,136,.4);
+  color: #315f88;
+  font-size: .84rem;
+  font-weight: 700;
+  transition: color .2s var(--ease-soft), border-color .2s var(--ease-soft), transform .2s var(--ease-soft);
+}
+.home-demo__copy a:hover { border-color: #1f4567; color: #1f4567; transform: translateY(-1px); }
+.home-demo__copy a:active { transform: translateY(0) scale(.98); }
+.home-demo__video {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.94);
+  border-radius: clamp(2rem, 4vw, 3.75rem);
+  background: #182231;
+  box-shadow: 0 30px 80px rgba(53,71,104,.13), inset 0 1px white;
+}
+.home-demo__video iframe { width: 100%; height: 100%; display: block; border: 0; }
+
+@media (max-width: 900px) {
+  .home-demo { grid-template-columns: 1fr; align-items: start; }
+  .home-demo__copy { padding-bottom: 0; }
+  .home-demo__copy h2, .home-demo__copy span { max-width: 620px; }
+}
+@media (max-width: 620px) {
+  .home-demo { gap: 2.5rem; padding-block: 5rem; }
+  .home-demo__copy h2 { font-size: 2.8rem; }
+  .home-demo__video { border-radius: 1.6rem; }
+}
+
 /* Flowst partnership ecosystem page. */
 .partnership-hero {
   min-height: min(720px, calc(100dvh - 96px));
