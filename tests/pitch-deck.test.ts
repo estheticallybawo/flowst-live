@@ -53,13 +53,18 @@ test("financial case reconciles forecast scale and target contribution margin", 
 
 test("technology slide explains the architecture and current implementation", () => {
   const technology = slide(8);
-  for (const layer of ["Responsive PWA", "Agent orchestration", "Multimodal intelligence", "Evidence + feedback layer", "Governance + privacy"]) {
+  for (const layer of ["Responsive PWA", "Agent orchestration", "Multimodal intelligence", "Evidence + feedback layer", "Encryption + governance"]) {
     assert.ok(technology.includes(layer));
   }
   for (const agent of ["Miro", "Kyla", "Amira", "Neo", "Kai"]) assert.ok(technology.includes(agent));
   for (const asset of ["/assets/mascots/miro/avatar.png", "/assets/mascots/kyla/kyla-avatar.png", "/assets/mascots/amira/avatar.png", "/assets/mascots/neo/avatar.png", "/assets/mascots/kai/avatar.png"]) assert.ok(technology.includes(asset));
   assert.match(technology, /Neo<\/strong><span>Visualizes <small>Coming soon<\/small>/);
-  assert.match(technology, /Qwen and Amazon Nova multimodal integrations/);
+  assert.match(technology, /open-model inference, including Qwen/);
+  assert.match(technology, /AWS is the primary application cloud/);
+  assert.match(technology, /Together AI serves open-model inference/);
+  assert.match(technology, /Amazon Nova is the AWS-native model option/);
+  assert.match(technology, /AWS KMS protects databases and backups at rest/);
+  assert.match(technology, /field-level encryption/);
   assert.match(technology, /provider-flexible orchestration/);
   assert.doesNotMatch(technology, /defensibility/i);
 });
@@ -91,7 +96,7 @@ test("go-to-market, founder, ask, and closing each have a dedicated slide", () =
 
   const ask = slide(12);
   assert.ok(ask.toLowerCase().includes("$170k"));
-  for (const use of ["90-day school pilot", "AI inference, infrastructure, and architecture", "Research, Engineerin & Design needs", "Brand storytelling", "Go-to-market preparation", "Facilitating partnerships for the pilot"]) assert.ok(ask.includes(use));
+  for (const use of ["90-day school pilot", "AI inference, infrastructure, and architecture", "Research, engineering, and design needs", "Patent filings and IP protection", "Brand storytelling", "Go-to-market preparation", "Facilitating partnerships for the pilot"]) assert.ok(ask.includes(use));
   for (const stale of ["$100k", "$4.6M", "$15k", "$55k", "$85k", "pre-money"]) assert.ok(!ask.toLowerCase().includes(stale.toLowerCase()));
   assert.doesNotMatch(ask, /class="action"/);
   assert.doesNotMatch(ask, /exit strategy/i);
@@ -122,3 +127,9 @@ test("pitch route, navigation controls, and responsive styling are available", (
   assert.match(pitch, /@media\(max-width:900px\)/);
   assert.match(pitch, /@media\(max-width:520px\)/);
 });
+
+
+
+
+
+
