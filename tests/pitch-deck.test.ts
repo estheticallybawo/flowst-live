@@ -11,8 +11,8 @@ const slide = (number: number) => {
 
 test("investor pitch is an exact thirteen-slide conversation deck", () => {
   assert.equal((pitch.match(/<section class="slide/g) ?? []).length, 13);
-  assert.match(pitch, /The next decade belongs to companies that help people become, not just learn/);
-  assert.match(pitch, /AI-powered learning-support layer/);
+  assert.match(pitch, /Every student deserves learning support that responds to them/);
+  assert.match(pitch, /AI-powered learning support system/);
   assert.doesNotMatch(pitch, /Agenda/i);
   assert.equal((pitch.match(/\d{2} \/ 13/g) ?? []).length, 13);
 });
@@ -38,7 +38,7 @@ test("market opportunity is dedicated and explicitly directional", () => {
   assert.match(market, /1,000 × \$299 × 12/);
   assert.match(market, /50,000 seats × \$13 × 12/);
   assert.match(market, /directional Flowst internal estimates/i);
-  assert.match(market, /Schools are the entry wedge/i);
+  assert.match(market, /Schools are our first market/i);
 });
 
 test("financial case reconciles forecast scale and target contribution margin", () => {
@@ -56,8 +56,8 @@ test("technology slide explains the architecture and current implementation", ()
   for (const layer of ["Responsive PWA", "Agent orchestration", "Multimodal intelligence", "Evidence + feedback layer", "Governance + privacy"]) {
     assert.ok(technology.includes(layer));
   }
-  for (const agent of ["Miro", "Sofia", "Amira", "Neo", "Kai"]) assert.ok(technology.includes(agent));
-  for (const agent of ["miro", "sofia", "amira", "neo", "kai"]) assert.match(technology, new RegExp(`/assets/mascots/${agent}/avatar\\.png`));
+  for (const agent of ["Miro", "Kyla", "Amira", "Neo", "Kai"]) assert.ok(technology.includes(agent));
+  for (const asset of ["/assets/mascots/miro/avatar.png", "/assets/mascots/kyla/kyla-avatar.png", "/assets/mascots/amira/avatar.png", "/assets/mascots/neo/avatar.png", "/assets/mascots/kai/avatar.png"]) assert.ok(technology.includes(asset));
   assert.match(technology, /Neo<\/strong><span>Visualizes <small>Coming soon<\/small>/);
   assert.match(technology, /Qwen and Amazon Nova multimodal integrations/);
   assert.match(technology, /provider-flexible orchestration/);
@@ -69,7 +69,7 @@ test("principal risks and mitigations share slide nine", () => {
   for (const item of ["Pedagogy proof", "Adoption", "AI reliability + cost", "Safeguarding + privacy", "Infrastructure + execution"]) {
     assert.ok(risks.includes(item));
   }
-  for (const response of ["30 day classroom pilot", "teacher champions", "provider-flexible routing", "data minimization", "existing screens first"]) {
+  for (const response of ["90-day classroom pilot", "teacher champions", "provider-flexible routing", "data minimization", "existing screens first"]) {
     assert.ok(risks.includes(response));
   }
   assert.match(risks, /Mitigation approach/);
@@ -77,8 +77,8 @@ test("principal risks and mitigations share slide nine", () => {
 
 test("go-to-market, founder, ask, and closing each have a dedicated slide", () => {
   const gtm = slide(10);
-  assert.match(gtm, /September-targeted, pending outreach/);
-  assert.match(gtm, /Validate pedagogy—not scale/);
+  assert.match(gtm, /September target, pending outreach/);
+  assert.match(gtm, /Test learning impact and teacher usefulness/);
   assert.match(gtm, /B2C curiosity campaign/);
   assert.match(gtm, /\$299\/month/);
   assert.match(gtm, /Hardware support remains funding-conditional/);
@@ -90,18 +90,18 @@ test("go-to-market, founder, ask, and closing each have a dedicated slide", () =
   assert.match(founder, /Former teacher/);
 
   const ask = slide(12);
-  for (const claim of ["$100k", "$4.6M", "$15k", "$85k"]) assert.ok(ask.includes(claim));
-  assert.match(ask, /Pilot, evidence \+ brand storytelling/);
-  assert.match(ask, /brand awareness/);
-  assert.match(ask, /product and diligence conversation/i);
-  assert.match(ask, /href="https:\/\/cal\.com\/estherbawot"/);
+  assert.ok(ask.toLowerCase().includes("$170k"));
+  for (const use of ["90-day school pilot", "AI inference, infrastructure, and architecture", "Research, Engineerin & Design needs", "Brand storytelling", "Go-to-market preparation", "Facilitating partnerships for the pilot"]) assert.ok(ask.includes(use));
+  for (const stale of ["$100k", "$4.6M", "$15k", "$55k", "$85k", "pre-money"]) assert.ok(!ask.toLowerCase().includes(stale.toLowerCase()));
+  assert.doesNotMatch(ask, /class="action"/);
   assert.doesNotMatch(ask, /exit strategy/i);
 
   const closing = slide(13);
-  assert.match(closing, /Thank you\./);
+  assert.ok(closing.includes("Thank you."));
   assert.match(closing, /help people become more capable/);
-  assert.match(closing, /info@useflowst\.com/);
-  assert.match(closing, /href="\/partnerships"/);
+  assert.ok(closing.includes("info@useflowst.com"));
+  assert.match(closing, /due diligence conversation/i);
+  assert.ok(closing.includes('href="https://cal.com/estherbawot"'));
 });
 
 test("claims remain measured and obsolete investor sections are removed", () => {

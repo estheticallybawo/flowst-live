@@ -638,7 +638,7 @@
   animation: hero-agent-float 5.8s ease-in-out infinite;
 }
 .hero-scene-agent--miro { left: 7%; top: 10%; }
-.hero-scene-agent--sofia { right: 7%; top: 8%; animation-delay: -.9s; }
+.hero-scene-agent--kyla { right: 7%; top: 8%; animation-delay: -.9s; }
 .hero-scene-agent--amira { left: 5%; bottom: 14%; animation-delay: -2.2s; }
 .hero-scene-agent--neo { right: 5%; bottom: 15%; animation-delay: -3.1s; }
 .hero-scene-agent--kai { left: 50%; bottom: 5%; animation-delay: -4s; }
@@ -680,7 +680,7 @@
   .hero-learning-scene__signal strong { font-size: 1.65rem; }
   .hero-scene-agent { width: 62px; border-width: 4px; }
   .hero-scene-agent--miro { left: 4%; top: 7%; }
-  .hero-scene-agent--sofia { right: 4%; top: 7%; }
+  .hero-scene-agent--kyla { right: 4%; top: 7%; }
   .hero-scene-agent--amira { left: 3%; bottom: 12%; }
   .hero-scene-agent--neo { right: 3%; bottom: 12%; }
   .hero-learning-scene__caption { display: none; }
@@ -775,6 +775,17 @@
     justify-content: flex-start;
   }
 }
+/* Compact eyebrow labels on the homepage only. */
+.home-page-hero .marketing-eyebrow,
+.product-index .marketing-eyebrow,
+.narrative-block .marketing-eyebrow {
+  min-height: 22px;
+  padding: .2rem .5rem;
+  font-size: .64rem;
+  font-weight: 650;
+  letter-spacing: .075em;
+}
+
 /* Restrained eyebrow tone palette. */
 .marketing-eyebrow--blue {
   border-color: rgba(49,108,166,.14);

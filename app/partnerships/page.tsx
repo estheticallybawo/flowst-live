@@ -80,7 +80,7 @@ export default function PartnershipsPage() {
       <section className="partnership-paths marketing-container" id="partnership-paths" aria-labelledby="partnership-paths-title">
         <aside className="partnership-paths__rail">
           <Eyebrow>Ways to partner</Eyebrow>
-          <h2 id="partnership-paths-title">There is more than one way to help shape Flowst.</h2>
+          <h2 id="partnership-paths-title">Partners can help shape Flowst in different ways.</h2>
           <ol>
             {partnerPaths.map((path, index) => (
               <li key={path.id}><a href={`#${path.id}`} aria-label={`Jump to ${path.name}`}>{String(index + 1).padStart(2, "0")}</a></li>
@@ -101,7 +101,7 @@ export default function PartnershipsPage() {
 
       <section className="partnership-reasons marketing-container" aria-labelledby="partnership-reasons-title">
         <Eyebrow>Why partner now</Eyebrow>
-        <h2 id="partnership-reasons-title">Early partners can shape more than distribution.</h2>
+        <h2 id="partnership-reasons-title">Early partners can influence the product, evidence model, and safeguards.</h2>
         <div className="partnership-reasons__grid">
           {reasons.map((reason, index) => (
             <article key={reason.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{reason.title}</h3><p>{reason.copy}</p></article>
@@ -112,8 +112,8 @@ export default function PartnershipsPage() {
       <section className="partnership-faq marketing-container" aria-labelledby="partnership-faq-title">
         <div className="partnership-faq__lead">
           <Eyebrow>Common questions</Eyebrow>
-          <h2 id="partnership-faq-title">Start with an honest view of fit.</h2>
-          <p>Flowst is early. We would rather define a useful, responsible collaboration than force every conversation into the same program.</p>
+          <h2 id="partnership-faq-title">A useful partnership starts with clear expectations.</h2>
+          <p>Flowst is early. We define the scope, responsibilities, and expected benefit of each collaboration before it begins.</p>
         </div>
         <div className="partnership-faq__questions">
           {questions.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}
@@ -121,8 +121,8 @@ export default function PartnershipsPage() {
       </section>
 
       <section className="partnership-closing marketing-container">
-        <p>Whether you teach, build, fund, research, or convene a community, we would like to understand what we could make possible together.</p>
-        <h2>Bring your perspective to the work.</h2>
+        <p>If you teach, build, fund, research, or lead a community, tell us what you want to work on with Flowst.</p>
+        <h2>Talk with us about a partnership.</h2>
         <Button variant="accent" href="/support/contact?reason=partnership">Start a partnership conversation</Button>
       </section>
     </SiteShell>

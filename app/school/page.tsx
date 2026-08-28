@@ -24,7 +24,7 @@ const chapters = [
       { title: "Review before students see it", copy: "Teachers approve the lesson, visuals, activities, and academic boundaries." },
       { title: "Teach with classroom assistance", copy: "Amira supports explanations while Neo creates diagrams and interactive ways into the idea." },
       { title: "Continue beyond the lesson", copy: "Send objective-linked practice that carries the classroom context forward." },
-      { title: "See more than a score", copy: "Kai surfaces recall, explanation quality, misconceptions, and where support is still needed." },
+      { title: "See the learning behind the score", copy: "Kai surfaces recall, explanation quality, misconceptions, and where support is still needed." },
       { title: "Give feedback the learner can use", copy: "Show what is secure, what needs attention, and a focused next step linked to the approved objective." },
       { title: "Make the next decision", copy: "The teacher chooses whether to continue, reinforce, adjust, or intervene." },
     ],
@@ -40,7 +40,7 @@ const chapters = [
     id: "school-safeguards",
     eyebrow: "Evidence and safeguards",
     title: "Useful signals, held inside clear boundaries.",
-    copy: "Classroom evidence should help a teacher understand what to do next, not reduce a learner to a score or expose academic records publicly.",
+    copy: "Classroom evidence should help a teacher decide what to do next. It should not reduce a learner to a score or expose academic records publicly.",
     points: ["Evidence remains linked to the approved objective", "Learner records stay private", "Teachers choose the next instructional response"],
   },
 ] satisfies readonly ProductEditorialChapter[];

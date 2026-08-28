@@ -10,8 +10,8 @@ test("About page presents seven beliefs through progressive chapters", () => {
   assert.match(source, /beliefs\.map/);
   assert.equal((source.match(/^  \{\r?$/gm) ?? []).length >= 7, true);
   assert.match(source, /Teachers should gain reach without giving away authority/);
-  assert.match(source, /AI should strengthen judgment, not replace it/);
-  assert.match(source, /Learning data should remain private and purpose-bound/);
+  assert.match(source, /AI should support human judgment/);
+  assert.match(source, /Learning data should stay private and limited to its purpose/);
 });
 
 test("About page retains the founder story and long-term ambition", () => {

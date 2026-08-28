@@ -21,7 +21,7 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
   {
     label: "Explore",
     items: [
-      { label: "Agents", href: "/agents", description: "Meet Miro, Sofia, Amira, Neo, and Kai." },
+      { label: "Agents", href: "/agents", description: "Meet Miro, Kyla, Amira, Neo, and Kai." },
       { label: "How Flowst adapts", href: "/how-flowst-adapts", description: "See how evidence shapes the next experience." },
       { label: "Blog", href: "/blog", description: "Ideas about learning, teaching, and thoughtful AI." },
       { label: "Product Updates", href: "/updates", description: "Follow what is changing across Flowst." },

@@ -21,15 +21,15 @@ const beliefs = [
     copy: "In Flowst School, teachers choose the curriculum and objectives, review what students receive, and decide what happens next. AI can help prepare and adapt; the teacher continues to govern.",
   },
   {
-    title: "Evidence should reveal more than a score.",
+    title: "A score does not show the whole learning process.",
     copy: "Recall, explanation, reasoning, application, misconceptions, and the support a learner used can tell a richer story of progress. That evidence should help people make a better next decision, not sort learners into boxes.",
   },
   {
-    title: "AI should strengthen judgment, not replace it.",
+    title: "AI should support human judgment.",
     copy: "Flowst gives each agent a specific responsibility and clear boundaries. Consequential decisions remain with the learner, teacher, school, guardian, or community that should hold them.",
   },
   {
-    title: "Learning data should remain private and purpose-bound.",
+    title: "Learning data should stay private and limited to its purpose.",
     copy: "Academic evidence should not become public entertainment. Flowst separates private learning records from public Games identities and limits context to what each experience genuinely needs.",
   },
   {

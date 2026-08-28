@@ -6,12 +6,12 @@ import { AGENTS } from "@/lib/agents";
 
 export const metadata: Metadata = {
   title: "Flowst Agents | Five connected roles",
-  description: "Meet Miro, Sofia, Amira, Neo, and Kai, the five agents shaping one connected Flowst learning experience.",
+  description: "Meet Miro, Kyla, Amira, Neo, and Kai, the five agents shaping one connected Flowst learning experience.",
 };
 
 const collaborationSteps = [
   { name: "Miro", action: "Prepare" },
-  { name: "Sofia", action: "Clarify" },
+  { name: "Kyla", action: "Clarify" },
   { name: "Amira", action: "Teach" },
   { name: "Neo", action: "Visualize" },
   { name: "Kai", action: "Interpret" },
@@ -22,7 +22,7 @@ export default function AgentsPage() {
     <SiteShell>
       <section className="agents-hero marketing-container">
         <h1>Five agents. One <strong>connected</strong> learning experience.</h1>
-        <p>Each agent enters with a specific responsibility, works from the context they genuinely need, and hands the learning journey forward without taking human authority.</p>
+        <p>Each agent has a specific job and uses only the context needed for that job. People remain in control of the learning experience.</p>
         <nav className="agents-hero__pagination" aria-label="Jump to a Flowst agent">
           {AGENTS.map((agent, index) => (
             <a href={`#agent-${agent.id}`} key={agent.id} aria-label={`Meet ${agent.name}, ${agent.role}`}>
@@ -83,7 +83,7 @@ export default function AgentsPage() {
       <section className="agents-collaboration marketing-container" aria-labelledby="agents-collaboration-title">
         <Eyebrow>How they collaborate</Eyebrow>
         <h2 id="agents-collaboration-title">Context moves. Authority stays clear.</h2>
-        <p>Miro prepares the route. Sofia clarifies the core concept. Amira teaches through dialogue. Neo makes relationships visible. Kai turns activity into useful evidence.</p>
+        <p>Miro prepares the route. Kyla clarifies the core concept. Amira teaches through dialogue. Neo makes relationships visible. Kai turns activity into useful evidence.</p>
         <div className="agents-collaboration__path" aria-label="The connected agent sequence">
           {collaborationSteps.map((step, index) => (
             <span key={step.name}>

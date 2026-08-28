@@ -8,14 +8,14 @@ import type { AgentId } from "@/lib/agents";
  */
 const SOFT: Record<AgentId, string> = {
   miro: "var(--agent-miro-soft)",
-  sofia: "var(--agent-sofia-soft)",
+  kyla: "var(--agent-kyla-soft)",
   neo: "var(--agent-neo-soft)",
   amira: "var(--agent-amira-soft)",
   kai: "var(--agent-kai-soft)",
 };
 const GLOW: Record<AgentId, string> = {
   miro: "var(--glow-miro)",
-  sofia: "var(--glow-sofia)",
+  kyla: "var(--glow-kyla)",
   neo: "var(--glow-neo)",
   amira: "var(--glow-amira)",
   kai: "var(--glow-kai)",

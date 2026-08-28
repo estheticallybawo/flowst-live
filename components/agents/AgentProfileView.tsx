@@ -6,7 +6,7 @@ import { Pill } from "../ui/Pill";
 
 const AGENT_PILL_COLORS: Record<AgentId, PillColor> = {
   miro: "lavender",
-  sofia: "amber",
+  kyla: "blue",
   neo: "blue",
   amira: "orange",
   kai: "mint",

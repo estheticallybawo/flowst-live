@@ -18,7 +18,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
     { question: "Do game leaderboards expose school records?", answer: "No. Public game aliases and scores remain separate from private academic evidence." },
   ]},
   { title: "Agents and Adaptation", items: [
-    { question: "Who are the Flowst agents?", answer: "Miro prepares context, Sofia builds clarity, Amira teaches through conversation, Neo creates visual interactions, and Kai interprets learning evidence." },
+    { question: "Who are the Flowst agents?", answer: "Miro prepares context, Kyla builds clarity, Amira teaches through conversation, Neo creates visual interactions, and Kai interprets learning evidence." },
     { question: "Does Flowst assign learning styles?", answer: "No. Flowst adapts from observable evidence and avoids fixed labels about how a person learns." },
   ]},
   { title: "Privacy and Data", items: [

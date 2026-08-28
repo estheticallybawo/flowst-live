@@ -1,12 +1,12 @@
 /* Active agent accents and agent-specific layouts. */
 :root {
-  --agent-sofia: #e8bd72;
+  --agent-kyla: #2631fc;
   --agent-neo: #86afcc;
   --agent-miro: #b3adf5;
   --agent-amira: #fab87f;
   --agent-kai: #c89eeb;
 
-  --agent-sofia-soft: rgba(232, 189, 114, 0.22);
+  --agent-kyla-soft: rgba(38, 49, 252, 0.18);
   --agent-neo-soft: rgba(134, 175, 204, 0.2);
   --agent-miro-soft: rgba(129, 121, 223, 0.18);
   --agent-amira-soft: rgba(255, 138, 37, 0.18);
@@ -44,10 +44,10 @@
   --agent-glow: var(--glow-miro);
 }
 
-[data-agent="sofia"] {
-  --agent-accent: var(--agent-sofia);
-  --agent-soft: var(--agent-sofia-soft);
-  --agent-glow: var(--glow-sofia);
+[data-agent="kyla"] {
+  --agent-accent: var(--agent-kyla);
+  --agent-soft: var(--agent-kyla-soft);
+  --agent-glow: var(--glow-kyla);
 }
 
 [data-agent="neo"] {

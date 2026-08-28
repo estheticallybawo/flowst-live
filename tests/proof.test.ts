@@ -5,7 +5,7 @@ test("Blog and Updates use truthful pre-publication states", () => {
   const blog=readFileSync("app/blog/page.tsx","utf8");
   const updates=readFileSync("app/updates/page.tsx","utf8");
   assert.match(blog,/first articles are being prepared/i);
-  assert.match(updates,/No fabricated changelog/i);
+  assert.match(updates,/publish updates when the work ships/i);
   assert.equal(existsSync("app/blog/[slug]/page.tsx"),false);
 });
 test("legal, sitemap, robots, and branded not-found routes exist", () => {

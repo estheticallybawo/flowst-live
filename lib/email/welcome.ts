@@ -147,7 +147,7 @@ export function renderWelcomeEmail({ name, preview = false }: WelcomeEmailOption
                   <tr>
                     <td class="flowst-card" style="padding:30px 36px 38px;background:${BRAND.surface};">
                       <div style="border-top:1px solid ${BRAND.hairline};padding-top:22px;">
-                        <p class="flowst-text" style="margin:0;font-size:16px;line-height:1.65;color:${BRAND.foreground};">Thank you for being early. It helps more than you know.</p>
+                        <p class="flowst-text" style="margin:0;font-size:16px;line-height:1.65;color:${BRAND.foreground};">Thank you for joining us early.</p>
                         <p class="flowst-muted" style="margin:12px 0 0;font-size:15px;line-height:1.6;color:${BRAND.muted};">Esther<br /><span class="flowst-soft" style="color:${BRAND.softMuted};">building Flowst</span></p>
                       </div>
                     </td>
@@ -183,7 +183,7 @@ What happens next: Flowst isn't live yet. You'll be among the first in when it o
 
 Know someone stuck at the same wall? If a friend keeps understanding things but freezing when they have to explain them, send them our way. It genuinely helps this early: ${BRAND.siteUrl}
 
-Thank you for being early. It helps more than you know.
+Thank you for joining us early.
 
 Esther
 building Flowst`;

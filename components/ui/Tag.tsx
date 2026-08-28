@@ -9,7 +9,7 @@ type TagAccent = AgentId | "neutral";
 
 const ACCENTS: Record<TagAccent, [string, string]> = {
   miro: ["var(--agent-miro-soft)", "var(--agent-miro)"],
-  sofia: ["var(--agent-sofia-soft)", "var(--agent-sofia)"],
+  kyla: ["var(--agent-kyla-soft)", "var(--agent-kyla)"],
   neo: ["var(--agent-neo-soft)", "var(--agent-neo)"],
   amira: ["var(--agent-amira-soft)", "var(--agent-amira)"],
   kai: ["var(--agent-kai-soft)", "var(--agent-kai)"],

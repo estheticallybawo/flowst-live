@@ -1,4 +1,4 @@
-export type AgentId = "miro" | "sofia" | "amira" | "neo" | "kai";
+export type AgentId = "miro" | "kyla" | "amira" | "neo" | "kai";
 
 export type FeatureStatus = "Live" | "Coming soon" | "Beta" | "Deprecated";
 export type ContextLabel = "Prepares the experience" | "Builds clarity" | "Teaches through conversation" | "Makes learning visual" | "Finds learning evidence";
@@ -35,14 +35,14 @@ export const AGENTS: readonly AgentProfile[] = [
     status: "Live",
     contextLabel: "Prepares the experience",
     summary: "Miro turns trusted material, objectives, recent evidence, and available time into a focused learning path.",
-    promise: "Prepare the right context and keep the connected experience moving with purpose.",
+    promise: "Prepare the right context and keep each learning session focused.",
     personality: ["Calm", "Structured", "Observant", "Strategic"],
     bestFor: ["Grounding experiences in trusted material", "Keeping objectives visible", "Connecting one session to the next", "Coordinating the other agents without taking human authority"],
     flowName: "Miro's role",
     flow: [
       { title: "Ground", description: "Begin with teacher-approved or learner-chosen material." },
       { title: "Plan", description: "Shape a focused route around objectives, evidence, and time." },
-      { title: "Coordinate", description: "Bring in Sofia, Amira, Neo, and Kai when their roles are useful." },
+      { title: "Coordinate", description: "Bring in Kyla, Amira, Neo, and Kai when their roles are useful." },
       { title: "Continue", description: "Carry relevant context into the next experience." },
     ],
     model: { name: "Flowst orchestration layer" },
@@ -52,17 +52,17 @@ export const AGENTS: readonly AgentProfile[] = [
     assets: { avatar: "/assets/mascots/miro/avatar.png", portrait: "/assets/mascots/miro/portrait.png" },
   },
   {
-    id: "sofia",
-    name: "Sofia",
+    id: "kyla",
+    name: "Kyla",
     role: "Clarity Agent",
     world: "Concept clarity",
     status: "Live",
     contextLabel: "Builds clarity",
-    summary: "Sofia helps a learner find the clearest way into a difficult idea before practice becomes more demanding.",
+    summary: "Kyla helps a learner find the clearest way into a difficult idea before practice becomes more demanding.",
     promise: "Reduce confusion, reveal the core idea, and prepare the learner to explain it in their own words.",
     personality: ["Patient", "Warm", "Precise", "Plain-spoken"],
     bestFor: ["Breaking down unfamiliar concepts", "Finding a clearer analogy or comparison", "Checking early misconceptions", "Preparing the learner to explain what they understand"],
-    flowName: "Sofia's role",
+    flowName: "Kyla's role",
     flow: [
       { title: "Locate", description: "Identify the part of the idea that is still unclear." },
       { title: "Clarify", description: "Use a concise explanation, analogy, comparison, or example." },
@@ -71,9 +71,9 @@ export const AGENTS: readonly AgentProfile[] = [
     ],
     model: { name: "Grounded concept-clarity layer", voice: "Patient, concise, and concrete" },
     goals: ["Reduce avoidable cognitive load", "Make the core idea visible", "Correct misconceptions early", "Prepare learners for active explanation"],
-    teachingNotes: ["Sofia works within approved source material and learning objectives.", "Clarity support does not replace teacher judgment or assign a fixed learner label."],
+    teachingNotes: ["Kyla works within approved source material and learning objectives.", "Clarity support does not replace teacher judgment or assign a fixed learner label."],
     tags: ["Clarity", "Concepts", "Misconceptions"],
-    assets: { avatar: "/assets/mascots/sofia/avatar.png", portrait: "/assets/mascots/sofia/portrait.png" },
+    assets: { avatar: "/assets/mascots/kyla/kyla-avatar.png", portrait: "/assets/mascots/kyla/kyla.jpeg" },
   },
   {
     id: "amira",
@@ -107,7 +107,7 @@ export const AGENTS: readonly AgentProfile[] = [
     status: "Coming soon",
     contextLabel: "Makes learning visual",
     summary: "Neo turns abstract ideas into diagrams, spatial explanations, visual comparisons, and interactive activities.",
-    promise: "Give learners another meaningful way to see and work with an idea.",
+    promise: "Help learners see and work with an idea in another form.",
     personality: ["Inventive", "Precise", "Playful", "Visual"],
     bestFor: ["Making relationships visible", "Building diagrams around an objective", "Turning explanations into interactions", "Supporting immersive and accessible participation"],
     flowName: "Neo's role",
