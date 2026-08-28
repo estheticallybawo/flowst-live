@@ -7,11 +7,11 @@ import type { PillColor } from "@/lib/agents";
  */
 const FILLS: Record<PillColor, string> = {
   amber: "#f5e5c8d0",
-  mint: "#c89eebd0",
+  mint: "#e6c2fcb6",
   sage: "#dde6a9be",
   blue: "#c9dbffd0",
-  orange: "#ffd39ac4",
-  lavender: "#c7c2ffc9",
+  orange: "#f3dec3c4",
+  lavender: "#e0ddfac9",
 };
 
 interface PillProps {

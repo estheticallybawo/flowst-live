@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/marketing/SiteShell";
 import { PageHeader } from "@/components/marketing/Primitives";
 export const metadata: Metadata = { title: "Terms | Flowst", description: "Draft Flowst terms of use for review before deployment." };
 export default function TermsPage() { return <SiteShell>
-  <PageHeader eyebrow="Legal draft" title="Terms for using Flowst." intro="The proposed rules for using the website, current demo, and future Flowst learning experiences." />
+  <PageHeader title="Terms for using Flowst." intro="The proposed rules for using the website, current demo, and future Flowst learning experiences." />
   <article className="legal-copy marketing-container">
     <p className="legal-review-note"><strong>Review gate:</strong> This is a working product-specific draft. Effective date: [INSERT DATE]. It must be reviewed by qualified legal counsel before deployment.</p>
     <h2>1. Agreement and eligibility</h2><p>By using Flowst, you agree to these Terms and the Privacy notice. Age, school, guardian, and organizational authorization requirements will apply to relevant experiences.</p>
@@ -18,4 +18,5 @@ export default function TermsPage() { return <SiteShell>
     <h2>10. Contact and changes</h2><p>Questions can be sent to <a href="mailto:info@useflowst.com">info@useflowst.com</a>. Material changes will be dated and communicated appropriately.</p>
   </article>
 </SiteShell>; }
+
 

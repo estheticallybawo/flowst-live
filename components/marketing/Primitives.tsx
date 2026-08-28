@@ -61,6 +61,8 @@ export function ClosingStatement({ title, copy, source, secondaryHref, secondary
   </section>;
 }
 
-export function PageHeader({ eyebrow, title, intro }: { eyebrow: string; title: string; intro: string }) {
-  return <section className="simple-hero marketing-container"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1><p>{intro}</p></section>;
+export function PageHeader({ title, intro }: { title: string; intro: string }) {
+  return <section className="simple-hero marketing-container"><h1>{title}</h1><p>{intro}</p></section>;
 }
+
+

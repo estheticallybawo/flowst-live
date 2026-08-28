@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/marketing/SiteShell";
 import { PageHeader } from "@/components/marketing/Primitives";
 export const metadata: Metadata = { title: "Privacy | Flowst", description: "Draft Flowst privacy notice for review before deployment." };
 export default function PrivacyPage() { return <SiteShell>
-  <PageHeader eyebrow="Legal draft" title="Privacy at Flowst." intro="How Flowst intends to collect, use, protect, and separate information across its website and learning experiences." />
+  <PageHeader title="Privacy at Flowst." intro="How Flowst intends to collect, use, protect, and separate information across its website and learning experiences." />
   <article className="legal-copy marketing-container">
     <p className="legal-review-note"><strong>Review gate:</strong> This is a working product-specific draft. Effective date: [INSERT DATE]. It must be reviewed by qualified legal counsel before deployment.</p>
     <h2>1. Scope</h2><p>This notice covers the Flowst marketing website, waitlist, support requests, current learning demo, and the planned School, Home, and Games experiences.</p>
@@ -18,4 +18,5 @@ export default function PrivacyPage() { return <SiteShell>
     <h2>10. Contact and changes</h2><p>Questions can be sent to info@useflowst.com. Material changes will be dated and explained here before taking effect.</p>
   </article>
 </SiteShell>; }
+
 

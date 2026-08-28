@@ -36,11 +36,11 @@ const products = [
 ];
 
 const agents = [
-  { name: "Miro", role: "Prepares the path", image: "/assets/mascots/miro/avatar.png" },
-  { name: "Kyla", role: "Builds clarity", image: "/assets/mascots/kyla/kyla-avatar.png" },
-  { name: "Amira", role: "Teaches through conversation", image: "/assets/mascots/amira/avatar.png" },
-  { name: "Neo", role: "Makes ideas visual", image: "/assets/mascots/neo/avatar.png" },
-  { name: "Kai", role: "Finds learning evidence", image: "/assets/mascots/kai/avatar.png" },
+  { name: "Miro", role: "Prepares the path, saves learning experiences, guides learning path, Provides context handoff", image: "/assets/mascots/miro/avatar.png" },
+  { name: "Kyla", role: "Builds clarity through text-based interaction using socratic-style questioning", image: "/assets/mascots/kyla/kyla-avatar.png" },
+  { name: "Amira", role: "Teaches through voice conversation for Active recall and vocal reinforcements", image: "/assets/mascots/amira/avatar.png" },
+  { name: "Neo", role: "Helps explore visual creativity on a digital canvas", image: "/assets/mascots/neo/avatar.png" },
+  { name: "Kai", role: "Assesses learning interaction, finds gaps and suggests improvement approach", image: "/assets/mascots/kai/avatar.png" },
 ];
 
 const faqs = [

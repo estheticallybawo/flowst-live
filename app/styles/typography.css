@@ -28,9 +28,12 @@
   --weight-display: 600;
 
   /* Leading */
-  --leading-tight: 1.04;   /* hero / large display */
-  --leading-snug: 1.18;    /* headings */
-  --leading-body: 1.6;     /* body copy */
+  --leading-tight: 1.04;
+  /* hero / large display */
+  --leading-snug: 1.18;
+  /* headings */
+  --leading-body: 1.6;
+  /* body copy */
 
   /* Tracking */
   --tracking-display: -0.02em;

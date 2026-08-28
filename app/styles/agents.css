@@ -1,22 +1,22 @@
 /* Active agent accents and agent-specific layouts. */
 :root {
-  --agent-kyla: #2631fc;
-  --agent-neo: #86afcc;
-  --agent-miro: #b3adf5;
-  --agent-amira: #fab87f;
-  --agent-kai: #c89eeb;
+  --agent-kyla: #2631fcd3;
+  --agent-neo: #86ccc0;
+  --agent-miro: #b3adf5de;
+  --agent-amira: #f5c58ee5;
+  --agent-kai: #d0a6f1de;
 
-  --agent-kyla-soft: rgba(38, 49, 252, 0.18);
-  --agent-neo-soft: rgba(134, 175, 204, 0.2);
-  --agent-miro-soft: rgba(129, 121, 223, 0.18);
-  --agent-amira-soft: rgba(255, 138, 37, 0.18);
-  --agent-kai-soft: rgba(158, 30, 190, 0.18);
+  --agent-kyla-soft: rgba(143, 148, 247, 0.18);
+  --agent-neo-soft: rgba(134, 204, 201, 0.2);
+  --agent-miro-soft: rgba(182, 121, 223, 0.18);
+  --agent-amira-soft: rgba(252, 197, 148, 0.18);
+  --agent-kai-soft: rgba(233, 180, 245, 0.18);
 
-  --pill-amber: #FFDFA2;
-  --pill-mint: #c89eeb;
+  --pill-amber: #e7d4b0;
+  --pill-mint: #e3caf7;
   --pill-sage: #DDE6A9;
   --pill-blue: #C9DBFF;
-  --pill-orange: #FFD39A;
+  --pill-orange: #e6c69d;
   --pill-lavender: #C7C2FF;
 }
 
