@@ -510,95 +510,263 @@
             background: var(--blue)
         }
 
-        .earning-products {
+        .solution-system {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 26px;
-            margin-top: 30px
+            grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+            gap: 58px;
+            align-items: start;
+            margin-top: 38px
         }
 
-        .earning-product {
-            display: grid;
-            grid-template-rows: auto 1fr;
-            overflow: hidden;
-            border: 1px solid var(--line);
-            border-radius: 26px;
-            background: rgba(255, 255, 255, .58)
+        .solution-loop {
+            padding-top: 26px;
+            border-top: 2px solid var(--blue)
         }
 
-        .earning-product figure {
-            margin: 0;
-            overflow: hidden;
-            aspect-ratio: 16 / 9
-        }
-
-        .earning-product img {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover
-        }
-
-        .earning-product>div {
-            padding: 20px 22px 22px
-        }
-
-        .earning-product small,
-        .extension-products small {
+        .solution-loop > span,
+        .agent-differentiator > span {
             color: var(--blue);
             font-size: 13px;
             font-weight: 800;
-            letter-spacing: .07em;
+            letter-spacing: .08em;
             text-transform: uppercase
         }
 
-        .earning-product h3,
-        .extension-products h3 {
-            margin: 9px 0 0;
-            font: 600 23px/1.15 var(--display)
+        .solution-loop h3 {
+            max-width: 550px;
+            margin: 24px 0 0;
+            font: 600 31px/1.18 var(--display);
+            letter-spacing: -.03em
         }
 
-        .earning-product p,
-        .extension-products p {
-            margin: 9px 0 0;
+        .solution-loop > p {
+            max-width: 570px;
+            margin: 18px 0 28px;
             color: var(--muted);
-            font-size: 16px;
-            line-height: 1.35
+            font-size: 19px;
+            line-height: 1.45
         }
 
-        .earning-product strong,
-        .extension-products strong {
-            display: block;
-            margin-top: 12px;
+        .solution-steps {
+            border-top: 1px solid var(--line)
+        }
+
+        .solution-steps article {
+            display: grid;
+            grid-template-columns: 38px 150px 1fr;
+            gap: 14px;
+            align-items: baseline;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .solution-steps b {
+            color: var(--blue);
+            font: 600 13px/1 var(--display)
+        }
+
+        .solution-steps strong {
+            font: 600 16px/1.25 var(--display)
+        }
+
+        .solution-steps p {
+            margin: 0;
+            color: var(--muted);
             font-size: 15px;
             line-height: 1.35
         }
 
-        .extension-products {
+        .agent-differentiator {
+            padding: 26px 30px 28px;
+            border: 1px solid rgba(49, 95, 136, .22);
+            border-radius: 28px;
+            background: rgba(255, 255, 255, .58)
+        }
+
+        .agent-differentiator__head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 30px;
+            margin: 20px 0 18px
+        }
+
+        .agent-differentiator h3 {
+            max-width: 610px;
+            margin: 0;
+            font: 600 29px/1.16 var(--display);
+            letter-spacing: -.03em
+        }
+
+        .agent-differentiator__head p {
+            max-width: 360px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.4
+        }
+
+        .solution-agents {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 26px;
-            margin-top: 24px
+            column-gap: 24px;
+            border-top: 1px solid var(--line)
         }
 
-        .extension-products article {
+        .solution-agent {
             display: grid;
-            grid-template-columns: 190px 1fr 1.15fr;
-            column-gap: 22px;
-            align-items: start;
-            padding: 20px 0;
-            border-block: 1px solid var(--line)
+            grid-template-columns: 66px 1fr;
+            gap: 15px;
+            align-items: center;
+            min-height: 112px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--line)
         }
 
-        .extension-products article small {
-            grid-column: 1;
-            grid-row: 1 / span 2
+        .solution-agent:last-child {
+            grid-column: 1 / -1
         }
 
-        .extension-products article h3,
-        .extension-products article p,
-        .extension-products article strong {
-            margin-top: 0
+        .solution-agent img {
+            width: 62px;
+            height: 62px;
+            display: block;
+            border: 1px solid rgba(49, 95, 136, .18);
+            border-radius: 19px;
+            background: #edf4fb;
+            object-fit: cover;
+            object-position: top center
+        }
+
+        .solution-agent strong {
+            display: block;
+            font: 600 17px/1.2 var(--display)
+        }
+
+        .solution-agent strong span {
+            color: var(--blue)
+        }
+
+        .solution-agent p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.32
+        }
+
+        .solution-agent small {
+            margin-left: 6px;
+            color: var(--blue);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .05em;
+            text-transform: uppercase
+        }
+        .franchise-map {
+            display: grid;
+            grid-template-columns: minmax(440px, .72fr) minmax(0, 1.28fr);
+            gap: 58px;
+            align-items: stretch;
+            margin-top: 34px
+        }
+
+        .franchise-now {
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            padding: 34px 42px 32px 0;
+            border-top: 2px solid var(--blue)
+        }
+
+        .franchise-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+
+        .franchise-meta b {
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: var(--blue);
+            color: white;
+            font-size: 12px
+        }
+
+        .franchise-now h3 {
+            max-width: 520px;
+            margin: 76px 0 0;
+            font: 600 58px/.98 var(--display);
+            letter-spacing: -.05em
+        }
+
+        .franchise-now > p {
+            max-width: 520px;
+            margin: 24px 0 0;
+            color: var(--muted);
+            font-size: 21px;
+            line-height: 1.48
+        }
+
+        .franchise-now__bridge {
+            margin-top: auto;
+            padding-top: 24px;
+            border-top: 1px solid var(--line);
+            font-size: 17px;
+            line-height: 1.45
+        }
+
+        .moonshot-index > span {
+            display: block;
+            margin-bottom: 13px;
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+
+        .moonshot-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 34px;
+            border-top: 1px solid var(--line)
+        }
+
+        .moonshot-grid article {
+            display: grid;
+            grid-template-columns: 38px minmax(0, 1fr);
+            column-gap: 12px;
+            align-content: start;
+            min-height: 136px;
+            padding: 18px 0 16px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .moonshot-grid article > span {
+            padding-top: 4px;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 800
+        }
+
+        .moonshot-grid h3 {
+            margin: 0;
+            font: 600 22px/1.1 var(--display);
+            letter-spacing: -.025em
+        }
+
+        .moonshot-grid p {
+            grid-column: 2;
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.38
         }
 
         .market-opportunity {
@@ -795,7 +963,7 @@
 
         .tech-layout {
             display: grid;
-            grid-template-columns: 1.25fr .75fr;
+            grid-template-columns: 1.08fr .92fr;
             gap: 72px;
             align-items: stretch;
             margin-top: 42px
@@ -839,6 +1007,41 @@
 
         .tech-note { margin: 28px 0 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .22); color: rgba(255, 255, 255, .58); font-size: 15px; line-height: 1.4 }
         .tech-note strong { color: #d8e8f5 }
+        .tech-foundation {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 24px
+        }
+
+        .tech-capability {
+            min-height: 128px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .045)
+        }
+
+        .tech-capability small {
+            color: #86b7dc;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .07em;
+            text-transform: uppercase
+        }
+
+        .tech-capability strong {
+            display: block;
+            margin-top: 9px;
+            font: 600 16px/1.22 var(--display)
+        }
+
+        .tech-capability p {
+            margin: 8px 0 0;
+            color: rgba(255, 255, 255, .58);
+            font-size: 13px;
+            line-height: 1.34
+        }
         .risk-pairs {
             margin-top: 34px;
             border-top: 1px solid var(--line)
@@ -1245,6 +1448,17 @@
         }
 
         @media(max-width:900px) {
+            .solution-system { grid-template-columns: 1fr; gap: 24px; margin-top: 30px }
+            .solution-loop h3 { font-size: 26px }
+            .solution-loop > p { font-size: 16px }
+            .solution-steps article { grid-template-columns: 34px 125px 1fr }
+            .agent-differentiator { padding: 24px }
+            .agent-differentiator__head { display: block }
+            .agent-differentiator__head p { margin-top: 12px }
+            .solution-agents { grid-template-columns: 1fr }
+            .solution-agent:last-child { grid-column: auto }
+            .solution-agent { min-height: 0 }
+
             body {
                 padding: 10px 10px 92px
             }
@@ -1768,8 +1982,7 @@
         }
 
         @media(max-width:900px) {
-            .earning-products,
-            .extension-products,
+            .franchise-map,
             .market-opportunity,
             .financial-case,
             .risk-pair,
@@ -1781,35 +1994,11 @@
                 margin-top: 30px
             }
 
-            .earning-product {
-                grid-template-columns: 1fr;
-                grid-template-rows: auto 1fr
-            }
-
-            .earning-product figure {
-                min-height: 0
-            }
-
-            .earning-product h3,
-            .extension-products h3 {
-                font-size: 19px
-            }
-
-            .earning-product p,
-            .extension-products p,
-            .earning-product strong,
-            .extension-products strong {
-                font-size: 14px
-            }
-
-            .extension-products article {
-                grid-template-columns: 1fr;
-                gap: 8px
-            }
-
-            .extension-products article small {
-                grid-row: auto
-            }
+            .franchise-now { min-height: 0; padding-right: 0 }
+            .franchise-now h3 { margin-top: 42px; font-size: 46px }
+            .franchise-now__bridge { margin-top: 46px }
+            .moonshot-grid { grid-template-columns: 1fr }
+            .moonshot-grid article { min-height: 0 }
 
             .market-opportunity article {
                 min-height: 0;
@@ -1874,6 +2063,8 @@
             .tech-step p { grid-column: 2; font-size: 14px }
             .tech-step strong { font-size: 18px }
             .tech-system { padding: 24px }
+            .tech-foundation { grid-template-columns: 1fr }
+            .tech-capability { min-height: 0 }
             .tech-system h3 { font-size: 21px }
             .tech-system>div>p, .agent-role span { font-size: 14px }
             .agent-role { grid-template-columns: 46px 68px 1fr; gap: 10px }
@@ -1972,13 +2163,8 @@
         }
 
         @media(max-width:520px) {
-            .earning-product {
-                grid-template-columns: 1fr
-            }
-
-            .earning-product figure {
-                height: auto
-            }
+            .franchise-now h3 { font-size: 38px }
+            .franchise-now > p { font-size: 17px }
 
             .forecast-table {
                 overflow: visible
@@ -2157,55 +2343,60 @@
                             overview</a>.</span><strong>03 / 13</strong></div>
             </section>
             <section class="slide" id="slide-4" data-slide="4" aria-labelledby="t4">
-                <div class="head"><span class="label">The solution</span><span class="index">04</span></div>
-                <h2 class="title compact" id="t4">Flowst helps teachers turn student activity into useful next steps.</h2>
-                <div class="loop" aria-label="Flowst learning loop">
-                    <div class="loop-step"><b>01</b><strong>Objective or intent</strong>
-                        <p>An educator sets direction, or a learner begins with a goal.</p>
-                    </div>
-                    <div class="loop-step"><b>02</b><strong>Specialist agents</strong>
-                        <p>Five coordinated roles choose the most useful interaction.</p>
-                    </div>
-                    <div class="loop-step"><b>03</b><strong>Active participation</strong>
-                        <p>Learners explain, visualize, practise, build, and respond.</p>
-                    </div>
-                    <div class="loop-step"><b>04</b><strong>Learning evidence</strong>
-                        <p>The system captures what is secure and what remains unclear.</p>
-                    </div>
-                    <div class="loop-step"><b>05</b><strong>Personalized feedback</strong>
-                        <p>Each learner receives a relevant next step grounded in evidence.</p>
-                    </div>
-                    <div class="loop-step"><b>06</b><strong>Human action</strong>
-                        <p>Learners continue; educators retain authority and intervene.</p>
-                    </div>
+                <div class="head"><span class="label">The solution / Key differentiator</span><span class="index">04</span></div>
+                <h2 class="title compact" id="t4">Five specialist agents turn learning activity into evidence teachers can act on.</h2>
+                <div class="solution-system">
+                    <section class="solution-loop" aria-label="Flowst learning loop">
+                        <span>The governed learning loop</span>
+                        <h3>Different roles. One coordinated path forward.</h3>
+                        <p>Flowst does not rely on one general-purpose assistant. It coordinates bounded specialist roles around an educator’s objective and the learner’s response.</p>
+                        <div class="solution-steps">
+                            <article><b>01</b><strong>Set direction</strong><p>An educator defines the objective and retains authority.</p></article>
+                            <article><b>02</b><strong>Coordinate</strong><p>Flowst selects the specialist best suited to the moment.</p></article>
+                            <article><b>03</b><strong>Participate</strong><p>The learner explains, builds, visualizes, or practises.</p></article>
+                            <article><b>04</b><strong>Return evidence</strong><p>Feedback and learning signals guide the next human action.</p></article>
+                        </div>
+                    </section>
+                    <section class="agent-differentiator" aria-label="Flowst specialist agents and their roles">
+                        <span>Why Flowst is different</span>
+                        <div class="agent-differentiator__head">
+                            <h3>A recognizable team with clearly bounded jobs.</h3>
+                            <p>The agents share context, but each contributes a distinct learning function.</p>
+                        </div>
+                        <div class="solution-agents">
+                            <article class="solution-agent"><img src="/assets/mascots/miro/avatar.png" alt="Miro mascot"><div><strong>Miro · <span>Prepares</span></strong><p>Prepares the path, saves learning experiences, guides learning path, Provides context handoff</p></div></article>
+                            <article class="solution-agent"><img src="/assets/mascots/kyla/kyla-avatar.png" alt="Kyla mascot"><div><strong>Kyla · <span>Clarifies</span></strong><p>Builds clarity through text-based interaction using socratic-style questioning</p></div></article>
+                            <article class="solution-agent"><img src="/assets/mascots/amira/avatar.png" alt="Amira mascot"><div><strong>Amira · <span>Teaches</span></strong><p>Teaches through voice conversation for Active recall and vocal reinforcements</p></div></article>
+                            <article class="solution-agent"><img src="/assets/mascots/neo/avatar.png" alt="Neo mascot"><div><strong>Neo · <span>Visualizes</span><small>Coming soon</small></strong><p>Helps explore visual creativity on a digital canvas</p></div></article>
+                            <article class="solution-agent"><img src="/assets/mascots/kai/avatar.png" alt="Kai mascot"><div><strong>Kai · <span>Interprets</span></strong><p>Assesses learning interaction, finds gaps and suggests improvement approach</p></div></article>
+                        </div>
+                    </section>
                 </div>
-                <div class="product-rail">
-                    <div class="product-node"><small>Current</small><strong>Flowst School</strong><span>Governed
-                            institutional learning</span></div>
-                    <div class="product-node"><small>Current</small><strong>Flowst Home</strong><span>Independent and
-                            continuing learning</span></div>
-                    <div class="product-node"><small>Current</small><strong>Flowst Games</strong><span>Learning through
-                            play and competition</span></div>
-                    <div class="product-node future"><small>Future fourth product</small><strong>Flowst
-                            Community</strong><span>Marketplace and learning network</span></div>
+                <div class="footer"><span class="source">Differentiator: bounded specialist roles coordinated inside one teacher-governed learning loop.</span><strong>04 / 13</strong></div>
+            </section>            <section class="slide blue" id="slide-5" data-slide="5" aria-labelledby="t5">
+                <div class="head"><span class="label">Products / Moonshot Franchises</span><span class="index">05</span></div>
+                <h2 class="title compact" id="t5">One learning intelligence layer. Eight ways Flowst can evolve.</h2>
+                <div class="franchise-map">
+                    <article class="franchise-now">
+                        <div class="franchise-meta"><span>01 · Current focus</span><b>Now</b></div>
+                        <h3>Flowst School + Home</h3>
+                        <p>AI-assisted classroom learning connected to guided practice at home.</p>
+                        <strong class="franchise-now__bridge">School remains the first market; guided practice at home completes the learning loop.</strong>
+                    </article>
+                    <section class="moonshot-index" aria-label="Future Flowst moonshot franchises">
+                        <span>Future moonshots</span>
+                        <div class="moonshot-grid">
+                            <article><span>02</span><h3>Flowst Games</h3><p>Social cognitive games, competitions, leaderboards, and collaborative learning experiences.</p></article>
+                            <article><span>03</span><h3>Flowst Media</h3><p>Films, animated learning content, story-driven educational media, and explainable content experiences powered by the same agent system.</p></article>
+                            <article><span>04</span><h3>Flowst Spatial</h3><p>AR/VR, immersive simulations, and embodied learning environments where the agents guide practice and exploration.</p></article>
+                            <article><span>05</span><h3>Flowst Integrations</h3><p>Flowst embedded into existing LMSs, online courses, and education platforms as an intelligence layer.</p></article>
+                            <article><span>06</span><h3>Flowst Places</h3><p>Phygital learning in cafés, libraries, schools, and community spaces with shared screens, events, and collaborative experiences.</p></article>
+                            <article><span>07</span><h3>Flowst Prisms</h3><p>Physical learning companions that bring Flowst’s agents into everyday environments.</p></article>
+                            <article><span>08</span><h3>Flowst Life</h3><p>A lifelong learning companion for professional development, reskilling, independent study, and expertise growth over time.</p></article>
+                        </div>
+                    </section>
                 </div>
-                <p class="integration-bridge">Flowst School comes first. Home, Games, and integrations extend the same learning model later.</p>
-                <div class="footer"><span class="source">Product model: Flowst internal product
-                        architecture.</span><strong>04 / 13</strong></div>
-            </section>
-            <section class="slide blue" id="slide-5" data-slide="5" aria-labelledby="t5">
-                <div class="head"><span class="label">Products + how each earns</span><span class="index">05</span></div>
-                <h2 class="title compact" id="t5">Schools come first. The same platform can support other learning settings over time.</h2>
-                <div class="earning-products">
-                    <article class="earning-product"><figure><img src="/assets/products/flowst-school.png" alt="Flowst School learning experience"></figure><div><small>First focus · schools</small><h3>Flowst School</h3><p>Governed learning for secondary, tertiary, and structured online programs.</p><strong>From $399 / month · seats, reporting + integrations</strong></div></article>
-                    <article class="earning-product"><figure><img src="/assets/products/flowst-home.png" alt="Flowst Home independent learning experience"></figure><div><small>Expansion · learners</small><h3>Flowst Home</h3><p>Personalized support for independent, professional, and lifelong learners.</p><strong>Pro at $13 / month · premium journeys + partner access</strong></div></article>
-                    <article class="earning-product"><figure><img src="/assets/products/flowst-games.png" alt="Flowst Games social learning experience"></figure><div><small>Expansion · venues + sponsors</small><h3>Flowst Games</h3><p>Social learning through venues, events, competitions, and participation.</p><strong>Venue licenses · events · sponsorship revenue</strong></div></article>
-                </div>
-                <div class="extension-products">
-                    <article><small>Future fourth product</small><h3>Flowst Community</h3><p>A learning marketplace and network.</p><strong>Transaction fees first; paid creator and institutional tools later.</strong></article>
-                    <article><small>Planned platform extension</small><h3>Flowst Integration</h3><p>Embeddable support for existing courses, LMSs, and learning platforms.</p><strong>Platform, usage, implementation, licensing, or revenue-share fees.</strong></article>
-                </div>
-                <div class="footer"><span class="source">Current scope, pricing, and future-product status</span><strong>05 / 13</strong></div>
+                <div class="footer"><span class="source">Current focus and long-term franchise vision: Flowst management roadmap.</span><strong>05 / 13</strong></div>
             </section>
             <section class="slide" id="slide-6" data-slide="6" aria-labelledby="t6">
                 <div class="head"><span class="label">Market opportunity</span><span class="index">06</span></div>
@@ -2237,31 +2428,34 @@
             </section>
             <section class="slide dark" id="slide-8" data-slide="8" aria-labelledby="t8">
                 <div class="head"><span class="label">Technology</span><span class="index">08</span></div>
-                <h2 class="title compact" id="t8">Flowst uses AI to help teachers see how students learn, not simply what they answer.</h2>
+                <h2 class="title compact" id="t8">A provider-flexible learning architecture built for evidence, safety, and scale.</h2>
                 <div class="tech-layout">
                     <div class="tech-stack" aria-label="Flowst product architecture">
                         <div class="tech-step"><b>01</b><strong>Responsive PWA</strong><p>One accessible experience across classroom screens, learner devices, and partner platforms.</p></div>
-                        <div class="tech-step"><b>02</b><strong>Agent orchestration</strong><p>A coordination layer selects the right specialist role, interaction, and next step.</p></div>
-                        <div class="tech-step"><b>03</b><strong>Multimodal intelligence</strong><p>Text, voice, image, and activity inputs support richer ways to explain and participate.</p></div>
-                        <div class="tech-step"><b>04</b><strong>Evidence + feedback layer</strong><p>Learning signals become personalized feedback and useful educator context.</p></div>
-                        <div class="tech-step"><b>05</b><strong>Encryption + governance</strong><p>TLS protects data in transit; AWS KMS protects databases and backups at rest; field-level encryption, least-privilege access, consent, and audit logs protect sensitive student records.</p></div>
+                        <div class="tech-step"><b>02</b><strong>Agent orchestration</strong><p>A coordination layer routes context, specialist roles, tools, and model calls without locking Flowst to one provider.</p></div>
+                        <div class="tech-step"><b>03</b><strong>Multimodal intelligence</strong><p>Text, voice, image, and activity inputs support richer explanations and participation.</p></div>
+                        <div class="tech-step"><b>04</b><strong>Curriculum-grounded retrieval</strong><p>Approved materials and objectives ground responses before they reach a learner or teacher.</p></div>
+                        <div class="tech-step"><b>05</b><strong>Evidence + feedback layer</strong><p>Learning signals become personalized feedback, progress context, and useful educator insight.</p></div>
+                        <div class="tech-step"><b>06</b><strong>Security + observability</strong><p>Encryption, access controls, audit logs, safeguarding, and model evaluation protect quality and learner data.</p></div>
                     </div>
                     <aside class="tech-system">
-                        <div><small>Five specialist roles</small><h3>One coordinated learning system.</h3><p>Each agent has a bounded job inside the same evidence loop.</p>
-                            <div class="agent-roles">
-                                <div class="agent-role"><img src="/assets/mascots/miro/avatar.png" alt="Miro"><strong>Miro</strong><span>Orchestrates</span></div>
-                                <div class="agent-role"><img src="/assets/mascots/kyla/kyla-avatar.png" alt="Kyla"><strong>Kyla</strong><span>Clarifies</span></div>
-                                <div class="agent-role"><img src="/assets/mascots/amira/avatar.png" alt="Amira"><strong>Amira</strong><span>Guides</span></div>
-                                <div class="agent-role"><img src="/assets/mascots/neo/avatar.png" alt="Neo"><strong>Neo</strong><span>Visualizes <small>Coming soon</small></span></div>
-                                <div class="agent-role"><img src="/assets/mascots/kai/avatar.png" alt="Kai"><strong>Kai</strong><span>Practises</span></div>
+                        <div>
+                            <small>Cloud-native foundation</small>
+                            <h3>Built to switch, measure, and scale.</h3>
+                            <p>Infrastructure and model providers remain modular, while Flowst keeps the learning workflow, evidence layer, and governance consistent.</p>
+                            <div class="tech-foundation">
+                                <article class="tech-capability"><small>Application cloud</small><strong>AWS backend infrastructure</strong><p>Scalable services for APIs, storage, deployment, monitoring, and school integrations.</p></article>
+                                <article class="tech-capability"><small>Data layer</small><strong>AWS-managed database</strong><p>TLS in transit; AWS KMS at rest; encrypted backups, field-level encryption, and least-privilege access.</p></article>
+                                <article class="tech-capability"><small>Open-model runtime</small><strong>Together AI + Qwen</strong><p>Open-model inference for provider choice, experimentation, and inference-cost control.</p></article>
+                                <article class="tech-capability"><small>AWS-native models</small><strong>Amazon Nova</strong><p>An AWS-native model option for multimodal workloads and operational fallback.</p></article>
+                                <article class="tech-capability"><small>Model control plane</small><strong>Evaluation + cost routing</strong><p>Quality, safety, latency, availability, and inference cost guide model selection.</p></article>
+                                <article class="tech-capability"><small>Data governance</small><strong>Consent + auditability</strong><p>Data minimization, bounded retention, educator authority, and traceable access.</p></article>
                             </div>
                         </div>
-                        <p class="tech-note"><strong>Technology stack:</strong> AWS is the primary application cloud, providing backend infrastructure and a managed database. Together AI serves open-model inference, including Qwen, while Amazon Nova is the AWS-native model option. Flowst&#39;s provider-flexible orchestration routes by quality, safety, latency, availability, and cost.</p>
                     </aside>
                 </div>
-                <div class="footer"><span class="source">Architecture and current integrations: Flowst internal product documentation.</span><strong>08 / 13</strong></div>
-            </section>
-            <section class="slide" id="slide-9" data-slide="9" aria-labelledby="t9">
+                <div class="footer"><span class="source">Architecture and current implementation direction: Flowst internal product documentation.</span><strong>08 / 13</strong></div>
+            </section>            <section class="slide" id="slide-9" data-slide="9" aria-labelledby="t9">
                 <div class="head"><span class="label">Risks + response</span><span class="index">09</span></div>
                 <h2 class="title compact" id="t9">The 90-day school pilot is designed to test the biggest assumptions early.</h2>
                 <div class="risk-pairs">
@@ -2328,7 +2522,3 @@
 </body>
 
 </html>
-
-
-
-

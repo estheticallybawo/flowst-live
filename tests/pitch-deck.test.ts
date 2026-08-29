@@ -17,21 +17,44 @@ test("investor pitch is an exact thirteen-slide conversation deck", () => {
   assert.equal((pitch.match(/\d{2} \/ 13/g) ?? []).length, 13);
 });
 
-test("products and revenue are merged without repeating margin economics", () => {
-  const products = slide(5);
-  for (const product of ["Flowst School", "Flowst Home", "Flowst Games", "Flowst Community", "Flowst Integration"]) {
-    assert.match(products, new RegExp(product));
+test("slide four presents the specialist agents as the key differentiator", () => {
+  const solution = slide(4);
+  for (const [agent, role] of [["Miro", "Prepares"], ["Kyla", "Clarifies"], ["Amira", "Teaches"], ["Neo", "Visualizes"], ["Kai", "Interprets"]]) {
+    assert.ok(solution.includes(agent), "missing " + agent);
+    assert.ok(solution.includes(role), "missing " + role);
   }
-  assert.match(products, /Future fourth product/i);
-  assert.match(products, /Planned platform extension/i);
-  assert.match(products, /\$399 \/ month/);
-  assert.match(products, /\$13 \/ month/);
-  assert.match(products, /Transaction fees/);
-  assert.match(products, /Platform, usage, implementation, licensing, or revenue-share fees/);
-  assert.doesNotMatch(products, /73\.1%/);
-  assert.match(pitch, /aspect-ratio: 16 \/ 9/);
+  for (const asset of ["/assets/mascots/miro/avatar.png", "/assets/mascots/kyla/kyla-avatar.png", "/assets/mascots/amira/avatar.png", "/assets/mascots/neo/avatar.png", "/assets/mascots/kai/avatar.png"]) {
+    assert.ok(solution.includes(asset), "missing mascot " + asset);
+  }
+  for (const description of [
+    "Prepares the path, saves learning experiences, guides learning path, Provides context handoff",
+    "Builds clarity through text-based interaction using socratic-style questioning",
+    "Teaches through voice conversation for Active recall and vocal reinforcements",
+    "Helps explore visual creativity on a digital canvas",
+    "Assesses learning interaction, finds gaps and suggests improvement approach",
+  ]) {
+    assert.ok(solution.includes(description), "missing exact agent description: " + description);
+  }  assert.match(solution, /teacher-governed learning loop/);
+  for (const redundant of ["Flowst School", "Flowst Home", "Flowst Games", "Flowst Community", "Future fourth product", "product-rail"]) {
+    assert.ok(!solution.includes(redundant), "redundant slide-four content remains: " + redundant);
+  }
 });
-
+test("slide five maps the current product and future moonshot franchises", () => {
+  const products = slide(5);
+  for (const product of ["Flowst School + Home", "Flowst Games", "Flowst Media", "Flowst Spatial", "Flowst Integrations", "Flowst Places", "Flowst Prisms", "Flowst Life"]) {
+    assert.ok(products.includes(product), `missing ${product}`);
+  }
+  assert.match(products, /Products \/ Moonshot Franchises/);
+  assert.match(products, />Now</);
+  assert.match(products, /Future moonshots/);
+  assert.match(products, /School remains the first market/);
+  for (const obsolete of ["Flowst Community", "$399 / month", "$13 / month", "Transaction fees", "revenue-share fees", "earning-products"]) {
+    assert.ok(!products.includes(obsolete), `obsolete slide-five content remains: ${obsolete}`);
+  }
+  assert.doesNotMatch(products, /73\.1%/);
+  assert.match(pitch, /width: 1920px/);
+  assert.match(pitch, /height: 1080px/);
+});
 test("market opportunity is dedicated and explicitly directional", () => {
   const market = slide(6);
   for (const value of ["$1T+", "$210B", "$12.6M"]) assert.ok(market.includes(value));
@@ -53,22 +76,21 @@ test("financial case reconciles forecast scale and target contribution margin", 
 
 test("technology slide explains the architecture and current implementation", () => {
   const technology = slide(8);
-  for (const layer of ["Responsive PWA", "Agent orchestration", "Multimodal intelligence", "Evidence + feedback layer", "Encryption + governance"]) {
+  for (const layer of ["Responsive PWA", "Agent orchestration", "Multimodal intelligence", "Curriculum-grounded retrieval", "Evidence + feedback layer", "Security + observability"]) {
     assert.ok(technology.includes(layer));
   }
-  for (const agent of ["Miro", "Kyla", "Amira", "Neo", "Kai"]) assert.ok(technology.includes(agent));
-  for (const asset of ["/assets/mascots/miro/avatar.png", "/assets/mascots/kyla/kyla-avatar.png", "/assets/mascots/amira/avatar.png", "/assets/mascots/neo/avatar.png", "/assets/mascots/kai/avatar.png"]) assert.ok(technology.includes(asset));
-  assert.match(technology, /Neo<\/strong><span>Visualizes <small>Coming soon<\/small>/);
-  assert.match(technology, /open-model inference, including Qwen/);
-  assert.match(technology, /AWS is the primary application cloud/);
-  assert.match(technology, /Together AI serves open-model inference/);
-  assert.match(technology, /Amazon Nova is the AWS-native model option/);
-  assert.match(technology, /AWS KMS protects databases and backups at rest/);
+  for (const capability of ["AWS backend infrastructure", "AWS-managed database", "Together AI + Qwen", "Amazon Nova", "Evaluation + cost routing", "Consent + auditability"]) {
+    assert.ok(technology.includes(capability), "missing technology capability: " + capability);
+  }
+  assert.match(technology, /provider-flexible/);
+  assert.match(technology, /AWS KMS at rest/);
   assert.match(technology, /field-level encryption/);
-  assert.match(technology, /provider-flexible orchestration/);
+  assert.match(technology, /least-privilege access/);
+  assert.match(technology, /quality, safety, latency, availability, and inference cost/i);
+  assert.doesNotMatch(technology, /Five specialist roles/);
+  for (const agent of ["Miro", "Kyla", "Amira", "Neo", "Kai"]) assert.ok(!technology.includes(agent));
   assert.doesNotMatch(technology, /defensibility/i);
 });
-
 test("principal risks and mitigations share slide nine", () => {
   const risks = slide(9);
   for (const item of ["Pedagogy proof", "Adoption", "AI reliability + cost", "Safeguarding + privacy", "Infrastructure + execution"]) {
@@ -127,10 +149,3 @@ test("pitch route, navigation controls, and responsive styling are available", (
   assert.match(pitch, /@media\(max-width:900px\)/);
   assert.match(pitch, /@media\(max-width:520px\)/);
 });
-
-
-
-
-
-
-
