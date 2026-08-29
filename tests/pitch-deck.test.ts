@@ -24,7 +24,7 @@ test("products and revenue are merged without repeating margin economics", () =>
   }
   assert.match(products, /Future fourth product/i);
   assert.match(products, /Planned platform extension/i);
-  assert.match(products, /\$299 \/ month/);
+  assert.match(products, /\$399 \/ month/);
   assert.match(products, /\$13 \/ month/);
   assert.match(products, /Transaction fees/);
   assert.match(products, /Platform, usage, implementation, licensing, or revenue-share fees/);
@@ -34,8 +34,8 @@ test("products and revenue are merged without repeating margin economics", () =>
 
 test("market opportunity is dedicated and explicitly directional", () => {
   const market = slide(6);
-  for (const value of ["$1T+", "$210B", "$11.4M"]) assert.ok(market.includes(value));
-  assert.match(market, /1,000 × \$299 × 12/);
+  for (const value of ["$1T+", "$210B", "$12.6M"]) assert.ok(market.includes(value));
+  assert.match(market, /1,000 × \$399 × 12/);
   assert.match(market, /50,000 seats × \$13 × 12/);
   assert.match(market, /directional Flowst internal estimates/i);
   assert.match(market, /Schools are our first market/i);
@@ -43,7 +43,7 @@ test("market opportunity is dedicated and explicitly directional", () => {
 
 test("financial case reconciles forecast scale and target contribution margin", () => {
   const finance = slide(7);
-  for (const claim of ["$6.83M", "$13.67M", "$28.47M", "$2.15M", "$4.68M", "30,000", "60,000", "125,000", "600", "1,200", "2,500", "73.1%", "$3.50"]) {
+  for (const claim of ["$7.55M", "$15.11M", "$31.47M", "$2.87M", "$5.75M", "$11.97M", "$4.68M", "30,000", "60,000", "125,000", "600", "1,200", "2,500", "73.1%", "$3.50"]) {
     assert.ok(finance.includes(claim), `missing ${claim}`);
   }
   assert.match(finance, /Target economics, not historical performance/);
@@ -85,7 +85,7 @@ test("go-to-market, founder, ask, and closing each have a dedicated slide", () =
   assert.match(gtm, /September target, pending outreach/);
   assert.match(gtm, /Test learning impact and teacher usefulness/);
   assert.match(gtm, /B2C curiosity campaign/);
-  assert.match(gtm, /\$299\/month/);
+  assert.match(gtm, /\$399\/month/);
   assert.match(gtm, /Hardware support remains funding-conditional/);
 
   const founder = slide(11);
@@ -127,6 +127,7 @@ test("pitch route, navigation controls, and responsive styling are available", (
   assert.match(pitch, /@media\(max-width:900px\)/);
   assert.match(pitch, /@media\(max-width:520px\)/);
 });
+
 
 
 
