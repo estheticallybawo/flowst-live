@@ -5,7 +5,7 @@ import { ClosingStatement, Eyebrow, LinkArrow, PageHero } from "@/components/mar
 
 export const metadata: Metadata = {
   title: "Flowst | Learning experiences that adapt",
-  description: "Personalized, immersive learning experiences across Flowst School, Flowst Home, and Flowst Games.",
+  description: "Personalized, immersive learning experiences across Flowst School, Flowst Home, and Flowst Canvas."
 };
 
 const products = [
@@ -27,11 +27,11 @@ const products = [
   },
   {
     number: "03",
-    eyebrow: "Flowst Games",
-    title: "Turn learning into shared fun.",
-    copy: "Quick challenges make memory, logic, language, mathematics, and strategy social.",
+    eyebrow: "Flowst Canvas",
+    title: "Turn ideas into visual expression.",
+    copy: "Create with Neo through drawing, diagrams, visual storytelling, and hands-on exploration.",
     href: "/games",
-    points: ["Join by QR", "Play together", "Keep records private"],
+    points: ["Create visually", "Explore with Neo", "Keep work private"],
   },
 ];
 
@@ -53,9 +53,9 @@ export default function HomePage() {
   return (
     <SiteShell>
       <PageHero
-        eyebrow="School · Home · Games"
+        eyebrow="School · Home · Canvas"
         title={<>Learning experiences <span className="home-hero__accent">that adapt.</span></>}
-        intro="Personalized, immersive learning for the classroom, the home, and the moments people choose to learn together."
+        intro="Personalized, immersive learning for the classroom, the home, and the moments learners choose to think and create visually."
         source="useflowst.com/home"
         demo
         className="home-page-hero"
@@ -67,7 +67,7 @@ export default function HomePage() {
             <div aria-label="Connected Flowst experiences">
               <span>School</span>
               <span>Home</span>
-              <span>Games</span>
+              <span>Canvas</span>
             </div>
           </div>
           <div className="hero-learning-scene__agents" aria-hidden="true">
@@ -109,7 +109,7 @@ export default function HomePage() {
         <div className="section-lead">
           <Eyebrow>About Flowst</Eyebrow>
           <h2>Why we’re unique. Why Flowst. Why now.</h2>
-          <p>Flowst connects School, Home, and Games through adaptive learning experiences grounded in evidence, strengthened by specialized agents, and shaped by human authority.</p>
+          <p>Flowst connects School, Home, and Canvas through adaptive learning experiences grounded in evidence, strengthened by specialized agents, and shaped by human authority.</p>
           <LinkArrow href="/about">Explore the Flowst story</LinkArrow>
         </div>
       </section>

@@ -4,7 +4,7 @@ import { ClosingStatement, Eyebrow } from "@/components/marketing/Primitives";
 
 export const metadata: Metadata = {
   title: "About Flowst | What makes us different",
-  description: "The beliefs, founder story, and long-term ambition behind Flowst.",
+  description: "The beliefs behind Flowst, the first intelligent learning product by Pebbles.",
 };
 
 const beliefs = [
@@ -30,11 +30,11 @@ const beliefs = [
   },
   {
     title: "Learning data should stay private and limited to its purpose.",
-    copy: "Academic evidence should not become public entertainment. Flowst separates private learning records from public Games identities and limits context to what each experience genuinely needs.",
+    copy: "Academic evidence should not become public entertainment. Flowst keeps private learning records and Canvas creations bounded by purpose, consent, and what each experience genuinely needs.",
   },
   {
     title: "Learning should continue when the setting changes.",
-    copy: "School can set direction, Home can continue the thread, and Games can make practice social. Each experience has its own boundaries, but a learner should not have to start from zero every time the setting changes.",
+    copy: "School can set direction, Home can continue the thread, and Canvas can make understanding visual and expressive. Each experience has its own boundaries, but a learner should not have to start from zero every time the setting changes.",
   },
 ] as const;
 
@@ -92,9 +92,9 @@ export default function AboutPage() {
       </section>
 
       <section className="about-ambition marketing-container">
-        <Eyebrow>The long-term ambition</Eyebrow>
-        <h2>From consuming information to becoming capable.</h2>
-        <p>Flowst aims to become an intelligence and community layer for people growing into expertise, helping them understand, retain, apply, and show the accumulated evidence of learning as it happens. For young people growing up beside AI, the ambition is a safer path to becoming AI-native learners, builders, and co-creators.</p>
+        <Eyebrow>The Pebbles ambition</Eyebrow>
+        <h2>Make learning joyful now and memorable for life.</h2>
+        <p>Flowst is the first intelligent learning product by Pebbles. Pebbles exists to create formative learning memories and help the next generation associate learning with curiosity, connection, and joyful discovery, wherever learning occurs.</p>
         <div className="about-ambition__path" aria-label="Flowst long-term learning path">
           <span><i>01</i><strong>Learn deeply</strong></span>
           <span><i>02</i><strong>Build with confidence</strong></span>

@@ -20,5 +20,7 @@ test("About page retains the founder story and long-term ambition", () => {
   assert.match(source, /Built by a former teacher/);
   assert.match(source, /clear objectives/);
   assert.match(source, /questions and hints before revealing answers/);
-  assert.match(source, /From consuming information to becoming capable/);
+  assert.match(source, /The Pebbles ambition/);
+  assert.match(source, /formative learning memories/);
+  assert.match(source, /curiosity, connection, and joyful discovery/);
 });

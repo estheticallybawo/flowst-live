@@ -6,7 +6,7 @@ import { FAQ_CATEGORIES } from "@/lib/faq";
 
 export const metadata: Metadata = {
   title: "Flowst FAQ | Help and answers",
-  description: "Answers about Flowst School, Home, Games, agents, adaptation, privacy, and demo access.",
+  description: "Answers about Flowst School, Home, Canvas, agents, adaptation, privacy, and demo access.",
 };
 
 const categoryId = (title: string) => title.toLowerCase().replaceAll(" ", "-");

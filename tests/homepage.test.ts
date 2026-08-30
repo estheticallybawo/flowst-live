@@ -6,7 +6,7 @@ test("homepage communicates the expanded vision with three product previews", ()
   assert.match(source,/Learning experiences that adapt\./);
   assert.match(source,/Flowst School/);
   assert.match(source,/Flowst Home/);
-  assert.match(source,/Flowst Games/);
+  assert.match(source,/Flowst Canvas/);
   assert.match(source,/personalized, immersive, and adaptive/i);
 });
 test("homepage previews exactly three FAQ questions and avoids school sales copy", () => {

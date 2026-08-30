@@ -4,11 +4,17 @@ import { SiteShell } from "@/components/marketing/SiteShell";
 import { Eyebrow } from "@/components/marketing/Primitives";
 
 export const metadata: Metadata = {
-  title: "Partner with Flowst | Build thoughtful learning experiences together",
-  description: "Explore partnerships with Flowst for educators, communities, investors, engineers, institutions, and research organizations.",
+  title: "Partner with Pebbles and Flowst | Build memorable learning experiences",
+  description: "Explore the planned Pebbles Education Partner Network and other ways to help bring Flowst, Pebbles’ first intelligent learning product, into schools and communities.",
 };
 
 const partnerPaths = [
+  {
+    id: "education-partners",
+    name: "Prospective Pebbles Education Partners",
+    copy: "Express interest in a planned network that will prepare independent partners to introduce Flowst to schools through trusted local relationships.",
+    opportunities: ["Complete product, AI-literacy, and safeguarding preparation", "Introduce Flowst to authorized school decision-makers", "Support the commercial handoff while Pebbles retains contracts, pricing, billing, and onboarding"],
+  },
   {
     id: "educators",
     name: "Educators",
@@ -19,7 +25,7 @@ const partnerPaths = [
     id: "communities",
     name: "Community leaders & venue owners",
     copy: "Create welcoming places where young people can learn, play, and build confidence together.",
-    opportunities: ["Host facilitated learning sessions", "Pilot collaborative Flowst Games", "Adapt experiences to local needs and interests"],
+    opportunities: ["Host facilitated learning sessions", "Explore creative learning with Flowst Canvas and Neo", "Adapt experiences to local needs and interests"],
   },
   {
     id: "investors",
@@ -48,6 +54,7 @@ const reasons = [
 ] as const;
 
 const questions = [
+  { question: "Is the Pebbles Education Partner Network open yet?", answer: "Not yet. The network is planned and its commercial, legal, safeguarding, attribution, and payout rules are still being finalized. You can express interest now, but applications, memberships, commissions, and partner status are not currently active." },
   { question: "Is Flowst currently open to partnerships?", answer: "Yes. We are still early, so we are focusing on thoughtful, well-scoped partnerships where there is a clear benefit for learners, educators, or the communities they belong to." },
   { question: "What kinds of partnerships are you exploring?", answer: "We are open to co-design and pilot programs, educator collaboration, community learning initiatives, research, technical contributions, institutional support, and aligned investment conversations." },
   { question: "Can a school or community organization work with Flowst?", answer: "Yes. We welcome conversations with schools, educators, and community leaders interested in testing or shaping Flowst in a real learning setting. We will agree on scope, responsibilities, safeguarding, and success measures before anything begins." },
@@ -61,7 +68,7 @@ export default function PartnershipsPage() {
       <section className="partnership-hero marketing-container">
         <div className="partnership-hero__copy">
           <h1>Built with the people <strong>learning depends on.</strong></h1>
-          <p>Flowst partners with educators, community leaders, institutions, engineers, and aligned investors to develop learning experiences that are useful, inclusive, and grounded in real settings.</p>
+          <p>Pebbles is building an ecosystem around memorable, joyful learning. Flowst, its first intelligent learning product, works with educators, communities, institutions, builders, investors, and future education partners to reach real learning environments responsibly.</p>
           <div className="marketing-actions">
             <Button variant="accent" href="/support/contact?reason=partnership">Start a partnership conversation</Button>
             <Button variant="ghost" href="#partnership-paths">Explore ways to partner</Button>
@@ -80,7 +87,7 @@ export default function PartnershipsPage() {
       <section className="partnership-paths marketing-container" id="partnership-paths" aria-labelledby="partnership-paths-title">
         <aside className="partnership-paths__rail">
           <Eyebrow>Ways to partner</Eyebrow>
-          <h2 id="partnership-paths-title">Partners can help shape Flowst in different ways.</h2>
+          <h2 id="partnership-paths-title">Partners can help bring the Pebbles mission into real learning environments.</h2>
           <ol>
             {partnerPaths.map((path, index) => (
               <li key={path.id}><a href={`#${path.id}`} aria-label={`Jump to ${path.name}`}>{String(index + 1).padStart(2, "0")}</a></li>
@@ -121,7 +128,7 @@ export default function PartnershipsPage() {
       </section>
 
       <section className="partnership-closing marketing-container">
-        <p>If you teach, build, fund, research, or lead a community, tell us what you want to work on with Flowst.</p>
+        <p>If you want to become a future Pebbles Education Partner, or you teach, build, fund, research, or lead a community, tell us how you want to help make learning memorable.</p>
         <h2>Talk with us about a partnership.</h2>
         <Button variant="accent" href="/support/contact?reason=partnership">Start a partnership conversation</Button>
       </section>

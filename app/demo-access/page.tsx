@@ -101,7 +101,7 @@ export default async function DemoAccessPage({
               lineHeight: 1.65,
             }}
           >
-            The current learning demo represents Flowst's earlier guided-learning experience while the expanded School, Home, and Games experiences are being developed. Access codes help us keep it stable for early testers.
+            The current learning demo represents Flowst's earlier guided-learning experience while the expanded School, Home, and Canvas experiences are being developed. Access codes help us keep it stable for early testers.
           </p>
           <div
             style={{

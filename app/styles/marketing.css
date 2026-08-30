@@ -2980,7 +2980,7 @@
   }
 }
 
-/* Narrative product artwork shared by School, Home, and Games. */
+/* Narrative product artwork shared by School, Home, and Canvas. */
 .product-hero-art {
   position: relative;
   overflow: hidden;
@@ -3972,7 +3972,7 @@
   }
 }
 
-/* FAQ — an editorial directory, not a collection of cards. */
+/* FAQ ,  an editorial directory, not a collection of cards. */
 .faq-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr);

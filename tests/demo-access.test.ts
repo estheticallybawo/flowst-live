@@ -9,5 +9,5 @@ test("demo access gate validates codes server-side", () => {
 test("demo page clearly describes the current earlier experience", () => {
   const page=readFileSync("app/demo-access/page.tsx","utf8");
   assert.match(page,/current learning demo represents Flowst's earlier guided-learning experience/i);
-  assert.match(page,/School, Home, and Games experiences are being developed/i);
+  assert.match(page,/School, Home, and Canvas experiences are being developed/i);
 });

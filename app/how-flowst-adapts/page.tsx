@@ -46,7 +46,7 @@ const chapters = [
     id: "continuity",
     eyebrow: "Continuity",
     title: "Feedback should improve the next experience.",
-    copy: "Evidence and feedback can carry forward so the next session starts with relevant context. Flowst keeps this continuity bounded by purpose, privacy, and the authority appropriate to School, Home, or Games.",
+    copy: "Evidence and feedback can carry forward so the next session starts with relevant context. Flowst keeps this continuity bounded by purpose, privacy, and the authority appropriate to School, Home, or Canvas.",
     points: ["Use only the context the next experience needs", "Keep academic evidence private", "Preserve human authority for consequential choices"],
   },
 ] satisfies readonly ProductEditorialChapter[];

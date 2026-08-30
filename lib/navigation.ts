@@ -11,20 +11,29 @@ export interface NavigationGroup {
 
 export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
   {
-    label: "Product",
+    label: "Use Cases",
     items: [
       { label: "Flowst School", href: "/school", description: "Teacher-governed adaptive classroom experiences." },
       { label: "Flowst Home", href: "/home-learning", description: "Personal learning that continues with you." },
-      { label: "Flowst Games", href: "/games", description: "Shared learning activities made to feel fun." },
+      { label: "Flowst Canvas", href: "/games", description: "Artistic expression and visual learning with Neo." },
     ],
   },
   {
     label: "Explore",
     items: [
-      { label: "Agents", href: "/agents", description: "Meet Miro, Kyla, Amira, Neo, and Kai." },
       { label: "How Flowst adapts", href: "/how-flowst-adapts", description: "See how evidence shapes the next experience." },
       { label: "Blog", href: "/blog", description: "Ideas about learning, teaching, and thoughtful AI." },
       { label: "Product Updates", href: "/updates", description: "Follow what is changing across Flowst." },
+    ],
+  },
+  {
+    label: "Intelligence",
+    items: [
+      { label: "Miro · Orchestrates", href: "/agents/miro", description: "Prepares focused learning paths and coordinates the agent team." },
+      { label: "Kyla · Clarifies", href: "/agents/kyla", description: "Makes difficult concepts clearer and surfaces misconceptions." },
+      { label: "Amira · Teaches", href: "/agents/amira", description: "Guides learning through voice, text, questions, and hints." },
+      { label: "Neo · Visualizes", href: "/agents/neo", description: "Turns abstract ideas into visual and interactive experiences." },
+      { label: "Kai · Interprets", href: "/agents/kai", description: "Finds learning evidence and helps make progress visible." },
     ],
   },
   {

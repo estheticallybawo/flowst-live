@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { FAQ_CATEGORIES } from "../lib/faq.ts";
 test("FAQ covers every agreed category", () => {
-  assert.deepEqual(FAQ_CATEGORIES.map((category)=>category.title),["Getting Started","School","Home","Games","Agents and Adaptation","Privacy and Data","Demo Access"]);
+  assert.deepEqual(FAQ_CATEGORIES.map((category)=>category.title),["Getting Started","School","Home","Canvas","Agents and Adaptation","Privacy and Data","Demo Access"]);
 });
 test("FAQ states teacher, privacy, adaptation, and demo boundaries", () => {
   const copy=JSON.stringify(FAQ_CATEGORIES);

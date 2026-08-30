@@ -3,56 +3,56 @@ import { SiteShell } from "@/components/marketing/SiteShell";
 import { ProductEditorialLayout, type ProductEditorialChapter } from "@/components/marketing/ProductEditorial";
 import { ClosingStatement } from "@/components/marketing/Primitives";
 
-export const metadata: Metadata = { title: "Flowst Games | Shared learning made fun", description: "Turn learning into a fun activity that can become a shared experience." };
+export const metadata: Metadata = { title: "Flowst Canvas | Artistic expression with Neo", description: "Explore ideas through drawing, diagrams, visual storytelling, and artistic expression with Neo." };
 
 const chapters = [
   {
-    id: "games-context",
-    eyebrow: "Learning in public spaces",
-    title: "A shared activity, not another assignment.",
-    copy: "Flowst Games is designed for the moments when a table, room, classroom, or venue wants something playful that still exercises real thinking.",
-    points: ["Fast QR entry", "Challenges for different ages and contexts", "Solo, group, and venue formats"],
+    id: "canvas-expression",
+    eyebrow: "A space for expression",
+    title: "Show what an idea looks and feels like.",
+    copy: "Flowst Canvas gives learners room to draw, arrange, annotate, imagine, and express their understanding with Neo as a visual creative guide.",
+    points: ["Draw and annotate ideas", "Turn concepts into visual stories", "Express understanding beyond words"],
   },
   {
-    id: "games-experience",
-    eyebrow: "The experience",
-    title: "Simple to enter. Rich enough to replay.",
-    copy: "The format gets out of the way quickly, then gives players meaningful reasons to think and collaborate.",
+    id: "canvas-experience",
+    eyebrow: "Creating with Neo",
+    title: "Start with curiosity. Make understanding visible.",
+    copy: "Neo helps transform an objective or open-ended idea into a visual experience without taking creative ownership away from the learner.",
     steps: [
-      { title: "Play anywhere", copy: "Bring a challenge into homes, restaurants, schools, events, and community spaces." },
-      { title: "Join in seconds", copy: "Scan a QR code, choose an alias, and enter without a complicated setup." },
-      { title: "Choose a challenge", copy: "Play with memory, logic, language, mathematics, strategy, or pattern recognition." },
-      { title: "Play your way", copy: "Use individual, team, table, venue, or public-screen formats." },
-      { title: "Compete visibly", copy: "Take part in local, venue, seasonal, or global leaderboards." },
+      { title: "Bring an idea", copy: "Begin with a lesson, question, feeling, story, or concept worth exploring." },
+      { title: "Choose a form", copy: "Work through drawing, diagrams, visual comparison, spatial composition, or storytelling." },
+      { title: "Create with Neo", copy: "Use prompts, references, and interactive guidance to develop the idea in your own direction." },
+      { title: "Explain your choices", copy: "Reflect on what the visual communicates and how it connects to the original idea." },
+      { title: "Keep building", copy: "Revise, extend, or carry the creation into another learning experience." },
     ],
   },
   {
-    id: "games-privacy",
-    eyebrow: "Public play, private learning",
-    title: "A leaderboard never needs a learner's academic record.",
-    copy: "Only aliases, game scores, earned badges, and rankings a player chooses can become public. School and Home evidence stay separate.",
-    points: ["Use a public alias", "Share only selected game results", "Keep academic records outside the public game"],
+    id: "canvas-boundaries",
+    eyebrow: "Creative agency and privacy",
+    title: "The learner remains the creator.",
+    copy: "Neo supports exploration without claiming authorship or turning creative work into a public performance. Canvas creations remain private by default and are shared only through intentional, consent-aware experiences.",
+    points: ["Learner-led creative choices", "Private by default", "Purposeful and consent-aware sharing"],
   },
 ] satisfies readonly ProductEditorialChapter[];
 
-export default function GamesPage() {
+export default function CanvasPage() {
   return (
     <SiteShell>
       <ProductEditorialLayout
         product="games"
-        productName="Flowst Games"
-        title="Turn learning into"
-        accent="shared fun."
-        intro="Quick-to-join challenges that make thinking something people can enjoy together."
+        productName="Flowst Canvas"
+        title="Turn ideas into"
+        accent="artistic expression."
+        intro="A visual learning space where learners draw, imagine, explain, and create with Neo."
         image="/assets/products/flowst-games.png"
-        imageAlt="Teams solving a shared learning challenge together in a warm community venue"
-        imageLabel="Thinking becomes social"
-        railEyebrow="Inside Games"
-        railTitle="Public energy. Private boundaries."
+        imageAlt="Learners exploring an idea through visual expression with Neo"
+        imageLabel="Ideas become visible"
+        railEyebrow="Inside Canvas"
+        railTitle="Creative freedom. Learning purpose."
         chapters={chapters}
       />
 
-      <ClosingStatement title="Bring Flowst Games to your community." copy="Venues, schools, event organizers, and community partners can tell us where shared learning play could belong." source="useflowst.com/games-closing" secondaryHref="/support/contact?reason=games-partnership" secondaryLabel="Discuss a Games partnership" />
+      <ClosingStatement title="Create with Flowst Canvas." copy="Educators, families, artists, and community partners can help us shape meaningful spaces for visual learning and expression." source="useflowst.com/canvas-closing" secondaryHref="/support/contact?reason=partnership" secondaryLabel="Discuss a Canvas partnership" />
     </SiteShell>
   );
 }

@@ -5,9 +5,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#f4f8fd">
-    <title>Flowst , Investor Pitch</title>
+    <title>Pebbles presents Flowst | Investor Pitch</title>
     <meta name="description"
-        content="Flowst is an AI-powered learning-support layer for anywhere learning is being done.">
+        content="Pebbles presents Flowst, its first intelligent learning product and the current focus of the Pebbles mission.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -189,6 +189,13 @@
             font: 600 24px/1 var(--display)
         }
 
+        .brand small {
+            color: var(--blue);
+            font: 500 15px/1 var(--display);
+            letter-spacing: .06em;
+            text-transform: uppercase
+        }
+
         .brand img {
             width: 44px;
             height: 44px;
@@ -214,21 +221,23 @@
 
         .cover-copy {
             align-self: center;
+            width: 100%;
             max-width: 1640px;
-            margin-top: -14px
+            margin: -14px auto 0;
+            text-align: center
         }
 
         .cover h1 {
             max-width: 1580px;
-            margin: 0;
-            font: 600 91px/1.03 var(--display);
+            margin: 0 auto;
+            font: 600 112px/1 var(--display);
             letter-spacing: -.055em;
             text-wrap: balance
         }
 
         .definition {
             max-width: 1430px;
-            margin: 36px 0 0;
+            margin: 36px auto 0;
             font-size: 32px;
             line-height: 1.43
         }
@@ -266,6 +275,55 @@
             background: var(--blue)
         }
 
+        .problem-only {
+            display: grid;
+            place-content: center;
+            padding: 120px 170px;
+            background: #fffaf0
+        }
+
+        .problem-only:after {
+            display: none
+        }
+
+        .problem-only .head {
+            position: absolute;
+            top: 82px;
+            left: 104px;
+            right: 104px
+        }
+
+        .problem-evidence {
+            max-width: 920px;
+            margin: 32px auto 0;
+            color: var(--muted);
+            text-align: center;
+            font-size: 24px;
+            line-height: 1.45
+        }
+
+        .problem-source {
+            margin: 24px auto 0;
+            color: var(--soft);
+            text-align: center;
+            font-size: 15px
+        }
+
+        .problem-source a {
+            color: inherit;
+            text-underline-offset: 3px
+        }
+        .problem-accent {
+            color: var(--blue)
+        }
+        .problem-only .title {
+            max-width: 1450px;
+            margin: 0;
+            text-align: center;
+            font-size: 46px;
+            line-height: 1.12;
+            letter-spacing: -.045em
+        }
         .problem-layout {
             display: grid;
             grid-template-columns: .9fr 1.1fr;
@@ -2262,158 +2320,105 @@
         <div class="presentation" id="presentation">
             <section class="slide cover" id="slide-1" data-slide="1" aria-labelledby="t1">
                 <div class="head">
-                    <div class="brand"><img src="/assets/brand/flowst-mark-black.png" alt=""><span>Flowst</span></div>
+                    <div class="brand"><span>Pebbles</span><small>presents Flowst</small></div>
                     <span class="index">01</span>
                 </div>
                 <div class="cover-copy">
-                    <h1 id="t1">Every student deserves learning support that responds to them.</h1>
-                    <p class="definition"><strong>Flowst is an AI-powered learning support system.</strong>
-                        We're exploring how AI can be embedded into existing educational structures in ways that make humans better thinkers and learners over time.
-                </p>
+                    <h1 id="t1">Flowst</h1>
+                    <p class="definition">The intelligence layer for learning built around <strong>Pebbles'</strong> core thesis, learning should be synonymous with fun.</p>
                 </div>
-                <div class="footer"><span class="source">Flowst investor conversation deck ·
-                        2026</span><strong>01 / 13</strong></div>
+                <div class="footer"><span class="source">Pebbles presents Flowst · Investor conversation deck · 2026</span><strong>01 / 13</strong></div>
             </section>
-            <section class="slide warm" id="slide-2" data-slide="2" aria-labelledby="t2">
-                <div class="head"><span class="label">The learning gap</span><span class="index">02</span></div>
-                <h2 class="title" id="t2">Most classrooms cannot give every student timely, personal feedback.</h2>
-                <div class="problem-layout">
-                    <div class="problem-thesis"><strong>Access matters, but access alone does not help a teacher see
-                            where each student is struggling.</strong>
-                        <p>Flowst responds to how a student is learning now: their progress, pace, preferred format, and
-                            participation. It does not put them into a fixed category.</p>
-                    </div>
-                    <div class="problem-lines">
-                        <div class="problem-line"><b>01</b>
-                            <div><strong>One pathway can hide many different needs.</strong><span>Common pace,
-                                    interaction, and assessment leave misconceptions and confidence invisible.</span>
-                            </div>
-                        </div>
-                        <div class="problem-line"><b>02</b>
-                            <div><strong>Completion can conceal weak understanding.</strong><span>Cramming and scores
-                                    rarely reveal reasoning, explanation quality, or transfer.</span></div>
-                        </div>
-                        <div class="problem-line"><b>03</b>
-                            <div><strong>Useful human feedback is scarce.</strong><span>Individual guidance is valuable,
-                                    but difficult to provide consistently at scale.</span></div>
-                        </div>
-                        <div class="problem-line"><b>04</b>
-                            <div><strong>Learning context keeps breaking.</strong><span>Evidence fragments across
-                                    school, home, platforms, work, and application.</span></div>
-                        </div>
-                        <div class="problem-line"><b>05</b>
-                            <div><strong>Participation remains too narrow.</strong><span>Speaking first, or taking the
-                                    same route, should not be the price of being seen.</span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="footer"><span class="source">Flowst problem thesis; intended learning impact remains subject
-                        to pilot validation.</span><strong>02 / 13</strong></div>
+            <section class="slide warm problem-only" id="slide-2" data-slide="2" aria-labelledby="t2">
+                <div class="head"><span class="label">The Problem</span><span class="index">02</span></div><h2 class="title" id="t2">Traditional learning reaches students <span class="problem-accent">at scale</span>, but <span class="problem-accent">personalized feedback</span> rarely reaches every student when they need it.</h2><p class="problem-evidence">Forgetting is fastest soon after learning. When review and practice come too late, students can lose new knowledge before it has a chance to stick.</p><p class="problem-source">The forgetting curve · <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0120644" target="_blank" rel="noreferrer">Ebbinghaus replication, PLOS ONE</a></p>
             </section>
             <section class="slide dark" id="slide-3" data-slide="3" aria-labelledby="t3">
-                <div class="head"><span class="label">Why now</span><span class="index">03</span></div>
-                <h2 class="title" id="t3">AI can give teachers a clearer view of how each student is learning.</h2>
+                <div class="head"><span class="label">Meet Flowst</span><span class="index">03</span></div>
+                <h2 class="title" id="t3">Flowst responds to what each student understands and needs next.</h2>
                 <div class="timing-layout">
                     <div class="timing-side">
-                        <div><small>The new tension</small><strong>Producing an answer is becoming easier. Showing real
-                                understanding is not.</strong>
-                            <p>Learning tools should help teachers see recall, reasoning, revision, explanation, and
-                                application. Generating more content is not enough.</p>
+                        <div><small>What Flowst does</small><strong>It turns a learning objective into support that changes with the student.</strong>
+                            <p>Flowst works from trusted material. It pays attention to how a student recalls, explains, revises, and applies an idea, then changes what happens next.</p>
                         </div>
-                        <div class="evidence-chain">
-                            <span>Recall</span><span>Reason</span><span>Explain</span><span>Revise</span><span>Apply</span>
-                        </div>
+                        <div class="evidence-chain"><span>Recall</span><span>Reason</span><span>Explain</span><span>Revise</span><span>Apply</span></div>
                     </div>
                     <div class="timing-side">
-                        <div><small>Why start in Nigeria</small><strong>Nigerian schools give Flowst a practical place
-                                to prove the model.</strong>
-                            <p>Curriculum reform, institutional digitization, teacher capacity, and AI adoption are
-                                advancing at different speeds. Flowst must work within those realities before it expands.</p>
+                        <div><small>Why it is different</small><strong>Five specialist agents work as one learning-support system.</strong>
+                            <p>Each agent has a clear job, from preparing the learning path to teaching by voice or helping a student think visually. Teachers still set the objectives and decide what happens next.</p>
                         </div>
-                        <p class="cultural">Cultural context: the “Olodo uprising” reflects a public debate about
-                            attention, education, and definitions of success and growing concerns of cognitive decline.</p>
+                        <p class="cultural">Flowst responds to the student&apos;s current work, pace, preferences, and needs. It does not assign a fixed learning-style label.</p>
                     </div>
                 </div>
-                <div class="footer"><span class="source">Sources: <a
-                            href="https://www.unesco.org/sdg4education2030/en/knowledge-hub/naija-teacher-ai-ai-powered-system-transforming-teacher-capacity-scale">UNESCO
-                            Nigeria teacher-AI initiative</a> · <a
-                            href="https://blogs.worldbank.org/en/developmenttalk/addressing-the-learning-crisis-with-generative-ai--lessons-from-">World
-                            Bank Edo AI pilot</a> · <a
-                            href="https://guardian.ng/life/explainar-what-is-the-olodo-uprising/">Guardian cultural
-                            overview</a>.</span><strong>03 / 13</strong></div>
+                <div class="footer"><span class="source">Flowst product thesis and current implementation direction; learning outcomes remain subject to validation.</span><strong>03 / 13</strong></div>
             </section>
             <section class="slide" id="slide-4" data-slide="4" aria-labelledby="t4">
-                <div class="head"><span class="label">The solution / Key differentiator</span><span class="index">04</span></div>
-                <h2 class="title compact" id="t4">Five specialist agents turn learning activity into evidence teachers can act on.</h2>
+                <div class="head"><span class="label">The intelligent layer</span><span class="index">04</span></div>
+                <h2 class="title compact" id="t4">Five specialist agents work together around each student and teacher.</h2>
                 <div class="solution-system">
                     <section class="solution-loop" aria-label="Flowst learning loop">
-                        <span>The governed learning loop</span>
-                        <h3>Different roles. One coordinated path forward.</h3>
-                        <p>Flowst does not rely on one general-purpose assistant. It coordinates bounded specialist roles around an educator’s objective and the learner’s response.</p>
+                        <span>How Flowst delivers its promise</span>
+                        <h3>Students get useful support. Teachers get evidence they can use.</h3>
+                        <p>The teacher sets the objective. Flowst chooses the right agent for the moment and responds to the student&apos;s work. The teacher stays in control.</p>
                         <div class="solution-steps">
-                            <article><b>01</b><strong>Set direction</strong><p>An educator defines the objective and retains authority.</p></article>
-                            <article><b>02</b><strong>Coordinate</strong><p>Flowst selects the specialist best suited to the moment.</p></article>
-                            <article><b>03</b><strong>Participate</strong><p>The learner explains, builds, visualizes, or practises.</p></article>
-                            <article><b>04</b><strong>Return evidence</strong><p>Feedback and learning signals guide the next human action.</p></article>
+                            <article><b>01</b><strong>Set direction</strong><p>A teacher defines the objective, trusted material, and boundaries.</p></article>
+                            <article><b>02</b><strong>Choose support</strong><p>Flowst brings in the agent best suited to the student&apos;s current need.</p></article>
+                            <article><b>03</b><strong>Take part</strong><p>The student explains, creates, visualizes, or practises in the format that fits the moment.</p></article>
+                            <article><b>04</b><strong>Show progress</strong><p>The student gets a useful next step, and the teacher gets evidence they can act on.</p></article>
                         </div>
                     </section>
                     <section class="agent-differentiator" aria-label="Flowst specialist agents and their roles">
                         <span>Why Flowst is different</span>
                         <div class="agent-differentiator__head">
-                            <h3>A recognizable team with clearly bounded jobs.</h3>
-                            <p>The agents share context, but each contributes a distinct learning function.</p>
+                            <h3>A familiar team. Each agent has a clear job.</h3>
+                            <p>The agents share context so the student does not have to start over each time.</p>
                         </div>
                         <div class="solution-agents">
-                            <article class="solution-agent"><img src="/assets/mascots/miro/avatar.png" alt="Miro mascot"><div><strong>Miro · <span>Prepares</span></strong><p>Prepares the path, saves learning experiences, guides learning path, Provides context handoff</p></div></article>
-                            <article class="solution-agent"><img src="/assets/mascots/kyla/kyla-avatar.png" alt="Kyla mascot"><div><strong>Kyla · <span>Clarifies</span></strong><p>Builds clarity through text-based interaction using socratic-style questioning</p></div></article>
-                            <article class="solution-agent"><img src="/assets/mascots/amira/avatar.png" alt="Amira mascot"><div><strong>Amira · <span>Teaches</span></strong><p>Teaches through voice conversation for Active recall and vocal reinforcements</p></div></article>
-                            <article class="solution-agent"><img src="/assets/mascots/neo/avatar.png" alt="Neo mascot"><div><strong>Neo · <span>Visualizes</span><small>Coming soon</small></strong><p>Helps explore visual creativity on a digital canvas</p></div></article>
-                            <article class="solution-agent"><img src="/assets/mascots/kai/avatar.png" alt="Kai mascot"><div><strong>Kai · <span>Interprets</span></strong><p>Assesses learning interaction, finds gaps and suggests improvement approach</p></div></article>
+                            <article class="solution-agent"><img src="/assets/mascots/miro/avatar.png" alt="Miro mascot"><div><strong>Miro · <span>Prepares</span></strong><p>Prepares the learning path, carries context between sessions, and brings in the right agent.</p></div></article>
+                            <article class="solution-agent"><img src="/assets/mascots/kyla/kyla-avatar.png" alt="Kyla mascot"><div><strong>Kyla · <span>Clarifies</span></strong><p>Clarifies difficult concepts through questions, examples, and plain language.</p></div></article>
+                            <article class="solution-agent"><img src="/assets/mascots/amira/avatar.png" alt="Amira mascot"><div><strong>Amira · <span>Teaches</span></strong><p>Uses voice conversation to help students recall ideas and explain them aloud.</p></div></article>
+                            <article class="solution-agent"><img src="/assets/mascots/neo/avatar.png" alt="Neo mascot"><div><strong>Neo · <span>Visualizes</span><small>Coming soon</small></strong><p>Helps students explore ideas through visual creativity on a digital canvas.</p></div></article>
+                            <article class="solution-agent"><img src="/assets/mascots/kai/avatar.png" alt="Kai mascot"><div><strong>Kai · <span>Interprets</span></strong><p>Reads the learning evidence, finds gaps, and suggests what to try next.</p></div></article>
                         </div>
                     </section>
                 </div>
-                <div class="footer"><span class="source">Differentiator: bounded specialist roles coordinated inside one teacher-governed learning loop.</span><strong>04 / 13</strong></div>
+                <div class="footer"><span class="source">Five bounded roles work inside a learning loop governed by the teacher.</span><strong>04 / 13</strong></div>
             </section>            <section class="slide blue" id="slide-5" data-slide="5" aria-labelledby="t5">
-                <div class="head"><span class="label">Products / Moonshot Franchises</span><span class="index">05</span></div>
-                <h2 class="title compact" id="t5">One learning intelligence layer. Eight ways Flowst can evolve.</h2>
+                <div class="head"><span class="label">The Pebbles portfolio</span><span class="index">05</span></div>
+                <h2 class="title compact" id="t5">Pebbles is built for every place the next generation learns.</h2>
                 <div class="franchise-map">
                     <article class="franchise-now">
-                        <div class="franchise-meta"><span>01 · Current focus</span><b>Now</b></div>
-                        <h3>Flowst School + Home</h3>
-                        <p>AI-assisted classroom learning connected to guided practice at home.</p>
-                        <strong class="franchise-now__bridge">School remains the first market; guided practice at home completes the learning loop.</strong>
+                        <div class="franchise-meta"><span>First active product</span><b>Now</b></div>
+                        <h3>Flowst</h3>
+                        <p>Flowst is Pebbles&apos; first product. It brings responsive, teacher-governed support into school, home, and shared learning.</p>
+                        <strong class="franchise-now__bridge">Our mission is simple: make learning fun while it happens and memorable long after.</strong>
                     </article>
-                    <section class="moonshot-index" aria-label="Future Flowst moonshot franchises">
-                        <span>Future moonshots</span>
+                    <section class="moonshot-index" aria-label="Long-term Pebbles portfolio directions">
+                        <span>Long-term portfolio directions. These products are not in development yet.</span>
                         <div class="moonshot-grid">
-                            <article><span>02</span><h3>Flowst Games</h3><p>Social cognitive games, competitions, leaderboards, and collaborative learning experiences.</p></article>
-                            <article><span>03</span><h3>Flowst Media</h3><p>Films, animated learning content, story-driven educational media, and explainable content experiences powered by the same agent system.</p></article>
-                            <article><span>04</span><h3>Flowst Spatial</h3><p>AR/VR, immersive simulations, and embodied learning environments where the agents guide practice and exploration.</p></article>
-                            <article><span>05</span><h3>Flowst Integrations</h3><p>Flowst embedded into existing LMSs, online courses, and education platforms as an intelligence layer.</p></article>
-                            <article><span>06</span><h3>Flowst Places</h3><p>Phygital learning in cafés, libraries, schools, and community spaces with shared screens, events, and collaborative experiences.</p></article>
-                            <article><span>07</span><h3>Flowst Prisms</h3><p>Physical learning companions that bring Flowst’s agents into everyday environments.</p></article>
-                            <article><span>08</span><h3>Flowst Life</h3><p>A lifelong learning companion for professional development, reskilling, independent study, and expertise growth over time.</p></article>
+                            <article><span>01</span><h3>Pedagogy</h3><p>Learning methods that help students take part, stay curious, reflect, and put ideas into practice.</p></article>
+                            <article><span>02</span><h3>Experiences</h3><p>Toys, kits, games, experiments, events, and outdoor activities that make ideas physical and social.</p></article>
+                            <article><span>03</span><h3>Media</h3><p>Stories, animation, characters, music, and educational entertainment that make ideas easier to remember.</p></article>
+                            <article><span>04</span><h3>Digital</h3><p>Flowst comes first. Other adaptive tools, simulations, and interactive products may follow.</p></article>
                         </div>
                     </section>
                 </div>
-                <div class="footer"><span class="source">Current focus and long-term franchise vision: Flowst management roadmap.</span><strong>05 / 13</strong></div>
-            </section>
-            <section class="slide" id="slide-6" data-slide="6" aria-labelledby="t6">
+                <div class="footer"><span class="source">Pebbles Everywhere means meeting learners in classrooms, homes, communities, and outdoor spaces.</span><strong>05 / 13</strong></div>
+            </section><section class="slide" id="slide-6" data-slide="6" aria-labelledby="t6">
                 <div class="head"><span class="label">Market opportunity</span><span class="index">06</span></div>
-                <h2 class="title compact" id="t6">Schools are our first market.</h2>
+                <h2 class="title compact" id="t6">We are starting with schools.</h2>
                 <div class="market-opportunity">
-                    <article><small>Global TAM</small><strong>$1T+</strong><p>EdTech and lifelong learning across institutions, independent study, work, and play.</p></article>
-                    <article><small>Serviceable SAM</small><strong>$210B</strong><p>AI-enhanced secondary, tertiary, workforce, and online learning.</p></article>
-                    <article class="beachhead"><small>First market: Nigerian schools</small><strong>$12.6M</strong><p>School partnerships give Flowst a focused way to reach learners, support teachers, and measure results.</p></article>
+                    <article><small>Global TAM</small><strong>$1T+</strong><p>Education technology and lifelong learning across institutions, independent study, work, and play.</p></article>
+                    <article><small>Serviceable SAM</small><strong>$210B</strong><p>AI-supported learning in secondary schools, higher education, workplaces, and online.</p></article>
+                    <article class="beachhead"><small>First market: Nigerian schools</small><strong>$12.6M</strong><p>School partnerships give Flowst a focused way to reach students and test whether it helps.</p></article>
                 </div>
                 <div class="market-formula"><span>Initial beachhead calculation</span><strong>(1,000 × $399 × 12) + (50,000 seats × $13 × 12)</strong><b>≈ $12.6M combined ARR</b></div>
-                <div class="footer"><span class="source">All market figures are directional Flowst internal estimates; category boundaries and exchange rates require external validation.</span><strong>06 / 13</strong></div>
+                <div class="footer"><span class="source">These are directional internal estimates. Category boundaries and exchange rates still need external validation.</span><strong>06 / 13</strong></div>
             </section>
             <section class="slide warm" id="slide-7" data-slide="7" aria-labelledby="t7">
                 <div class="head"><span class="label">Financial case + contribution margin</span><span class="index">07</span></div>
-                <h2 class="title compact" id="t7">School partnerships create a direct path to recurring revenue.</h2>
+                <h2 class="title compact" id="t7">School subscriptions give Flowst a path to recurring revenue.</h2>
                 <div class="financial-case">
-                    <div class="margin-dominant"><small>Target learner contribution margin</small><strong>73.1%</strong><p>($13 ARPU − $3.50 technical COGS) ÷ $13</p><span>Target economics, not historical performance.</span></div>
+                    <div class="margin-dominant"><small>Target learner contribution margin</small><strong>73.1%</strong><p>($13 ARPU − $3.50 technical COGS) ÷ $13</p><span>This is a target, not historical performance.</span></div>
                     <div class="forecast-table" role="table" aria-label="Three-year management forecast">
                         <div class="forecast-row forecast-head" role="row"><span>Management case</span><span>Year 1</span><span>Year 2</span><span>Year 3</span></div>
                         <div class="forecast-row" role="row"><strong>Institutional partners</strong><span>600</span><span>1,200</span><span>2,500</span></div>
@@ -2423,26 +2428,26 @@
                         <div class="forecast-row total" role="row"><strong>Combined ARR</strong><b>$7.55M</b><b>$15.11M</b><b>$31.47M</b></div>
                     </div>
                 </div>
-                <p class="assumption-note">This forecast assumes that each school or institutional partner pays a $399 monthly base plan and supports an average of 50 paid learner seats at $13 per month. The seat count is the total number of paid learners, not a second learner group. The 90-day pilot will help test pricing, adoption, retention, and costs.</p>
+                <p class="assumption-note">The forecast assumes a $399 monthly base plan for each school or institution, plus an average of 50 paid learner seats at $13 per month. Those 50 seats are the full learner count, not an additional group. The figures show gross subscription revenue and exclude partner membership fees. The planned 5% commission would apply only to school subscription revenue attributed to a partner, never to learner subscriptions. Pricing, adoption, retention, and costs still need validation.</p>
                 <div class="footer"><span class="source">Three-year management case and contribution-margin target: Flowst internal forecast.</span><strong>07 / 13</strong></div>
             </section>
             <section class="slide dark" id="slide-8" data-slide="8" aria-labelledby="t8">
                 <div class="head"><span class="label">Technology</span><span class="index">08</span></div>
-                <h2 class="title compact" id="t8">A provider-flexible learning architecture built for evidence, safety, and scale.</h2>
+                <h2 class="title compact" id="t8">Flowst can change AI providers without changing the learning experience.</h2>
                 <div class="tech-layout">
                     <div class="tech-stack" aria-label="Flowst product architecture">
-                        <div class="tech-step"><b>01</b><strong>Responsive PWA</strong><p>One accessible experience across classroom screens, learner devices, and partner platforms.</p></div>
-                        <div class="tech-step"><b>02</b><strong>Agent orchestration</strong><p>A coordination layer routes context, specialist roles, tools, and model calls without locking Flowst to one provider.</p></div>
-                        <div class="tech-step"><b>03</b><strong>Multimodal intelligence</strong><p>Text, voice, image, and activity inputs support richer explanations and participation.</p></div>
-                        <div class="tech-step"><b>04</b><strong>Curriculum-grounded retrieval</strong><p>Approved materials and objectives ground responses before they reach a learner or teacher.</p></div>
-                        <div class="tech-step"><b>05</b><strong>Evidence + feedback layer</strong><p>Learning signals become personalized feedback, progress context, and useful educator insight.</p></div>
-                        <div class="tech-step"><b>06</b><strong>Security + observability</strong><p>Encryption, access controls, audit logs, safeguarding, and model evaluation protect quality and learner data.</p></div>
+                        <div class="tech-step"><b>01</b><strong>Responsive PWA</strong><p>The same accessible experience works on classroom screens, student devices, and partner platforms.</p></div>
+                        <div class="tech-step"><b>02</b><strong>Agent orchestration</strong><p>The coordination layer passes context to the right agent, tool, and model without tying Flowst to one provider.</p></div>
+                        <div class="tech-step"><b>03</b><strong>Multimodal intelligence</strong><p>Students can work through text, voice, images, and activities.</p></div>
+                        <div class="tech-step"><b>04</b><strong>Curriculum-grounded retrieval</strong><p>Responses are grounded in approved materials and learning objectives before students or teachers see them.</p></div>
+                        <div class="tech-step"><b>05</b><strong>Evidence + feedback layer</strong><p>Student work becomes personalized feedback and useful context for the teacher.</p></div>
+                        <div class="tech-step"><b>06</b><strong>Security + observability</strong><p>Encryption, access controls, audit logs, safeguarding, and model evaluation help protect learner data and response quality.</p></div>
                     </div>
                     <aside class="tech-system">
                         <div>
                             <small>Cloud-native foundation</small>
-                            <h3>Built to switch, measure, and scale.</h3>
-                            <p>Infrastructure and model providers remain modular, while Flowst keeps the learning workflow, evidence layer, and governance consistent.</p>
+                            <h3>Built to measure performance and switch providers when needed.</h3>
+                            <p>Providers can change while Flowst keeps the learning workflow, evidence, and governance consistent.</p>
                             <div class="tech-foundation">
                                 <article class="tech-capability"><small>Application cloud</small><strong>AWS backend infrastructure</strong><p>Scalable services for APIs, storage, deployment, monitoring, and school integrations.</p></article>
                                 <article class="tech-capability"><small>Data layer</small><strong>AWS-managed database</strong><p>TLS in transit; AWS KMS at rest; encrypted backups, field-level encryption, and least-privilege access.</p></article>
@@ -2457,53 +2462,52 @@
                 <div class="footer"><span class="source">Architecture and current implementation direction: Flowst internal product documentation.</span><strong>08 / 13</strong></div>
             </section>            <section class="slide" id="slide-9" data-slide="9" aria-labelledby="t9">
                 <div class="head"><span class="label">Risks + response</span><span class="index">09</span></div>
-                <h2 class="title compact" id="t9">The 90-day school pilot is designed to test the biggest assumptions early.</h2>
+                <h2 class="title compact" id="t9">The 90-day school pilot will test the assumptions that matter most.</h2>
                 <div class="risk-pairs">
-                    <div class="risk-pair risk-head"><span>Exposure</span><span>Mitigation approach</span></div>
-                    <div class="risk-pair"><div><b>01</b><strong>Pedagogy proof</strong><p>The method may not reduce cognitive stress.</p></div><div><p>Run a 90-day classroom pilot and gather evidence from students and teachers.</p></div></div>
-                    <div class="risk-pair"><div><b>02</b><strong>Adoption</strong><p>Student interest may not convert into institutional demand.</p></div><div><p>Build teacher champions and a B2C curiosity campaign before broader institutional sales.</p></div></div>
-                    <div class="risk-pair"><div><b>03</b><strong>AI reliability + cost</strong><p>Latency, output quality, and provider economics can vary.</p></div><div><p>Use provider-flexible routing, fallbacks, telemetry, and usage controls.</p></div></div>
-                    <div class="risk-pair"><div><b>04</b><strong>Safeguarding + privacy</strong><p>Learner records and AI interaction require firm boundaries.</p></div><div><p>Apply consent, data minimization, bounded records, and educator authority.</p></div></div>
-                    <div class="risk-pair"><div><b>05</b><strong>Infrastructure + execution</strong><p>Hardware needs and founder concentration can constrain delivery.</p></div><div><p>Use existing screens first; fund hardware after validated demand; add focused hires and operating partners through stage gates.</p></div></div>
+                    <div class="risk-pair risk-head"><span>Risk</span><span>What we will do</span></div>
+                    <div class="risk-pair"><div><b>01</b><strong>Pedagogy proof</strong><p>The learning method may not reduce cognitive stress.</p></div><div><p>Run a 90-day classroom pilot and gather evidence from students and teachers.</p></div></div>
+                    <div class="risk-pair"><div><b>02</b><strong>Adoption</strong><p>Students may show interest without schools deciding to buy.</p></div><div><p>Build teacher champions and a B2C curiosity campaign before broader institutional sales.</p></div></div>
+                    <div class="risk-pair"><div><b>03</b><strong>AI reliability + cost</strong><p>Response time, quality, and provider costs can vary.</p></div><div><p>Use provider-flexible routing, fallbacks, telemetry, and usage controls.</p></div></div>
+                    <div class="risk-pair"><div><b>04</b><strong>Safeguarding + privacy</strong><p>Learner records and AI conversations need firm boundaries.</p></div><div><p>Apply consent, data minimization, bounded records, and educator authority.</p></div></div>
+                    <div class="risk-pair"><div><b>05</b><strong>Infrastructure + execution</strong><p>Hardware needs and a founder-led team can limit delivery.</p></div><div><p>Use existing screens first. Fund hardware only after demand is proven, then add focused hires and operating partners in stages.</p></div></div>
                 </div>
-                <div class="footer"><span class="source">Risk register and mitigation approach: Flowst management assessment.</span><strong>09 / 13</strong></div>
+                <div class="footer"><span class="source">Risk register and mitigation approach: Flowst management assessment. Pilot outreach is pending; outcomes remain unproven.</span><strong>09 / 13</strong></div>
             </section>
             <section class="slide dark" id="slide-10" data-slide="10" aria-labelledby="t10">
                 <div class="head"><span class="label">Go-to-market</span><span class="index">10</span></div>
-                <h2 class="title compact" id="t10">Start in one school, prove the learning value, then expand.</h2>
+                <h2 class="title compact" id="t10">A trained local partner network can bring Flowst into schools.</h2>
                 <div class="gtm-stages">
-                    <article><b>Phase 1</b><strong>90-day school pilot</strong><p>September target, pending outreach: one classroom, one teacher, 90 days, using existing screens.</p><small>Test learning impact and teacher usefulness.</small></article>
-                    <article><b>Phase 2</b><strong>B2C curiosity campaign</strong><p>A student competition built around creating, documenting, and explaining what they make.</p><small>Turn participation into visible demand.</small></article>
-                    <article><b>Phase 3</b><strong>B2B classroom integration</strong><p>Use pilot evidence and student demand to support the $399/month institutional entry plan.</p><small>Hardware support remains funding-conditional.</small></article>
-                    <article><b>Phases 4 and 5</b><strong>Winners, partners + expansion</strong><p>Announce winners, formalize additional partnerships, and expand into more classrooms and states.</p><small>Scale only after the evidence earns it.</small></article>
+                    <article><b>Stage 1</b><strong>Recruit + verify</strong><p>Invite qualified graduates, verify who they are, and assess how well they can use AI in practice.</p><small>Partners would work independently. They would not be Pebbles employees or school representatives.</small></article>
+                    <article><b>Stage 2</b><strong>Train + certify</strong><p>Train partners to use Flowst, work with schools, handle AI responsibly, and follow privacy and safeguarding rules.</p><small>The planned operating model is not yet active.</small></article>
+                    <article><b>Stage 3</b><strong>Introduce schools</strong><p>Partners register qualified leads and show Flowst to the people authorized to make decisions for a school.</p><small>Pebbles keeps control of pricing, contracts, billing, onboarding, and product commitments.</small></article>
+                    <article><b>Stage 4</b><strong>Earn through adoption</strong><p>The proposed membership is $39 per month after the first month free. The proposed commission is 5% of collected school subscription revenue attributed to the partner.</p><small>Partners would not earn commission for recruitment or learner subscriptions.</small></article>
                 </div>
-                <div class="gtm-callout"><span>What the pilot must prove</span><strong>Does Flowst improve student participation, recall, explanation quality, teacher usefulness, and personalized feedback?</strong></div>
-                <div class="footer"><span class="source">GTM sequence is a management plan. September pilot outreach is pending; outcomes remain unproven.</span><strong>10 / 13</strong></div>
-            </section>
-            <section class="slide warm" id="slide-11" data-slide="11" aria-labelledby="t11">
+                <div class="gtm-callout"><span>Privacy boundary</span><strong>Partners will never see private learner conversations, assessment evidence, educator feedback, or student records.</strong></div>
+                <div class="footer"><span class="source">Pebbles Education Partner Network operating model; commercial and legal rules remain subject to validation before launch.</span><strong>10 / 13</strong></div>
+            </section><section class="slide warm" id="slide-11" data-slide="11" aria-labelledby="t11">
                 <div class="head"><span class="label">Founder</span><span class="index">11</span></div>
                 <div class="founder-slide">
-                    <figure class="founder-portrait"><img src="/assets/esther.jpg" alt="Esther Bawo Tsotso, founder and CTO of Flowst"></figure>
-                    <div class="founder-story"><small>Founder & CTO</small><h2 id="t11">Esther Bawo Tsotso</h2><p class="founder-role">Design-focused software engineer · Former teacher</p><p>Esther combines direct classroom understanding with hands-on ownership of Flowst’s product direction and technical execution.</p><div class="founder-lines"><span>Classroom insight → learning experience design</span><span>Product direction → agent orchestration</span><span>Technical execution → multimodal integration + deployment</span></div><strong class="founder-thesis">I'm building the product I once needed as a teacher using my love for design, cartoons, human-centered intelligent systems and a deep desire to make social impact that transcends time</strong></div>
+                    <figure class="founder-portrait"><img src="/assets/esther.jpg" alt="Esther Bawo Tsotso, founder of Pebbles and creator of Flowst"></figure>
+                    <div class="founder-story"><small>Founder of Pebbles · Creator of Flowst</small><h2 id="t11">Esther Bawo Tsotso</h2><p class="founder-role">Design-focused software engineer · Former teacher</p><p>Esther is a former teacher and a design-focused software engineer. She is building Pebbles through its first product, Flowst.</p><div class="founder-lines"><span>Classroom insight → learning experience design</span><span>Product direction → agent orchestration</span><span>Technical execution → multimodal integration + deployment</span></div><strong class="founder-thesis">I&apos;m building the product I once needed as a teacher. It brings together my love for design and cartoons, my interest in human-centered intelligent systems, and my desire to create social impact that lasts.</strong></div>
                 </div>
-                <div class="footer"><span class="source">Founder profile: Flowst company information.</span><strong>11 / 13</strong></div>
+                <div class="footer"><span class="source">Founder profile: Pebbles and Flowst company information.</span><strong>11 / 13</strong></div>
             </section>
             <section class="slide dark" id="slide-12" data-slide="12" aria-labelledby="t12">
-                <div class="head"><div class="brand"><img src="/assets/brand/flowst-mark-white.png" alt=""><span>Flowst</span></div><span class="index">12</span></div>
-                <h2 class="title compact" id="t12">Pilot Ask for school rollout.</h2>
+                <div class="head"><div class="brand"><span>Pebbles</span><small>presents Flowst</small></div><span class="index">12</span></div>
+                <h2 class="title compact" id="t12">Invest in Pebbles by helping us bring Flowst to schools.</h2>
                 <div class="ask-layout">
-                    <div class="ask-number"><span>Funding ask</span><strong>$170k</strong><p>One raise to prove the program, strengthen the product, and prepare Flowst for market.</p></div>
+                    <div class="ask-number"><span>Funding ask</span><strong>$170k</strong><p>This raise will help us bring Flowst to schools through local partners, improve the product, and gather evidence from its first real use.</p></div>
                     <div class="use-of-funds">
                         <span>Use of funds</span>
-                        <ul class="ask-uses"><li>Research and delivery of the full 90-day school pilot</li><li>AI inference, infrastructure, and architecture</li><li>Research, engineering, and design needs</li><li>Patent filings and IP protection</li><li>Brand storytelling and social media awareness</li><li>Go-to-market preparation</li><li>Facilitating partnerships for the pilot</li></ul>
+                        <ul class="ask-uses"><li>Flowst product iteration and responsible scale</li><li>AI inference, infrastructure, and architecture</li><li>Learning evidence, research, and evaluation</li><li>Patent filings, safeguarding, privacy, and IP protection</li><li>Clear Pebbles brand storytelling and awareness</li><li>Partner recruitment, training, and practical school resources</li><li>Partner-led school distribution and onboarding</li></ul>
                     </div>
                 </div>
-                <div class="footer"><span class="source">Fundraising ask: Flowst management proposal.</span><strong>12 / 13</strong></div>
+                <div class="footer"><span class="source">Fundraising ask: Pebbles management proposal; Flowst is the current use of funds.</span><strong>12 / 13</strong></div>
             </section>
             <section class="slide blue thank-you" id="slide-13" data-slide="13" aria-labelledby="t13">
-                <div class="head"><div class="brand"><img src="/assets/brand/flowst-mark-black.png" alt=""><span>Flowst</span></div><span class="index">13</span></div>
-                <div class="thank-you-copy"><h2 id="t13">Thank you.</h2><p>Let's help people become more capable.</p><div class="thank-actions"><a href="mailto:info@useflowst.com">info@useflowst.com</a><a href="https://cal.com/estherbawot" target="_blank" rel="noreferrer">Let's have a due diligence conversation <span>→</span></a></div></div>
-                <div class="footer"><span class="source">Flowst · Learning that adapts.</span><strong>13 / 13</strong></div>
+                <div class="head"><div class="brand"><span>Pebbles</span><small>presents Flowst</small></div><span class="index">13</span></div>
+                <div class="thank-you-copy"><h2 id="t13">Thank you.</h2><p>Let&apos;s make learning fun now and memorable for life.</p><div class="thank-actions"><a href="mailto:info@useflowst.com">info@useflowst.com</a><a href="https://cal.com/estherbawot" target="_blank" rel="noreferrer">Start a due diligence conversation <span>→</span></a></div></div>
+                <div class="footer"><span class="source">Pebbles presents Flowst · Learning that responds.</span><strong>13 / 13</strong></div>
             </section>
         </div>
     </main>

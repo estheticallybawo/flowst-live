@@ -16,6 +16,8 @@ test("partnership page addresses every intended partner group without unsupporte
   const source = readFileSync("app/partnerships/page.tsx", "utf8");
   for (const audience of ["Educators", "Community leaders & venue owners", "Investors & VCs", "Engineers & builders", "Institutions & research organizations"]) assert.match(source, new RegExp(audience.replace("&", "&")));
   assert.match(source, /Flowst is still at a stage/);
+  assert.match(source, /Prospective Pebbles Education Partners/);
+  assert.match(source, /applications, memberships, commissions, and partner status are not currently active/);
   assert.match(source, /A conversation does not imply an active funding round/);
   assert.doesNotMatch(source, /industry-leading|world-class|guaranteed/i);
 });
@@ -28,4 +30,5 @@ test("partnership CTA preselects the correct contact reason", () => {
   assert.match(contact, /reason === "partnership"/);
   assert.match(contact, /defaultReason=\{partnership \? "Partnership inquiry" : ""\}/);
   assert.match(form, /<option>Partnership inquiry<\/option>/);
+  assert.doesNotMatch(form, /<option>Agents<\/option>/);
 });

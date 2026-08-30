@@ -17,7 +17,8 @@ export function Footer() {
           <img src="/assets/brand/flowst-mark-black.png" alt="" />
           <span>Flowst</span>
         </Link>
-        <p>Personalized, immersive, adaptive learning, across school, home, and shared play.</p>
+        <p>Personalized, immersive, adaptive learning across school, home, and artistic expression.</p>
+        <p>Flowst is the first intelligent learning product by Pebbles.</p>
       </div>
       <div className="site-footer__links">
         {NAVIGATION_GROUPS.map((group) => (
