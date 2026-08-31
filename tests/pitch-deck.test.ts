@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 
-const pitch = readFileSync("public/pitch/index.html", "utf8");
+const pitch = readFileSync("public/pitch/index.html", "utf8").replace(/\s+/g, " ").trim();
 const slide = (number: number) => {
   const start = pitch.indexOf(`id="slide-${number}"`);
   const end = pitch.indexOf(`id="slide-${number + 1}"`, start);
