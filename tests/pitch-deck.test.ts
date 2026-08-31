@@ -243,4 +243,9 @@ test("pitch route, navigation controls, and responsive styling are available", (
   assert.match(pitch, /<span id="pageNum">1<\/span> \/ 14/);
   assert.match(pitch, /@media\(max-width:900px\)/);
   assert.match(pitch, /@media\(max-width:520px\)/);
+  assert.match(pitch, /\.monthly-row \{ display: grid; grid-template-columns: 1\.35fr repeat\(4, 1fr\)/);
+  assert.match(pitch, /\.reward-loop-slide \.title \{[^}]*white-space: normal/s);
+  assert.match(pitch, /\.founder-insights \{ grid-template-columns: 1fr/);
+  assert.match(pitch, /\.founder-profile-layout \{ grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(pitch, /\.distribution-journey article \{ grid-template-columns: 1fr/);
 });
