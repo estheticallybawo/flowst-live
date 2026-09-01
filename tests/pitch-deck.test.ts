@@ -131,8 +131,8 @@ test("slide eight models Flowst unit economics and scale", () => {
 
   assert.match(finance, /proposed and unvalidated/);
   assert.match(finance, /Target only, not historical performance/);
-  assert.doesNotMatch(finance, /Month 1|Month 2|Month 3|Pebbles Partner access|Pebbles Partner reward|School retention reward|Retention tier|8% commission|partner commission[^<]*8%/i);
-  for (const obsolete of ["$10,490", "$26,225", "$52,450", "$39 monthly", "5% monthly", "8% / 6 months", "$39,000", "$3,120"]) assert.ok(!finance.includes(obsolete));
+  assert.doesNotMatch(finance, /Month 1|Month 2|Month 3|Pebbles Partner access|Pebbles Partner reward|School retention reward|Retention tier|5% commission|partner commission[^<]*5%/i);
+  for (const obsolete of ["$10,490", "$26,225", "$52,450", "$39 monthly", "5% monthly", "5% / 6 months", "$39,000", "$3,120"]) assert.ok(!finance.includes(obsolete));
 });
 test("slide nine presents the WeArePebbles Network as a borderless distribution moat", () => {
   const distribution = slide(9);
