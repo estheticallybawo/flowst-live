@@ -199,10 +199,16 @@ test("slides ten through twelve present retention, founder insights, and the Peb
   for (const detail of ["recovery, healing, rebalancing, and renegotiation", "WeArePebbles Network, independent partners, specialist agencies, and milestone-based teams", "bounded learning environment, not an unrestricted chatbot", "Mathematics, design, teaching, radio, and online education", "truly understood, grown, or changed"]) assert.ok(insights.includes(detail), `missing founder insight detail: ${detail}`);
 
   const founder = slide(12);
-  assert.match(founder, /Founder Profile/);
+  assert.match(founder, /Founder \+ Team/);
   assert.match(founder, /Esther Bawo Tsotso/);
   assert.match(founder, /Founder of Pebbles · Creator of Flowst/);
-  assert.match(founder, /The builder is part of the thesis/);
+  assert.match(founder, /The founder brings the pattern\. A roundtable is forming around the mission/);
+  assert.match(founder, /Roundtable team · in formation/);
+  assert.match(founder, /Built as a roundtable, not a hierarchy/);
+  assert.match(founder, /product, learning, school, and operational perspectives/);
+  assert.match(founder, /Prospective-member discussions are ongoing/);
+  assert.match(founder, /No appointments will be announced until roles and commitments are mutually confirmed/);
+  assert.doesNotMatch(founder, /this weekend|confirmed team member|appointed team/i);
   assert.match(founder, /I\&apos;m Esther, 36, Nigerian/);
   assert.match(founder, /final-year Software Engineering student at Miva Open University/);
   assert.match(founder, /human-centered intelligent digital experiences/);

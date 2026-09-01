@@ -3309,6 +3309,51 @@
             line-height: 1.42
         }
 
+        .founder-profile-visual {
+            display: grid;
+            gap: 18px;
+            min-width: 0
+        }
+
+        .founder-profile-visual .founder-portrait {
+            height: 440px
+        }
+
+        .team-formation {
+            padding: 22px 24px 24px;
+            border-top: 2px solid var(--blue);
+            background: rgba(49, 95, 136, .08)
+        }
+
+        .team-formation>small {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .07em;
+            text-transform: uppercase
+        }
+
+        .team-formation h3 {
+            margin: 12px 0 0;
+            font: 600 19px/1.25 var(--display);
+            letter-spacing: -.02em
+        }
+
+        .team-formation p {
+            margin: 10px 0 0;
+            color: #425163;
+            font-size: 15px;
+            line-height: 1.42
+        }
+
+        .team-formation strong {
+            display: block;
+            margin-top: 11px;
+            color: var(--blue);
+            font-size: 14px;
+            line-height: 1.4
+        }
+
         @media(max-width:900px) {
             .solution-system {
                 grid-template-columns: 1fr;
@@ -4556,7 +4601,7 @@
 
             .ecosystem-intro h2,
             .problem-context .title {
-                font-size: 30px;
+                font-size: 20px;
                 line-height: 1.25
             }
 
@@ -5124,13 +5169,23 @@
                         14</strong></div>
             </section>
             <section class="slide warm founder-profile-page" id="slide-12" data-slide="12" aria-labelledby="t12">
-                <div class="head"><span class="label">Founder Profile</span><span class="index">12</span></div>
+                <div class="head"><span class="label">Founder + Team</span><span class="index">12</span></div>
                 <div class="founder-profile-layout">
-                    <figure class="founder-portrait"><img src="/assets/esther.jpg"
-                            alt="Esther Bawo Tsotso, founder of Pebbles and creator of Flowst"></figure>
+                    <div class="founder-profile-visual">
+                        <figure class="founder-portrait"><img src="/assets/esther.jpg"
+                                alt="Esther Bawo Tsotso, founder of Pebbles and creator of Flowst"></figure>
+                        <aside class="team-formation" aria-label="Pebbles roundtable team formation status">
+                            <small>Roundtable team · in formation</small>
+                            <h3>Built as a roundtable, not a hierarchy.</h3>
+                            <p>Pebbles plans to bring product, learning, school, and operational perspectives into one
+                                decision-making table.</p>
+                            <strong>Prospective-member discussions are ongoing. No appointments will be announced until
+                                roles and commitments are mutually confirmed.</strong>
+                        </aside>
+                    </div>
                     <div class="founder-profile-copy"><small>Esther Bawo Tsotso · Founder of Pebbles · Creator of
                             Flowst</small>
-                        <h2 id="t12">The builder is part of the thesis.</h2>
+                        <h2 id="t12">The founder brings the pattern. A roundtable is forming around the mission.</h2>
                         <p class="founder-profile-bio">I&apos;m Esther, 36, Nigerian, and a final-year Software
                             Engineering student at Miva Open University, with a growing interest in human-centered
                             intelligent digital experiences that enhance our ability to grow, connect, and evolve.</p>
