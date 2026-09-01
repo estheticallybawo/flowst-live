@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf5ff">
+  <title>Pebbles Founding Team Conversation</title>
+  <meta name="description" content="Pebbles presents Flowst, a founding team conversation about curated learning support for schools.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fff; --canvas: #edf5ff; --ink: #101722; --muted: #566576;
+      --soft: #8090a2; --line: rgba(16,23,34,.14); --blue: #315f88;
+      --mint: #d9eee7; --amber: #f2d599; --warm: #fffaf0; --dark: #101720;
+      --display: "Unbounded", system-ui, sans-serif; --body: "Albert Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100dvh; margin: 0; padding: 28px 0 88px; overflow-x: hidden; color: var(--ink);
+      background: radial-gradient(circle at 12% 0%, #d8eaff, transparent 31rem), var(--canvas);
+      font-family: var(--body); -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, a { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 4px solid #2d7eea; outline-offset: 4px; }
+    .controls {
+      position: fixed; right: 22px; top: 22px; z-index: 50; display: flex; align-items: center;
+      gap: 10px; padding: 8px; border: 1px solid rgba(255,255,255,.72); border-radius: 999px;
+      background: rgba(16,23,32,.82); box-shadow: 0 12px 34px rgba(20,35,58,.2);
+      backdrop-filter: blur(16px); color: #fff;
+    }
+    .controls button { width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; color: #fff; background: rgba(255,255,255,.1); cursor: pointer; transition: transform .25s cubic-bezier(.16,1,.3,1), background-color .25s cubic-bezier(.16,1,.3,1), opacity .25s ease; }
+    .controls button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .controls button:hover { background: rgba(255,255,255,.2); }
+    .controls button:active { transform: scale(.94); }
+    .controls button:disabled { opacity: .34; cursor: not-allowed; }
+    .indicator { min-width: 62px; text-align: center; font: 600 14px/1 var(--display); }
+    .deck-shell, .presentation { width: 1920px; }
+    .deck-shell { margin: auto; transform-origin: top center; }
+    .presentation { display: grid; gap: 48px; }
+    .slide {
+      position: relative; width: 1920px; height: 1080px; overflow: hidden; isolation: isolate;
+      padding: 78px 104px 72px; border: 1px solid rgba(255,255,255,.92); border-radius: 42px;
+      background: var(--paper); box-shadow: 0 34px 90px rgba(45,64,101,.13), inset 0 1px #fff;
+    }
+    .slide::after { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(140deg, rgba(232,241,251,.68), transparent 46%); }
+    .slide.dark { color: #fff; background: var(--dark); border-color: rgba(255,255,255,.08); }
+    .slide.dark::after { background: radial-gradient(circle at 82% 14%, rgba(49,95,136,.55), transparent 38rem); }
+    .slide.blue { background: #eaf3fc; }
+    .slide.warm { background: var(--warm); }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 16px; font: 600 24px/1 var(--display); }
+    .brand small, .label, .index { color: var(--blue); font: 600 17px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    .brand small { font-size: 14px; font-weight: 500; }
+    .dark .brand small, .dark .label, .dark .index { color: #bdd9f2; }
+    .title { max-width: 1570px; margin: 36px 0 0; font: 600 66px/1.08 var(--display); letter-spacing: -.045em; text-wrap: balance; }
+    .title.compact { font-size: 56px; }
+    .title em { color: var(--blue); font-style: normal; }
+    .dark .title em { color: #bdd9f2; }
+    .footer { position: absolute; left: 104px; right: 104px; bottom: 29px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; color: var(--soft); font-size: 15px; }
+    .footer strong { flex: 0 0 auto; color: var(--ink); font: 600 15px/1 var(--display); }
+    .dark .footer { color: rgba(255,255,255,.48); }
+    .dark .footer strong { color: #fff; }
+    .source { max-width: 1500px; line-height: 1.35; }
+    .source a { text-underline-offset: 3px; }
+    .cover { display: grid; grid-template-rows: auto 1fr auto; }
+    .cover::before { content: ""; position: absolute; width: 760px; height: 760px; right: -170px; top: -220px; z-index: -1; border-radius: 50%; background: radial-gradient(circle, var(--mint), #dcecff 54%, transparent 73%); }
+    .cover-copy { align-self: center; max-width: 1450px; }
+    .cover-kicker { display: block; margin-bottom: 34px; color: var(--blue); font: 600 20px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    .cover h1 { margin: 0; font: 600 132px/.96 var(--display); letter-spacing: -.065em; }
+    .cover p { max-width: 1220px; margin: 36px 0 0; color: var(--muted); font-size: 36px; line-height: 1.32; text-wrap: balance; }
+    .cover p strong { color: var(--ink); }
+    .architecture { margin-top: 56px; display: grid; border-top: 1px solid rgba(255,255,255,.16); }
+    .architecture article { display: grid; grid-template-columns: 250px 420px 1fr; align-items: center; min-height: 150px; border-bottom: 1px solid rgba(255,255,255,.16); }
+    .architecture small { color: #9dc5e8; font: 600 16px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    .architecture h3 { margin: 0; font: 600 29px/1.15 var(--display); letter-spacing: -.025em; }
+    .architecture p { margin: 0; max-width: 840px; color: rgba(255,255,255,.68); font-size: 23px; line-height: 1.4; }
+    .architecture article:first-child h3 { color: var(--amber); }
+    .problem-thesis { margin: 48px 0 0; max-width: 1580px; font: 500 42px/1.25 var(--body); letter-spacing: -.025em; }
+    .problem-thesis strong { color: var(--blue); font-weight: 700; }
+    .problem-evidence { margin-top: 62px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 84px; align-items: end; }
+    .problem-evidence blockquote { margin: 0; padding-left: 34px; border-left: 8px solid var(--amber); color: var(--muted); font-size: 28px; line-height: 1.45; }
+    .curve { min-height: 240px; padding: 28px 36px; border: 1px solid var(--line); border-radius: 30px; background: rgba(255,255,255,.62); }
+    .curve small { color: var(--blue); font: 600 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    .curve strong { display: block; margin-top: 24px; font: 600 68px/1 var(--display); letter-spacing: -.045em; }
+    .curve p { margin: 20px 0 0; color: var(--muted); font-size: 22px; line-height: 1.35; }
+    .portfolio { margin-top: 58px; display: grid; grid-template-columns: 610px 1fr; gap: 74px; }
+    .portfolio-now { position: relative; min-height: 620px; padding: 46px; border-radius: 34px; color: #fff; background: var(--blue); overflow: hidden; }
+    .portfolio-now::after { content: "NOW"; position: absolute; right: -16px; bottom: -30px; color: rgba(255,255,255,.08); font: 700 150px/1 var(--display); }
+    .portfolio-now small { color: #cce3f6; font: 600 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    .portfolio-now h3 { margin: 100px 0 22px; font: 600 60px/1 var(--display); letter-spacing: -.045em; }
+    .portfolio-now p { margin: 0; max-width: 470px; font-size: 25px; line-height: 1.42; }
+    .portfolio-later { padding-top: 12px; }
+    .portfolio-later > span { color: var(--blue); font: 600 16px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    .portfolio-list { margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 70px; }
+    .portfolio-list article { padding: 27px 0; border-top: 1px solid var(--line); }
+    .portfolio-list b { color: var(--blue); font: 600 16px/1 var(--display); }
+    .portfolio-list h3 { margin: 10px 0 0; font: 600 27px/1.15 var(--display); letter-spacing: -.025em; }
+    .portfolio-list p { margin: 11px 0 0; color: var(--muted); font-size: 18px; line-height: 1.35; }
+    .product-layout { margin-top: 46px; display: grid; grid-template-columns: .92fr 1.08fr; gap: 68px; align-items: center; }
+    .product-copy > p { max-width: 720px; margin: 0; color: rgba(255,255,255,.67); font-size: 27px; line-height: 1.45; }
+    .evidence-chain { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .evidence-chain span { padding: 15px 20px; border: 1px solid rgba(255,255,255,.19); border-radius: 999px; color: #d7e9f8; font: 600 17px/1 var(--display); }
+    .agents { display: grid; border-top: 1px solid rgba(255,255,255,.16); }
+    .agent { display: grid; grid-template-columns: 64px 150px 1fr; gap: 22px; align-items: center; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+    .agent img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; background: rgba(255,255,255,.1); }
+    .agent strong { font: 600 20px/1.1 var(--display); }
+    .agent p { margin: 0; color: rgba(255,255,255,.62); font-size: 18px; line-height: 1.3; }
+    .opportunity { margin-top: 70px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 80px; }
+    .global-number { padding-right: 70px; border-right: 1px solid var(--line); }
+    .global-number small, .beachhead small { color: var(--blue); font: 600 16px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    .global-number strong, .beachhead strong { display: block; margin-top: 26px; font: 600 112px/.95 var(--display); letter-spacing: -.065em; }
+    .global-number p, .beachhead p { max-width: 680px; margin: 30px 0 0; color: var(--muted); font-size: 24px; line-height: 1.4; }
+    .beachhead strong { font-size: 92px; color: var(--blue); }
+    .market-path { margin-top: 48px; padding-top: 30px; border-top: 1px solid var(--line); color: var(--ink); font-size: 22px; line-height: 1.4; }
+    .market-path b { font: 600 20px/1 var(--display); }
+    .revenue { margin-top: 56px; display: grid; grid-template-columns: .95fr 1.05fr; gap: 78px; align-items: stretch; }
+    .revenue-example { padding: 48px; border-radius: 34px; color: #fff; background: var(--blue); }
+    .revenue-example small { color: #d0e6f8; font: 600 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    .revenue-example strong { display: block; margin-top: 56px; font: 600 92px/.95 var(--display); letter-spacing: -.055em; }
+    .revenue-example p { margin: 26px 0 0; font-size: 25px; line-height: 1.4; }
+    .revenue-example span { display: block; margin-top: 46px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.28); color: rgba(255,255,255,.72); font-size: 18px; line-height: 1.4; }
+    .revenue-streams { display: grid; border-top: 1px solid var(--line); }
+    .revenue-streams article { display: grid; grid-template-columns: 180px 1fr; gap: 28px; padding: 21px 0; border-bottom: 1px solid var(--line); }
+    .revenue-streams strong { color: var(--blue); font: 600 29px/1 var(--display); }
+    .revenue-streams h3 { margin: 0; font: 600 24px/1.15 var(--display); }
+    .revenue-streams p { margin: 10px 0 0; color: var(--muted); font-size: 19px; line-height: 1.35; }
+    .network-path { margin-top: 56px; display: grid; grid-template-columns: repeat(5,1fr); border-top: 1px solid rgba(255,255,255,.18); }
+    .network-path article { min-height: 390px; padding: 36px 28px; border-right: 1px solid rgba(255,255,255,.18); }
+    .network-path article:last-child { border-right: 0; }
+    .network-path b { color: #9dc5e8; font: 600 16px/1 var(--display); }
+    .network-path h3 { margin: 95px 0 18px; font: 600 24px/1.2 var(--display); letter-spacing: -.025em; }
+    .network-path p { margin: 0; color: rgba(255,255,255,.62); font-size: 18px; line-height: 1.4; }
+    .network-bottom { margin-top: 36px; display: flex; justify-content: space-between; gap: 48px; color: rgba(255,255,255,.64); font-size: 21px; line-height: 1.4; }
+    .network-bottom strong { color: var(--amber); font: 600 20px/1.3 var(--display); }
+    .retention-layout { margin-top: 42px; }
+    .retention-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+    .retention-side { padding: 24px 0 0; border-top: 8px solid var(--amber); }
+    .retention-side.network { border-top-color: var(--blue); }
+    .retention-side small { color: var(--blue); font: 600 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    .retention-side h3 { margin: 14px 0 0; font: 600 31px/1.15 var(--display); letter-spacing: -.03em; }
+    .retention-side > p { max-width: 760px; margin: 14px 0 0; color: var(--muted); font-size: 20px; line-height: 1.4; }
+    .retention-benefits { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .retention-benefits li { display: grid; grid-template-columns: 112px 1fr; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 17px; line-height: 1.35; }
+    .retention-benefits strong { color: var(--blue); font: 600 20px/1.2 var(--display); }
+    .reward-rule { margin-top: 24px; padding: 22px 28px; display: grid; grid-template-columns: 220px 1.2fr .8fr; gap: 28px; align-items: center; color: #fff; background: var(--blue); }
+    .reward-rule strong { color: var(--amber); font: 600 18px/1.2 var(--display); }
+    .reward-rule p, .reward-rule span { margin: 0; font-size: 17px; line-height: 1.35; }
+    .reward-rule span { color: rgba(255,255,255,.72); }
+    .offer-layout { margin-top: 56px; display: grid; grid-template-columns: .92fr 1.08fr; gap: 84px; }
+    .offer-number small { color: #bcd9f2; font: 600 16px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+    .offer-number strong { display: block; margin-top: 30px; color: var(--amber); font: 600 142px/.9 var(--display); letter-spacing: -.07em; }
+    .offer-number p { max-width: 690px; margin: 34px 0 0; color: rgba(255,255,255,.74); font-size: 25px; line-height: 1.42; }
+    .offer-terms { display: grid; border-top: 1px solid rgba(255,255,255,.18); }
+    .offer-terms article { display: grid; grid-template-columns: 64px 1fr; gap: 22px; padding: 25px 0; border-bottom: 1px solid rgba(255,255,255,.18); }
+    .offer-terms b { color: #9dc5e8; font: 600 16px/1 var(--display); }
+    .offer-terms h3 { margin: 0; font: 600 22px/1.2 var(--display); }
+    .offer-terms p { margin: 9px 0 0; color: rgba(255,255,255,.62); font-size: 18px; line-height: 1.35; }
+    @media (max-width: 900px) {
+      body { padding: 12px 12px calc(92px + env(safe-area-inset-bottom)); background: var(--canvas); }
+      .controls { top: auto; right: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(50%); border-color: rgba(255,255,255,.16); box-shadow: 0 14px 36px rgba(20,35,58,.24), inset 0 1px rgba(255,255,255,.12); }
+      .controls button { width: 46px; height: 46px; }
+      .deck-shell, .presentation { width: 100%; }
+      .deck-shell { margin: 0; transform: none !important; }
+      .presentation { gap: 14px; }
+      .slide { width: 100%; height: auto; min-height: calc(100dvh - 116px); overflow: visible; padding: clamp(26px, 7vw, 48px) clamp(22px, 6vw, 42px) 28px; border-radius: 26px; box-shadow: 0 18px 46px rgba(45,64,101,.11), inset 0 1px #fff; scroll-margin-top: 12px; touch-action: pan-y; }
+      .head { gap: 14px; }
+      .brand { gap: 10px; font-size: 17px; }
+      .brand small { font-size: 10px; }
+      .brand small, .label, .index { font-size: 11px; }
+      .title, .title.compact { max-width: none; margin-top: 24px; font-size: clamp(34px, 9vw, 48px); line-height: 1.06; letter-spacing: -.05em; text-wrap: pretty; }
+      .footer { position: relative; left: auto; right: auto; bottom: auto; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; }
+      .dark .footer { border-top-color: rgba(255,255,255,.16); }
+      .footer strong { font-size: 12px; }
+      .cover { display: flex; flex-direction: column; }
+      .cover::before { width: 430px; height: 430px; right: -210px; top: -170px; }
+      .cover-copy { margin: auto 0; padding: 54px 0 48px; }
+      .cover-kicker { margin-bottom: 24px; font-size: 12px; }
+      .cover h1 { max-width: 560px; font-size: clamp(52px, 15vw, 78px); line-height: .98; }
+      .cover p { margin-top: 28px; font-size: clamp(20px, 5.4vw, 27px); line-height: 1.38; }
+      .architecture { margin-top: 32px; }
+      .architecture article { grid-template-columns: 1fr; min-height: 0; padding: 24px 0; }
+      .architecture h3 { margin-top: 10px; font-size: 24px; }
+      .architecture p { margin-top: 12px; font-size: 18px; }
+      .problem-thesis { margin-top: 28px; font-size: 23px; line-height: 1.4; }
+      .problem-evidence { margin-top: 34px; grid-template-columns: 1fr; gap: 28px; }
+      .problem-evidence blockquote { padding-left: 20px; border-left-width: 5px; font-size: 21px; }
+      .curve { min-height: 0; padding: 26px; border-radius: 22px; }
+      .curve strong { margin-top: 20px; font-size: 56px; }
+      .curve p { font-size: 19px; }
+      .portfolio { margin-top: 34px; grid-template-columns: 1fr; gap: 30px; }
+      .portfolio-now { min-height: 0; padding: 30px; border-radius: 24px; }
+      .portfolio-now::after { font-size: 92px; }
+      .portfolio-now h3 { margin: 56px 0 18px; font-size: 40px; }
+      .portfolio-now p { font-size: 20px; }
+      .portfolio-list { margin-top: 24px; grid-template-columns: 1fr; }
+      .portfolio-list article { padding: 22px 0; }
+      .portfolio-list h3 { font-size: 24px; }
+      .portfolio-list p { font-size: 17px; }
+      .product-layout { margin-top: 32px; grid-template-columns: 1fr; gap: 34px; }
+      .product-copy > p { font-size: 21px; }
+      .evidence-chain { margin-top: 28px; gap: 9px; }
+      .evidence-chain span { padding: 12px 14px; font-size: 13px; }
+      .agent { grid-template-columns: 48px 1fr; gap: 8px 14px; padding: 18px 0; }
+      .agent img { width: 46px; height: 46px; grid-row: 1 / span 2; }
+      .agent strong { font-size: 18px; }
+      .agent p { grid-column: 2; font-size: 16px; }
+      .opportunity { margin-top: 36px; grid-template-columns: 1fr; gap: 34px; }
+      .global-number { padding: 0 0 34px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .global-number strong, .beachhead strong { margin-top: 20px; font-size: clamp(64px, 18vw, 88px); }
+      .global-number p, .beachhead p { margin-top: 24px; font-size: 20px; }
+      .market-path { margin-top: 30px; padding-top: 24px; font-size: 18px; }
+      .revenue { margin-top: 34px; grid-template-columns: 1fr; gap: 36px; }
+      .revenue-example { padding: 30px; border-radius: 24px; }
+      .revenue-example strong { margin-top: 42px; font-size: clamp(58px, 17vw, 82px); }
+      .revenue-example p { margin-top: 22px; font-size: 21px; }
+      .revenue-example span { margin-top: 30px; font-size: 16px; }
+      .revenue-streams article { grid-template-columns: 94px 1fr; gap: 18px; padding: 20px 0; }
+      .revenue-streams strong { font-size: 20px; }
+      .revenue-streams h3 { font-size: 21px; }
+      .revenue-streams p { font-size: 16px; }
+      .network-path { margin-top: 34px; grid-template-columns: 1fr; }
+      .network-path article { min-height: 0; padding: 24px 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.18); }
+      .network-path h3 { margin: 14px 0 12px; font-size: 22px; }
+      .network-path p { font-size: 17px; }
+      .network-bottom { margin-top: 28px; flex-direction: column; gap: 18px; font-size: 18px; }
+      .retention-layout { margin-top: 32px; }
+      .retention-sides { grid-template-columns: 1fr; gap: 34px; }
+      .retention-side { padding-top: 20px; }
+      .retention-side h3 { font-size: 26px; }
+      .retention-side > p { font-size: 18px; }
+      .retention-benefits li { grid-template-columns: 1fr; gap: 7px; padding: 15px 0; font-size: 16px; }
+      .retention-benefits strong { font-size: 18px; }
+      .reward-rule { margin-top: 28px; padding: 24px; grid-template-columns: 1fr; gap: 13px; }
+      .reward-rule p, .reward-rule span { font-size: 16px; }
+      .offer-layout { margin-top: 34px; grid-template-columns: 1fr; gap: 38px; }
+      .offer-number strong { margin-top: 24px; font-size: clamp(90px, 27vw, 126px); }
+      .offer-number p { margin-top: 26px; font-size: 21px; }
+      .offer-terms article { grid-template-columns: 42px 1fr; gap: 14px; padding: 22px 0; }
+      .offer-terms h3 { font-size: 20px; }
+      .offer-terms p { font-size: 16px; }
+    }
+    @media (max-width: 420px) {
+      body { padding-inline: 8px; }
+      .slide { padding-inline: 20px; border-radius: 22px; }
+      .brand small { display: none; }
+      .revenue-streams article { grid-template-columns: 1fr; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .controls button { transition: none; } }
+    @media print { body { padding: 0; background: #fff; } .controls { display: none; } .deck-shell { transform: none !important; width: 100%; } .presentation { gap: 0; } .slide { page-break-after: always; box-shadow: none; border-radius: 0; } }
+  </style>
+</head>
+<body>
+  <div class="controls" aria-label="Presentation controls">
+    <button id="prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <span class="indicator"><span id="pageNum">1</span> / 10</span>
+    <button id="next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  <main class="deck-shell" id="shell"><div class="presentation" id="presentation">
+    <section class="slide cover" id="slide-1" data-slide="1" aria-labelledby="title-1">
+      <div class="head"><div class="brand"><span>Pebbles</span><small>presents Flowst</small></div><span class="index">01</span></div>
+      <div class="cover-copy"><span class="cover-kicker">A founding team conversation</span><h1 id="title-1">More support for schools.</h1><p>We are building <strong>Pebbles</strong> to help school owners and educators add carefully curated learning experiences to what they already do. The aim is to prepare students for life, work, and an AI-shaped future without handing teachers another workload to carry.</p></div>
+      <div class="footer"><span>Pebbles · Learning can be fun</span><strong>01 / 10</strong></div>
+    </section>
+    <section class="slide dark" id="slide-2" data-slide="2" aria-labelledby="title-2">
+      <div class="head"><span class="label">How we will build</span><span class="index">02</span></div>
+      <h2 class="title compact" id="title-2">I am the sole founder. <em>Pebbles still needs a strong table around it.</em></h2>
+      <div class="architecture">
+        <article><small>Company</small><h3>Pebbles</h3><p>Sets the direction and stays accountable for the product, contracts, pricing, intellectual property, safeguarding, and how learner information is handled.</p></article>
+        <article><small>People at the table</small><h3>Founding team</h3><p>Works through the decisions with me and takes responsibility for technology, education and school relationships, customer support, growth, and partnerships.</p></article>
+        <article><small>People we work with</small><h3>Agencies + institutions</h3><p>Help us design and run experiences when the work calls for knowledge, facilities, or skills that should not sit inside one company.</p></article>
+        <article><small>People close to schools</small><h3>WeArePebbles Network</h3><p>Brings schools into the network, helps them get started, and remains the first person they can call in their local area.</p></article>
+      </div>
+      <div class="footer"><span>Pebbles · Learning can be fun</span><strong>02 / 10</strong></div>
+    </section>
+    <section class="slide warm" id="slide-3" data-slide="3" aria-labelledby="title-3">
+      <div class="head"><span class="label">The problem</span><span class="index">03</span></div>
+      <h2 class="title" id="title-3">Schools are preparing students for a world of work that is already changing.</h2>
+      <p class="problem-thesis">Junior and senior secondary schools still have to cover the curriculum and help students qualify for the next stage. That work matters. But students are also entering a world where they may need to <strong>create their own opportunities, work independently, learn new tools, use AI responsibly, and keep teaching themselves</strong> long after school.</p>
+      <div class="problem-evidence"><blockquote>The gap is not another subject on the timetable. Students need regular chances to make choices, solve unfamiliar problems, build things, work with people, and find their own way forward.</blockquote><div class="curve"><small>What is changing at work</small><strong>2030</strong><p>Employers expect AI literacy, creative thinking, adaptability, human agency, curiosity, and lifelong learning to matter more.</p></div></div>
+      <div class="footer"><span>Pebbles · Learning can be fun</span><strong>03 / 10</strong></div>
+    </section>
+    <section class="slide blue" id="slide-4" data-slide="4" aria-labelledby="title-4">
+      <div class="head"><span class="label">The Pebbles approach</span><span class="index">04</span></div>
+      <h2 class="title compact" id="title-4">Pebbles gives schools more ways to prepare students <em>without adding more work for teachers.</em></h2>
+      <div class="portfolio">
+        <article class="portfolio-now"><small>Where we begin</small><h3>Curated learning support</h3><p>We plan experiences around what students need beyond the timetable. Flowst is the first product, and schools keep control of the learning direction.</p></article>
+        <div class="portfolio-later"><span>Long-term portfolio directions</span><div class="portfolio-list">
+          <article><b>01</b><h3>Pedagogy</h3><p>Ways of teaching that help students ask questions, reflect, and use what they know.</p></article>
+          <article><b>02</b><h3>Experiences</h3><p>Visits, workshops, events, and projects that let students meet the world outside school.</p></article>
+          <article><b>03</b><h3>Recreation</h3><p>Games, toys, sports, and outdoor activities where learning happens through play.</p></article>
+          <article><b>04</b><h3>Media</h3><p>Film, stories, characters, and music that make difficult ideas easier to enter.</p></article>
+          <article><b>05</b><h3>Places + research</h3><p>Museums and labs where students can explore, ask questions, and test ideas.</p></article>
+          <article><b>06</b><h3>Farms + agriculture</h3><p>Living classrooms that connect science, food, business, and local livelihoods.</p></article>
+        </div></div>
+      </div>
+      <div class="footer"><span>Pebbles · Learning can be fun</span><strong>04 / 10</strong></div>
+    </section>
+    <section class="slide dark" id="slide-5" data-slide="5" aria-labelledby="title-5">
+      <div class="head"><span class="label">Meet Flowst</span><span class="index">05</span></div>
+      <h2 class="title compact" id="title-5">Flowst helps students learn how to learn. <em>Teachers keep the direction.</em></h2>
+      <div class="product-layout">
+        <div class="product-copy"><p>A teacher or school starts with a learning objective. Flowst stays within that direction and helps the student remember what they learned, think it through, explain it in their own words, try again, and use the idea somewhere new.</p><div class="evidence-chain"><span>Remember</span><span>Think it through</span><span>Say it clearly</span><span>Try again</span><span>Use it</span></div></div>
+        <div class="agents" aria-label="Flowst specialist agents">
+          <article class="agent"><img src="/assets/mascots/miro/avatar.png" alt="Miro"><strong>Miro</strong><p>Keeps the learning path together and remembers where the student stopped.</p></article>
+          <article class="agent"><img src="/assets/mascots/kyla/kyla-avatar.png" alt="Kyla"><strong>Kyla</strong><p>Asks questions and explains difficult ideas in simpler language.</p></article>
+          <article class="agent"><img src="/assets/mascots/amira/avatar.png" alt="Amira"><strong>Amira</strong><p>Uses voice so students can remember ideas and explain them aloud.</p></article>
+          <article class="agent"><img src="/assets/mascots/neo/avatar.png" alt="Neo"><strong>Neo</strong><p>Gives students a canvas for thinking, making, and explaining visually.</p></article>
+          <article class="agent"><img src="/assets/mascots/kai/avatar.png" alt="Kai"><strong>Kai</strong><p>Looks at the learning evidence, finds the gaps, and helps decide what comes next.</p></article>
+        </div>
+      </div>
+      <div class="footer"><span>Pebbles · Learning can be fun</span><strong>05 / 10</strong></div>
+    </section>
+    <section class="slide" id="slide-6" data-slide="6" aria-labelledby="title-6">
+      <div class="head"><span class="label">Market opportunity</span><span class="index">06</span></div>
+      <h2 class="title compact" id="title-6">We start with Nigerian schools. <em>The need is much bigger than one market.</em></h2>
+      <div class="opportunity">
+        <article class="global-number"><small>Global education spending</small><strong>$5.8T</strong><p>Governments, households, and donors already spend at this scale each year. Pebbles enters that large learning economy by solving a specific problem with schools first.</p></article>
+        <article class="beachhead"><small>First market · Nigerian schools</small><strong>$12.6M</strong><p>This is an internal estimate of the first school market we can learn from, serve properly, and grow through local partners.</p><div class="market-path"><b>First benchmark</b><br>20 partners × 5 schools × 50 subscribed learners</div></article>
+      </div>
+      <div class="footer"><span>Pebbles · Learning can be fun</span><strong>06 / 10</strong></div>
+    </section>
+    <section class="slide warm" id="slide-7" data-slide="7" aria-labelledby="title-7">
+      <div class="head"><span class="label">How we make money</span><span class="index">07</span></div>
+      <h2 class="title compact" id="title-7">Pebbles earns through subscriptions <em>and paid learning programmes.</em></h2>
+      <div class="revenue">
+        <div class="revenue-example"><small>Working example with 50 subscribed learners</small><strong>$1,049 MRR</strong><p>50 learners × $13 monthly<br>+ $399 school subscription</p><span>A school expecting 1,000 or 2,000 subscribed learners would move into a different fee band. We agree the fee after the school confirms a realistic subscriber commitment.</span></div>
+        <div class="revenue-streams">
+          <article><strong>$13</strong><div><h3>Learner subscription</h3><p>The family pays for the student's continuing access to Flowst.</p></div></article>
+          <article><strong>By band</strong><div><h3>School subscription</h3><p>The fee follows the school's committed subscriber band. $399 is the working example for 50 subscribed learners, not a fixed fee for every school.</p></div></article>
+          <article><strong>$39</strong><div><h3>Network membership</h3><p>The independent partner keeps an active membership for training, tools, and network support.</p></div></article>
+          <article><strong>Later</strong><div><h3>Experiences + programmes</h3><p>Schools and institutions can also pay for sponsored experiences, events, and programmes.</p></div></article>
+        </div>
+      </div>
+      <div class="footer"><span>Pebbles · Learning can be fun</span><strong>07 / 10</strong></div>
+    </section>
+    <section class="slide dark" id="slide-8" data-slide="8" aria-labelledby="title-8">
+      <div class="head"><span class="label">Distribution</span><span class="index">08</span></div>
+      <h2 class="title compact" id="title-8">WeArePebbles partners stay close to <em>the schools they bring into the network.</em></h2>
+      <div class="network-path">
+        <article><b>01</b><h3>Chooses a manageable portfolio</h3><p>The partner can support up to five or six schools, provided they can stay close to each one.</p></article>
+        <article><b>02</b><h3>Starts the conversation</h3><p>They speak with school owners and leaders they can reach and explain what joining involves.</p></article>
+        <article><b>03</b><h3>Helps the school begin</h3><p>They use the Pebbles playbook to support onboarding and answer the practical questions.</p></article>
+        <article><b>04</b><h3>Remains the first call</h3><p>The school has someone nearby who understands the relationship and knows when to bring Pebbles in.</p></article>
+        <article><b>05</b><h3>Keeps the relationship active</h3><p>They follow up, keep their own membership active, and help each school continue using its benefits.</p></article>
+      </div>
+      <div class="network-bottom"><span>Pebbles still handles pricing, contracts, billing, product access, safeguarding, and learner information.</span><strong>The partner stays close.<br>Pebbles carries the system.</strong></div>
+      <div class="footer"><span>Pebbles · Learning can be fun</span><strong>08 / 10</strong></div>
+    </section>
+    <section class="slide blue" id="slide-9" data-slide="9" aria-labelledby="title-9">
+      <div class="head"><span class="label">Retention and incentives</span><span class="index">09</span></div>
+      <h2 class="title compact" id="title-9">Schools earn at six months. <em>Network members earn every month.</em></h2>
+      <div class="retention-layout">
+        <div class="retention-sides">
+          <article class="retention-side school"><small>For the school</small><h3>Six continuous months before the 5% reward.</h3><p>The reward recognises a school that keeps the programme active long enough for students to build a real learning habit.</p><ul class="retention-benefits"><li><strong>Minimum</strong><span>The school subscription and the participating student subscriptions must remain active for at least six continuous months.</span></li><li><strong>At month 6</strong><span>The school receives 5% of the qualifying revenue collected through that school during the six-month period.</span></li><li><strong>Purpose</strong><span>The money goes back to the school so it can reinvest in school improvement and better student experiences.</span></li></ul></article>
+          <article class="retention-side network"><small>For the Network member</small><h3>5% from every active school, every month.</h3><p>The more schools a member supports well, the more monthly income they can earn, up to a manageable portfolio of five or six schools.</p><ul class="retention-benefits"><li><strong>Monthly</strong><span>The member receives 5% of total qualifying revenue collected from each registered school for that month.</span></li><li><strong>Example</strong><span>One school at $1,049 produces $52.45. At that same level, five schools produce $262.25 and six produce $314.70 for the member that month.</span></li><li><strong>More</strong><span>Merit-based annual out-of-country travel experiences, recognition events, and partner success stories remain additional incentives.</span></li></ul></article>
+        </div>
+        <div class="reward-rule"><strong>Active membership rule</strong><p>The proposed $39 Network membership must be paid every month. If it is unpaid, reward eligibility pauses for that month. A member cannot wait until withdrawal time, pay once, and unlock rewards from unpaid months.</p><span>The member earns only while both the membership and the registered schools remain active and qualifying.</span></div>
+      </div>
+      <div class="footer"><span>Pebbles · Learning can be fun</span><strong>09 / 10</strong></div>
+    </section>
+    <section class="slide dark" id="slide-10" data-slide="10" aria-labelledby="title-10">
+      <div class="head"><div class="brand"><span>Pebbles</span><small>founding team</small></div><span class="index">10</span></div>
+      <h2 class="title compact" id="title-10">We need a founding team that will stay close to the work <em>and make decisions with me.</em></h2>
+      <div class="offer-layout">
+        <div class="offer-number"><small>Planned share for the founding team</small><strong>10%</strong><p>If we raise money and the company formally approves the plan, we intend to reserve 10% of Pebbles for the people who take lasting responsibility for building the company.</p></div>
+        <div><div class="offer-terms">
+          <article><b>01</b><div><h3>We agree each person's share</h3><p>The split depends on the work, responsibility, time, risk, and how long the person continues to contribute.</p></div></article>
+          <article><b>02</b><div><h3>Your share becomes yours over time</h3><p>If you leave before completing one year, you receive no shares. After one full year, one quarter of your agreed share becomes yours. The remaining three quarters become yours little by little each month over the next three years.</p></div></article>
+          <article><b>03</b><div><h3>Work before funding still counts</h3><p>The proposed vesting start date follows the day active work begins, subject to the signed agreement.</p></div></article>
+          <article><b>04</b><div><h3>We discuss pay after six months</h3><p>The conversation will depend on revenue, funding, available cash, the work completed, and the scope of the role.</p></div></article>
+          <article><b>05</b><div><h3>We put the agreement in writing</h3><p>Each person receives clear terms for the role, decisions, confidentiality, intellectual property, and equity.</p></div></article>
+        </div></div>
+      </div>
+      <div class="footer"><span>Pebbles · Learning can be fun</span><strong>10 / 10</strong></div>
+    </section>
+  </div></main>
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const shell = document.getElementById('shell');
+    const pageNum = document.getElementById('pageNum');
+    const presentation = document.getElementById('presentation');
+    const previousButton = document.getElementById('prev');
+    const nextButton = document.getElementById('next');
+    const mobileLayout = window.matchMedia('(max-width: 900px)');
+    let current = 0;
+    let resizeFrame;
+    function fitDeck() {
+      if (mobileLayout.matches) {
+        shell.style.transform = 'none';
+        shell.style.marginBottom = '0';
+        return;
+      }
+      const viewportWidth = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+      const scale = Math.min(1, (viewportWidth - 32) / 1920);
+      shell.style.transform = 'scale(' + scale + ')';
+      shell.style.marginBottom = ((shell.offsetHeight * scale) - shell.offsetHeight) + 'px';
+    }
+    function scheduleFit() {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(fitDeck);
+    }
+    function updateControls() {
+      previousButton.disabled = current === 0;
+      nextButton.disabled = current === slides.length - 1;
+    }
+    function goTo(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      pageNum.textContent = String(current + 1);
+      updateControls();
+      slides[current].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    previousButton.addEventListener('click', () => goTo(current - 1));
+    nextButton.addEventListener('click', () => goTo(current + 1));
+    document.addEventListener('keydown', (event) => {
+      if (['ArrowRight', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); goTo(current + 1); }
+      if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); goTo(current - 1); }
+      if (event.key === 'Home') { event.preventDefault(); goTo(0); }
+      if (event.key === 'End') { event.preventDefault(); goTo(slides.length - 1); }
+    });
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) { current = slides.indexOf(visible.target); pageNum.textContent = String(current + 1); updateControls(); }
+    }, { threshold: [.35,.6] });
+    slides.forEach(slide => observer.observe(slide));
+    let touchStartX = 0;
+    let touchStartY = 0;
+    presentation.addEventListener('touchstart', (event) => {
+      const touch = event.changedTouches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+    }, { passive: true });
+    presentation.addEventListener('touchend', (event) => {
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - touchStartX;
+      const deltaY = touch.clientY - touchStartY;
+      if (Math.abs(deltaX) > 64 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+        goTo(current + (deltaX < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+    window.addEventListener('resize', scheduleFit, { passive: true });
+    window.addEventListener('orientationchange', scheduleFit, { passive: true });
+    window.addEventListener('load', scheduleFit, { once: true });
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(scheduleFit); }
+    updateControls();
+    fitDeck();
+  </script>
+</body>
+</html>
