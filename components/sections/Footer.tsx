@@ -34,7 +34,7 @@ export function Footer() {
         </div>
       </div>
       <div className="site-footer__bottom">
-        <span>© {new Date().getFullYear()} SILT Institute. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} Flowst by SILT Institute. All rights reserved.</span>
         <div className="site-footer__contact">
           <a className="site-footer__email" href="mailto:info@useflowst.com">
             <EnvelopeSimple size={18} weight="regular" aria-hidden="true" />
