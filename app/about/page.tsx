@@ -35,7 +35,7 @@ export default function AboutPage() {
     <SiteShell>
       <section className="about-hero marketing-container">
         <h1>What makes Flowst <strong>different</strong></h1>
-        <p>We're building Flowst around a different idea of progress: understanding should become usable, human capability should grow alongside AI, and the people closest to learning should keep authority.</p>
+        <p>Flowst is being built by the SILT Institute around the need for a more supportive approach to learning, on the thesis of how Technology can help add a personalized feedback layer tailored to each student's learning style and cognitive strenght at scale without additional workload on the Educator.</p>
         <nav className="about-hero__pagination" aria-label="Jump to Flowst beliefs">
           {beliefs.map((belief, index) => <a href={`#belief-${index + 1}`} key={belief.title} aria-label={`Belief ${index + 1}: ${belief.title}`}><span>{String(index + 1).padStart(2, "0")}</span></a>)}
         </nav>
