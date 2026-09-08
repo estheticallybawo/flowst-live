@@ -11,6 +11,7 @@ const SOFT: Record<AgentId, string> = {
   kyla: "var(--agent-kyla-soft)",
   neo: "var(--agent-neo-soft)",
   amira: "var(--agent-amira-soft)",
+  nyles: "var(--agent-nyles-soft)",
   kai: "var(--agent-kai-soft)",
 };
 const GLOW: Record<AgentId, string> = {
@@ -18,6 +19,7 @@ const GLOW: Record<AgentId, string> = {
   kyla: "var(--glow-kyla)",
   neo: "var(--glow-neo)",
   amira: "var(--glow-amira)",
+  nyles: "var(--glow-nyles)",
   kai: "var(--glow-kai)",
 };
 

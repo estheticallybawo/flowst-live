@@ -4,8 +4,8 @@ import { SiteShell } from "@/components/marketing/SiteShell";
 import { Eyebrow } from "@/components/marketing/Primitives";
 
 export const metadata: Metadata = {
-  title: "Partner with Pebbles and Flowst | Build memorable learning experiences",
-  description: "Explore the planned Pebbles Education Partner Network and other ways to help bring Flowst, Pebbles’ first intelligent learning product, into schools and communities.",
+  title: "Partner with the SILT ecosystem | Flowst and Pebbles",
+  description: "Partner with the emerging SILT Institute across Flowst technology, Pebbles experiences, research, and existing learning infrastructure.",
 };
 
 const partnerPaths = [
@@ -13,7 +13,7 @@ const partnerPaths = [
     id: "education-partners",
     name: "Prospective Pebbles Education Partners",
     copy: "Express interest in a planned network that will prepare independent partners to introduce Flowst to schools through trusted local relationships.",
-    opportunities: ["Complete product, AI-literacy, and safeguarding preparation", "Introduce Flowst to authorized school decision-makers", "Support the commercial handoff while Pebbles retains contracts, pricing, billing, and onboarding"],
+    opportunities: ["Complete product, AI-literacy, and safeguarding preparation", "Introduce Flowst to authorized school decision-makers", "Support a responsible commercial handoff within the planned SILT ecosystem"],
   },
   {
     id: "educators",
@@ -24,8 +24,8 @@ const partnerPaths = [
   {
     id: "communities",
     name: "Community leaders & venue owners",
-    copy: "Create welcoming places where young people can learn, play, and build confidence together.",
-    opportunities: ["Host facilitated learning sessions", "Explore creative learning with Flowst Canvas and Neo", "Adapt experiences to local needs and interests"],
+    copy: "Create welcoming places where young people can learn, make, and build confidence together.",
+    opportunities: ["Host facilitated learning sessions", "Explore visual learning with Flowst Canvas or project building with Flowst Projects", "Adapt experiences to local needs and interests"],
   },
   {
     id: "investors",
@@ -37,20 +37,20 @@ const partnerPaths = [
     id: "builders",
     name: "Engineers & builders",
     copy: "Work with us on the systems that make adaptive, accessible learning dependable in practice.",
-    opportunities: ["Develop learning and agent interactions", "Improve accessibility and privacy infrastructure", "Prototype tools for schools, homes, and communities"],
+    opportunities: ["Develop learning and agent interactions", "Improve accessibility and privacy infrastructure", "Prototype tools for School, Home, Canvas, and Projects"],
   },
   {
     id: "institutions",
     name: "Institutions & research organizations",
-    copy: "Study, evaluate, and strengthen how Flowst supports learning across different settings and learner needs.",
-    opportunities: ["Design evidence-led pilots", "Evaluate learning and participation outcomes", "Explore curriculum, accessibility, and responsible AI"],
+    copy: "Help SILT Research and SILT Labs study, experiment, and strengthen how learning technology can support different settings and learner needs.",
+    opportunities: ["Shape carefully scoped research questions and experiments", "Evaluate learning and participation outcomes", "Explore curriculum, accessibility, and responsible AI"],
   },
 ] as const;
 
 const reasons = [
   { title: "Shape the foundations", copy: "Flowst is still at a stage where thoughtful partners can influence the product, evidence model, and safeguards, not simply adopt a finished system." },
-  { title: "Test across real contexts", copy: "Learning changes between classrooms, homes, and community spaces. Partnerships help us understand what should adapt and what must remain consistent." },
-  { title: "Build evidence before scale", copy: "We want product decisions, personalized feedback, and learner support to be grounded in careful evaluation, privacy, and human oversight." },
+  { title: "Test across real contexts", copy: "Learning changes across classrooms, homes, maker spaces, and communities. Partnerships through existing infrastructure help us understand what should adapt and what must remain consistent." },
+  { title: "Build responsibly before scale", copy: "We intend to ground product decisions, personalized feedback, and learner support in careful evaluation, privacy, and human oversight." },
 ] as const;
 
 const questions = [
@@ -68,7 +68,7 @@ export default function PartnershipsPage() {
       <section className="partnership-hero marketing-container">
         <div className="partnership-hero__copy">
           <h1>Built with the people <strong>learning depends on.</strong></h1>
-          <p>Pebbles is building an ecosystem around memorable, joyful learning. Flowst, its first intelligent learning product, works with educators, communities, institutions, builders, investors, and future education partners to reach real learning environments responsibly.</p>
+          <p>SILT Institute is developing a research-led ecosystem around better learning. Through Flowst, its technology arm, and Pebbles, its experiential arm, SILT seeks to work with educators, communities, institutions, builders, and aligned partners through existing infrastructure in Nigeria, Africa, and across the Global South.</p>
           <div className="marketing-actions">
             <Button variant="accent" href="/support/contact?reason=partnership">Start a partnership conversation</Button>
             <Button variant="ghost" href="#partnership-paths">Explore ways to partner</Button>
@@ -87,7 +87,7 @@ export default function PartnershipsPage() {
       <section className="partnership-paths marketing-container" id="partnership-paths" aria-labelledby="partnership-paths-title">
         <aside className="partnership-paths__rail">
           <Eyebrow>Ways to partner</Eyebrow>
-          <h2 id="partnership-paths-title">Partners can help bring the Pebbles mission into real learning environments.</h2>
+          <h2 id="partnership-paths-title">Partners can help bring the SILT mission into real learning environments.</h2>
           <ol>
             {partnerPaths.map((path, index) => (
               <li key={path.id}><a href={`#${path.id}`} aria-label={`Jump to ${path.name}`}>{String(index + 1).padStart(2, "0")}</a></li>
@@ -120,7 +120,7 @@ export default function PartnershipsPage() {
         <div className="partnership-faq__lead">
           <Eyebrow>Common questions</Eyebrow>
           <h2 id="partnership-faq-title">A useful partnership starts with clear expectations.</h2>
-          <p>Flowst is early. We define the scope, responsibilities, and expected benefit of each collaboration before it begins.</p>
+          <p>SILT and Flowst are early. We define the scope, responsibilities, human oversight, and expected benefit of each collaboration before it begins.</p>
         </div>
         <div className="partnership-faq__questions">
           {questions.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}
@@ -128,7 +128,7 @@ export default function PartnershipsPage() {
       </section>
 
       <section className="partnership-closing marketing-container">
-        <p>If you want to become a future Pebbles Education Partner, or you teach, build, fund, research, or lead a community, tell us how you want to help make learning memorable.</p>
+        <p>If you want to become a future education partner, or you teach, build, fund, research, or lead a community, tell us how you want to strengthen learning through the SILT ecosystem.</p>
         <h2>Talk with us about a partnership.</h2>
         <Button variant="accent" href="/support/contact?reason=partnership">Start a partnership conversation</Button>
       </section>

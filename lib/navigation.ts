@@ -16,6 +16,7 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
       { label: "Flowst School", href: "/school", description: "Teacher-governed adaptive classroom experiences." },
       { label: "Flowst Home", href: "/home-learning", description: "Personal learning that continues with you." },
       { label: "Flowst Canvas", href: "/games", description: "Artistic expression and visual learning with Neo." },
+      { label: "Flowst Projects", href: "/projects", description: "Challenge-led physical and digital product building with Nyles." },
     ],
   },
   {
@@ -33,6 +34,7 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
       { label: "Kyla · Clarifies", href: "/agents/kyla", description: "Makes difficult concepts clearer and surfaces misconceptions." },
       { label: "Amira · Teaches", href: "/agents/amira", description: "Guides learning through voice, text, questions, and hints." },
       { label: "Neo · Visualizes", href: "/agents/neo", description: "Turns abstract ideas into visual and interactive experiences." },
+      { label: "Nyles · Builds", href: "/agents/nyles", description: "Turns ideas into practical projects through guided planning and iteration." },
       { label: "Kai · Interprets", href: "/agents/kai", description: "Finds learning evidence and helps make progress visible." },
     ],
   },

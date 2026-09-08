@@ -11,12 +11,14 @@ export function NotifyButton({ source, label = "Get Notified" }: { source: strin
 
 export function MarketingActions({
   source,
+  primaryLabel,
   demo = false,
   secondaryHref,
   secondaryLabel,
   secondaryFirst = false,
 }: {
   source: string;
+  primaryLabel?: string;
   demo?: boolean;
   secondaryHref?: string;
   secondaryLabel?: string;
@@ -29,7 +31,7 @@ export function MarketingActions({
   return (
     <div className="marketing-actions">
       {secondaryFirst ? secondaryAction : null}
-      <NotifyButton source={source} />
+      <NotifyButton source={source} label={primaryLabel} />
       {demo ? <Button variant="ghost" href={DEMO_GATE_URL}>Try the current learning demo</Button> : null}
       {!secondaryFirst ? secondaryAction : null}
     </div>

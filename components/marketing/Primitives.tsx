@@ -47,12 +47,12 @@ export function VisualPanel({ label, title, items, tone = "blue" }: { label: str
   </div>;
 }
 
-export function ClosingStatement({ title, copy, source, secondaryHref, secondaryLabel, secondaryFirst = false }: { title: string; copy: string; source: string; secondaryHref?: string; secondaryLabel?: string; secondaryFirst?: boolean; }) {
+export function ClosingStatement({ title, copy, source, primaryLabel, secondaryHref, secondaryLabel, secondaryFirst = false }: { title: string; copy: string; source: string; primaryLabel?: string; secondaryHref?: string; secondaryLabel?: string; secondaryFirst?: boolean; }) {
   return <section className="closing-statement marketing-container">
     <div className="closing-statement__copy">
       <p className="closing-statement__intro">{copy}</p>
       <h2>{title}</h2>
-      <MarketingActions source={source} secondaryHref={secondaryHref} secondaryLabel={secondaryLabel} secondaryFirst={secondaryFirst} />
+      <MarketingActions source={source} primaryLabel={primaryLabel} secondaryHref={secondaryHref} secondaryLabel={secondaryLabel} secondaryFirst={secondaryFirst} />
     </div>
     <div className="closing-statement__image">
       {/* eslint-disable-next-line @next/next/no-img-element */}

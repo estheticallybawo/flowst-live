@@ -5,8 +5,8 @@ import { ClosingStatement, Eyebrow } from "@/components/marketing/Primitives";
 import { AGENTS } from "@/lib/agents";
 
 export const metadata: Metadata = {
-  title: "Flowst Agents | Five connected roles",
-  description: "Meet Miro, Kyla, Amira, Neo, and Kai, the five agents shaping one connected Flowst learning experience.",
+  title: "Flowst Agents | Six connected roles",
+  description: "Meet Miro, Kyla, Amira, Neo, Nyles, and Kai, the six agents shaping one connected Flowst learning experience.",
 };
 
 const collaborationSteps = [
@@ -14,6 +14,7 @@ const collaborationSteps = [
   { name: "Kyla", action: "Clarify" },
   { name: "Amira", action: "Teach" },
   { name: "Neo", action: "Visualize" },
+  { name: "Nyles", action: "Build" },
   { name: "Kai", action: "Interpret" },
 ] as const;
 
@@ -21,7 +22,7 @@ export default function AgentsPage() {
   return (
     <SiteShell>
       <section className="agents-hero marketing-container">
-        <h1>Five agents. One <strong>connected</strong> learning experience.</h1>
+        <h1>Six agents. One <strong>connected</strong> learning experience.</h1>
         <p>Each agent has a specific job and uses only the context needed for that job. People remain in control of the learning experience.</p>
         <nav className="agents-hero__pagination" aria-label="Jump to a Flowst agent">
           {AGENTS.map((agent, index) => (
@@ -83,7 +84,7 @@ export default function AgentsPage() {
       <section className="agents-collaboration marketing-container" aria-labelledby="agents-collaboration-title">
         <Eyebrow>How they collaborate</Eyebrow>
         <h2 id="agents-collaboration-title">Context moves. Authority stays clear.</h2>
-        <p>Miro prepares the route. Kyla clarifies the core concept. Amira teaches through dialogue. Neo makes relationships visible. Kai turns activity into useful evidence.</p>
+        <p>Miro prepares the route. Kyla clarifies the core concept. Amira teaches through dialogue. Neo makes relationships visible. Nyles turns ideas into projects. Kai turns activity into useful evidence.</p>
         <div className="agents-collaboration__path" aria-label="The connected agent sequence">
           {collaborationSteps.map((step, index) => (
             <span key={step.name}>

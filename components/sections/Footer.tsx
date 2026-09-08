@@ -17,8 +17,8 @@ export function Footer() {
           <img src="/assets/brand/flowst-mark-black.png" alt="" />
           <span>Flowst</span>
         </Link>
-        <p>Personalized, immersive, adaptive learning across school, home, and artistic expression.</p>
-        <p>Flowst is the first intelligent learning product by Pebbles.</p>
+        <p>Personalized, immersive, adaptive learning across school, home, visual expression, and project building.</p>
+        <p>Flowst is the technology arm of SILT Institute, alongside Pebbles, its experiential learning arm.</p>
       </div>
       <div className="site-footer__links">
         {NAVIGATION_GROUPS.map((group) => (
@@ -34,7 +34,7 @@ export function Footer() {
         </div>
       </div>
       <div className="site-footer__bottom">
-        <span>© {new Date().getFullYear()} Flowst</span>
+        <span>© {new Date().getFullYear()} SILT Institute. All rights reserved.</span>
         <div className="site-footer__contact">
           <a className="site-footer__email" href="mailto:info@useflowst.com">
             <EnvelopeSimple size={18} weight="regular" aria-hidden="true" />

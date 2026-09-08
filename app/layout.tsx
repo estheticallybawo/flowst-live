@@ -7,12 +7,12 @@ const albertSans = Albert_Sans({ subsets: ["latin"], weight: ["400","500","600"]
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Flowst | Learning experiences that adapt", template: "%s" },
-  description: "Flowst is the intelligence layer by Pebbles, creating personalized, immersive, adaptive experiences across school, home, and artistic expression.",
+  description: "Flowst is SILT Institute's technology arm, creating personalized, immersive, adaptive experiences across school, home, visual expression, and project building.",
   applicationName: "Flowst",
-  keywords: ["adaptive learning","active learning","teacher-governed AI","creative learning","personalized learning"],
+  keywords: ["adaptive learning","active learning","teacher-governed AI","creative learning","personalized learning","project-based learning","human-AI interaction"],
   authors: [{ name: "Flowst" }],
-  openGraph: { type: "website", url: SITE_URL, siteName: "Flowst", title: "Flowst | Learning experiences that adapt", description: "The first intelligent learning product by Pebbles, across school, home, and artistic expression.", images: [{ url: "/assets/brand/flowsthero.png", width: 1731, height: 1009, alt: "Flowst learning experience" }] },
-  twitter: { card: "summary_large_image", title: "Flowst | Learning experiences that adapt", description: "The first intelligent learning product by Pebbles, across school, home, and artistic expression.", images: ["/assets/brand/flowsthero.png"] },
+  openGraph: { type: "website", url: SITE_URL, siteName: "Flowst", title: "Flowst | Learning experiences that adapt", description: "Four connected Flowst experiences from SILT Institute, across school, home, visual expression, and project building.", images: [{ url: "/assets/brand/flowsthero.png", width: 1731, height: 1009, alt: "Flowst learning experience" }] },
+  twitter: { card: "summary_large_image", title: "Flowst | Learning experiences that adapt", description: "Four connected Flowst experiences from SILT Institute, across school, home, visual expression, and project building.", images: ["/assets/brand/flowsthero.png"] },
   icons: { icon: "/favicon.ico" },
 };
 export const viewport: Viewport = { themeColor: "#F7FAFF", width: "device-width", initialScale: 1 };

@@ -8,7 +8,7 @@ test("personalized feedback is a core adaptation principle", () => {
   assert.match(source, /what is secure/i);
   assert.match(source, /what remains unclear/i);
   assert.match(source, /what to try next/i);
-  assert.match(source, /five agent roles/);
+  assert.match(source, /six agent roles/);
   assert.match(source, /ProductEditorialLayout/);
 });
 

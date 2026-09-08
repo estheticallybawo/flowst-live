@@ -12,6 +12,7 @@ const GLOWS: Record<AgentId, string> = {
   kyla: "var(--glow-kyla)",
   neo: "var(--glow-neo)",
   amira: "var(--glow-amira)",
+  nyles: "var(--glow-nyles)",
   kai: "var(--glow-kai)",
 };
 

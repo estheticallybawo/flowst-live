@@ -16,7 +16,7 @@ export interface ProductEditorialChapter {
 }
 
 interface ProductEditorialLayoutProps {
-  product: "school" | "home" | "games" | "adaptation";
+  product: "school" | "home" | "games" | "projects" | "adaptation";
   productName: string;
   title: string;
   accent: string;

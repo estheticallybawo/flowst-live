@@ -5,7 +5,7 @@ import { ClosingStatement, Eyebrow, LinkArrow, PageHero } from "@/components/mar
 
 export const metadata: Metadata = {
   title: "Flowst | Learning experiences that adapt",
-  description: "Personalized, immersive learning experiences across Flowst School, Flowst Home, and Flowst Canvas."
+  description: "Personalized, immersive learning across Flowst School, Flowst Home, Flowst Canvas, and Flowst Projects."
 };
 
 const products = [
@@ -33,6 +33,14 @@ const products = [
     href: "/games",
     points: ["Create visually", "Explore with Neo", "Keep work private"],
   },
+  {
+    number: "04",
+    eyebrow: "Flowst Projects",
+    title: "Learn by making.",
+    copy: "Take on purposeful challenges and build physical or digital products with Nyles, one considered step at a time.",
+    href: "/projects",
+    points: ["Challenge-led", "Physical or digital", "Coming soon"],
+  },
 ];
 
 const agents = [
@@ -40,11 +48,12 @@ const agents = [
   { name: "Kyla", role: "Builds clarity through text-based interaction using socratic-style questioning", image: "/assets/mascots/kyla/kyla-avatar.png" },
   { name: "Amira", role: "Teaches through voice conversation for Active recall and vocal reinforcements", image: "/assets/mascots/amira/avatar.png" },
   { name: "Neo", role: "Helps explore visual creativity on a digital canvas", image: "/assets/mascots/neo/avatar.png" },
+  { name: "Nyles", role: "Builds ideas into practical physical or digital projects", image: "/assets/mascots/nyles/avatar.png" },
   { name: "Kai", role: "Assesses learning interaction, finds gaps and suggests improvement approach", image: "/assets/mascots/kai/avatar.png" },
 ];
 
 const faqs = [
-  ["What is Flowst?", "Flowst is a connected set of adaptive learning experiences for school, home, and shared play."],
+  ["What is Flowst?", "Flowst is four connected learning experiences: School, Home, Canvas, and Projects."],
   ["Does Flowst replace teachers?", "No. In Flowst School, teachers define objectives, review experiences, and retain authority over instructional decisions."],
   ["How does Flowst personalize learning?", "Flowst responds to observable evidence such as recall, explanation, application, and support needed, not fixed learning-style labels."],
 ];
@@ -53,21 +62,22 @@ export default function HomePage() {
   return (
     <SiteShell>
       <PageHero
-        eyebrow="School · Home · Canvas"
+        eyebrow="School · Home · Canvas · Projects"
         title={<>Learning experiences <span className="home-hero__accent">that adapt.</span></>}
-        intro="Personalized, immersive learning for the classroom, the home, and the moments learners choose to think and create visually."
+        intro="Personalized, immersive learning for the classroom, the home, visual expression, and purposeful physical or digital projects."
         source="useflowst.com/home"
         demo
         className="home-page-hero"
       >
-        <div className="hero-learning-scene" aria-label="Five Flowst agents shaping one connected learning experience">
+        <div className="hero-learning-scene" aria-label="Six Flowst agents shaping one connected learning experience">
           <div className="hero-learning-scene__signal">
             <p><span aria-hidden="true" />Learning in motion</p>
-            <strong>One idea.<br />More ways to make it click.</strong>
+            <strong>More ways<br />to make concepts click.</strong>
             <div aria-label="Connected Flowst experiences">
               <span>School</span>
               <span>Home</span>
               <span>Canvas</span>
+              <span>Projects</span>
             </div>
           </div>
           <div className="hero-learning-scene__agents" aria-hidden="true">
@@ -80,15 +90,15 @@ export default function HomePage() {
               />
             ))}
           </div>
-          <p className="hero-learning-scene__caption">Prepare · clarify · teach · visualize · understand</p>
+      
         </div>
       </PageHero>
 
       <section className="product-index marketing-container" aria-labelledby="product-index-title">
         <div className="section-lead">
-          <Eyebrow>Three connected experiences</Eyebrow>
+          <Eyebrow>Four connected experiences</Eyebrow>
           <h2 id="product-index-title">Start where learning happens.</h2>
-          <p>Each product has a distinct role. Together, they keep purpose, progress, and participation connected.</p>
+          <p>School, Home, Canvas, and Projects each support a distinct part of learning. Together, they keep purpose, progress, participation, and making connected.</p>
         </div>
         <div className="product-index__list">
           {products.map((product) => (
@@ -109,15 +119,15 @@ export default function HomePage() {
         <div className="section-lead">
           <Eyebrow>About Flowst</Eyebrow>
           <h2>Why we’re unique. Why Flowst. Why now.</h2>
-          <p>Flowst connects School, Home, and Canvas through adaptive learning experiences grounded in evidence, strengthened by specialized agents, and shaped by human authority.</p>
-          <LinkArrow href="/about">Explore the Flowst story</LinkArrow>
+          <p>Flowst connects School, Home, Canvas, and Projects through adaptive learning experiences grounded in evidence, strengthened by specialized agents, and shaped by human authority. It is the technology arm of the emerging SILT Institute.</p>
+          <LinkArrow href="/about#silt-institute">Explore Flowst and SILT</LinkArrow>
         </div>
       </section>
       <section className="narrative-block marketing-container">
         <div className="section-lead">
-          <Eyebrow>Five connected agents</Eyebrow>
+          <Eyebrow>Six connected agents</Eyebrow>
           <h2>One responsibility each.</h2>
-          <p>Miro, Kyla, Amira, Neo, and Kai prepare, clarify, teach, visualize, and interpret progress without blurring their boundaries.</p>
+          <p>Miro, Kyla, Amira, Neo, Nyles, and Kai prepare, clarify, teach, visualize, build, and interpret without blurring their boundaries.</p>
           <LinkArrow href="/agents">Meet the agents</LinkArrow>
         </div>
         <div className="agent-sequence">

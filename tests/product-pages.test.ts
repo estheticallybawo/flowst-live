@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 const pages = [
   ["app/school/page.tsx", "flowst-school.png"],
   ["app/home-learning/page.tsx", "flowst-home.png"],
   ["app/games/page.tsx", "flowst-games.png"],
+  ["app/projects/page.tsx", "flowst-projects.png"],
 ] as const;
 
 test("the adaptation page shares the editorial structure without a product cover image", () => {
@@ -20,6 +21,7 @@ test("product pages use the shared editorial structure and their own artwork", (
     assert.match(source, /ProductEditorialLayout/);
     assert.match(source, new RegExp(artwork.replace(".", "\\.")));
     assert.match(source, /chapters=\{chapters\}/);
+    assert.ok(existsSync(`public/assets/products/${artwork}`));
   }
 });
 
@@ -39,4 +41,23 @@ test("the product editorial system includes numbered navigation and a sticky cha
   assert.match(component, /product-editorial__rail/);
   assert.match(styles, /\.product-editorial__rail\s*\{[\s\S]*position:\s*sticky/);
   assert.match(styles, /@media \(max-width: 620px\)[\s\S]*\.product-editorial__chapter/);
+});
+test("Flowst Projects is a standalone coming-soon Nyles use case", () => {
+  const source = readFileSync("app/projects/page.tsx", "utf8");
+  assert.match(source, /Flowst Projects/);
+  assert.match(source, /junior and senior secondary learners/);
+  assert.match(source, /physical product, digital product/);
+  assert.match(source, /Nyles · Co-Build Agent · Coming soon/);
+  assert.match(source, /Imagine, Plan, Build, Improve/);
+  assert.match(source, /does not operate equipment/);
+  assert.match(source, /Get project updates/);
+  assert.doesNotMatch(source, /Try Nyles/);
+});
+
+test("Nyles project chapters do not leak into School, Home, or Canvas", () => {
+  for (const pagePath of ["app/school/page.tsx", "app/home-learning/page.tsx", "app/games/page.tsx"]) {
+    const source = readFileSync(pagePath, "utf8");
+    assert.doesNotMatch(source, /school-projects|home-projects|canvas-projects/);
+    assert.doesNotMatch(source, /Co-Build Projects with Nyles/);
+  }
 });

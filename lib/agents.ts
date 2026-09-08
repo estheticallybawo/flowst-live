@@ -1,7 +1,7 @@
-export type AgentId = "miro" | "kyla" | "amira" | "neo" | "kai";
+export type AgentId = "miro" | "kyla" | "amira" | "neo" | "nyles" | "kai";
 
 export type FeatureStatus = "Live" | "Coming soon" | "Beta" | "Deprecated";
-export type ContextLabel = "Prepares the experience" | "Builds clarity" | "Teaches through conversation" | "Makes learning visual" | "Finds learning evidence";
+export type ContextLabel = "Prepares the experience" | "Builds clarity" | "Teaches through conversation" | "Makes learning visual" | "Builds projects with you" | "Finds learning evidence";
 
 export interface AgentFlowStep { title: string; description?: string; }
 export interface AgentModel { name: string; voice?: string; }
@@ -42,7 +42,7 @@ export const AGENTS: readonly AgentProfile[] = [
     flow: [
       { title: "Ground", description: "Begin with teacher-approved or learner-chosen material." },
       { title: "Plan", description: "Shape a focused route around objectives, evidence, and time." },
-      { title: "Coordinate", description: "Bring in Kyla, Amira, Neo, and Kai when their roles are useful." },
+      { title: "Coordinate", description: "Bring in Kyla, Amira, Neo, Nyles, and Kai when their roles are useful." },
       { title: "Continue", description: "Carry relevant context into the next experience." },
     ],
     model: { name: "Flowst orchestration layer" },
@@ -122,6 +122,30 @@ export const AGENTS: readonly AgentProfile[] = [
     teachingNotes: ["Neo's classroom work is reviewable by the teacher.", "Visuals are an option, not a claim about a fixed visual learning style."],
     tags: ["Visuals", "Diagrams", "Interaction"],
     assets: { avatar: "/assets/mascots/neo/avatar.png", portrait: "/assets/mascots/neo/portrait.png" },
+  },
+  {
+    id: "nyles",
+    name: "Nyles",
+    role: "Co-Build Agent",
+    world: "Ideas and projects",
+    status: "Coming soon",
+    contextLabel: "Builds projects with you",
+    summary: "Nyles helps learners shape an idea into a practical physical or digital project, then plan, build, test, and improve it one step at a time.",
+    promise: "Turn ideas into projects.",
+    personality: ["Encouraging", "Practical", "Inventive", "Resourceful"],
+    bestFor: ["Defining a clear project goal", "Breaking work into achievable steps", "Selecting suitable tools and materials", "Documenting, testing, and improving a build"],
+    flowName: "Co-Build Projects with Nyles",
+    flow: [
+      { title: "Imagine", description: "Turn an interest, need, or rough idea into a project worth making." },
+      { title: "Plan", description: "Define the outcome, materials, tools, steps, constraints, and signs of success." },
+      { title: "Build", description: "Guide the learner through one manageable step at a time while they do the work." },
+      { title: "Improve", description: "Test the result, reflect on what happened, and decide what to change next." },
+    ],
+    model: { name: "Project co-building layer", voice: "Encouraging, practical, and clear" },
+    goals: ["Make ideas actionable", "Build planning and making confidence", "Support thoughtful iteration", "Keep real-world responsibility appropriately human"],
+    teachingNotes: ["Nyles provides plans and guidance; the learner remains the maker and decision-maker.", "Physical work should happen with appropriate adult, teacher, specialist, or workplace oversight."],
+    tags: ["Projects", "Making", "Iteration"],
+    assets: { avatar: "/assets/mascots/nyles/avatar.png", portrait: "/assets/mascots/nyles/portrait.png" },
   },
   {
     id: "kai",

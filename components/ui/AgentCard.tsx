@@ -9,6 +9,7 @@ const AGENT_PILL_COLORS: Record<AgentId, PillColor> = {
   miro: "lavender",
   kyla: "blue",
   neo: "blue",
+  nyles: "amber",
   amira: "orange",
   kai: "mint",
 };

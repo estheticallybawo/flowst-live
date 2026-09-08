@@ -11,6 +11,7 @@ const GUIDE_COPY: Record<AgentId, string> = {
   kyla: "Kyla finds the clearest way into a difficult concept before practice continues.",
   neo: "Neo makes relationships visible through purposeful diagrams and interactive activities.",
   amira: "Amira teaches through grounded conversation, guided questions, text, and voice.",
+  nyles: "Nyles turns ideas into practical projects through planning, making, testing, and improvement.",
   kai: "Kai turns recall, explanation, and application into useful evidence of progress.",
 };
 

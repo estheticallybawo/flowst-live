@@ -53,16 +53,16 @@ test("slide three connects the Pebbles problem to the Flowst case study", () => 
   assert.match(product, /Meet Flowst/);
   assert.match(product, /What Flowst does/);
   assert.match(product, /Why it is different/);
-  assert.match(product, /Five specialist agents work as one learning-support system/);
+  assert.match(product, /Six specialist agents work as one learning-support system/);
   assert.match(product, /Teachers still set the objectives/);
   assert.doesNotMatch(product, /Why now/);
 });test("slide six presents the specialist agents as the key differentiator", () => {
   const solution = slide(6);
-  for (const [agent, role] of [["Miro", "Prepares"], ["Kyla", "Clarifies"], ["Amira", "Teaches"], ["Neo", "Visualizes"], ["Kai", "Interprets"]]) {
+  for (const [agent, role] of [["Miro", "Prepares"], ["Kyla", "Clarifies"], ["Amira", "Teaches"], ["Neo", "Visualizes"], ["Nyles", "Builds"], ["Kai", "Interprets"]]) {
     assert.ok(solution.includes(agent), "missing " + agent);
     assert.ok(solution.includes(role), "missing " + role);
   }
-  for (const asset of ["/assets/mascots/miro/avatar.png", "/assets/mascots/kyla/kyla-avatar.png", "/assets/mascots/amira/avatar.png", "/assets/mascots/neo/avatar.png", "/assets/mascots/kai/avatar.png"]) {
+  for (const asset of ["/assets/mascots/miro/avatar.png", "/assets/mascots/kyla/kyla-avatar.png", "/assets/mascots/amira/avatar.png", "/assets/mascots/neo/avatar.png", "/assets/mascots/nyles/avatar.png", "/assets/mascots/kai/avatar.png"]) {
     assert.ok(solution.includes(asset), "missing mascot " + asset);
   }
   for (const description of [
@@ -216,7 +216,7 @@ test("slides ten through twelve present retention, founder insights, and the Peb
   assert.match(founder, /alt="Esther Bawo Tsotso, founder of Pebbles and creator of Flowst"/);
   assert.equal((founder.match(/class="founder-proof"/g) ?? []).length, 5);
   for (const proof of ["Design has been my craft since seventeen", "I learned both the reach and the limit of one teacher", "Teaching mathematics shaped how I solve problems", "I designed Flowst as a system—not a chatbot", "I built Flowst from a personal pain point"]) assert.ok(founder.includes(proof), `missing founder proof: ${proof}`);
-  for (const detail of ["employed there within a month to design logos and business materials", "whether every child genuinely understood", "burned me out", "mathematics teacher regularly asked me to teach the class", "problem-solving skills and pattern recognition", "Five specialized agents", "five years of dedicated self-directed online learning", "chronic mental fatigue", "learning science, pedagogy, retrieval practice, and Socratic questioning", "foundation of Flowst\&apos;s multi-agent architecture"]) assert.ok(founder.includes(detail), `missing founder proof detail: ${detail}`);
+  for (const detail of ["employed there within a month to design logos and business materials", "whether every child genuinely understood", "burned me out", "mathematics teacher regularly asked me to teach the class", "problem-solving skills and pattern recognition", "Six specialized agents", "five years of dedicated self-directed online learning", "chronic mental fatigue", "learning science, pedagogy, retrieval practice, and Socratic questioning", "foundation of Flowst\&apos;s multi-agent architecture"]) assert.ok(founder.includes(detail), `missing founder proof detail: ${detail}`);
   assert.doesNotMatch(founder, /pebbles-fact|Fifteen facts/);
   const ask = slide(13);  assert.ok(ask.toLowerCase().includes("$170k"));
   for (const use of ["Flowst product iteration", "AI inference, infrastructure, and architecture", "Learning evidence, research, and evaluation", "Patent filings, safeguarding, privacy, and IP protection", "Pebbles brand storytelling", "Partner recruitment, training", "Partner-led school distribution"]) assert.ok(ask.includes(use));

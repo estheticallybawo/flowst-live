@@ -67,7 +67,7 @@ export default function AdaptationPage() {
 
       <ClosingStatement
         title="Adaptive learning should remain understandable."
-        copy="Explore the five agent roles that turn trusted context and learning activity into a connected experience."
+        copy="Explore the six agent roles that turn trusted context, ideas, and learning activity into a connected experience."
         source="useflowst.com/adaptation"
         secondaryHref="/agents"
         secondaryLabel="Meet the agents"
