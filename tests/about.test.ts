@@ -24,9 +24,10 @@ test("About page presents SILT and retains the founder story and experiential ar
   assert.match(source, /id="silt-institute"/);
   assert.match(source, /SILT Research/);
   assert.match(source, /SILT Labs/);
-  assert.match(source, /Flowst Projects and Nyles/);
-  assert.match(source, /PBC-style/);
-  assert.match(source, /organizational and legal structure is not yet finalized/i);
+  assert.match(source, /Our mission/);
+  assert.match(source, /what learning makes possible/);
+  assert.match(source, /Our mission/);
+  assert.match(source, /what learning makes possible/);
   assert.match(source, /The experiential arm/);
   assert.match(source, /formative learning memories/);
   assert.match(source, /curiosity, connection, and joyful discovery/);

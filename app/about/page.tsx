@@ -20,13 +20,13 @@ const beliefs = [
 const functions = [
   { number: "01", title: "SILT Research", copy: "Produces evidence and insight by studying learning science, human-AI interaction, project-based learning, assessment, personalization, and learning infrastructure." },
   { number: "02", title: "SILT Labs", copy: "Turns research questions into experiments and prototypes that can inform Flowst and Pebbles over time." },
-  { number: "03", title: "Flowst", copy: "Builds AI-supported learning systems, teacher tools, learning agents, assessment, and personalization across School, Home, Canvas, and Projects—beginning with personalized feedback at scale." },
+  { number: "03", title: "Flowst", copy: "Builds AI-supported learning systems, teacher tools, learning agents, assessment, and personalization across School, Home, Canvas, and Projects,beginning with personalized feedback at scale." },
   { number: "04", title: "Pebbles", copy: "Creates real-world learning networks and experiences through planned and emerging initiatives such as Pebbles Network, Studios, Club, Experiences, Farms, and WeArePebbles." },
 ] as const;
 
 const principles = [
   { title: "Human enhancement", copy: "AI extends human capability; people retain oversight and authority over consequential decisions." },
-  { title: "Infrastructure partnerships", copy: "SILT works through existing education, community, and sector infrastructure rather than attempting to replace it." },
+  { title: "Infrastructure partnerships", copy: "SILT works through existing education, community, and sector infrastructure." },
   { title: "Built from the Global South", copy: "Begin with Nigeria and Africa while developing approaches relevant across the Global South." },
 ] as const;
 
@@ -43,10 +43,11 @@ export default function AboutPage() {
 
       <section className="about-institute marketing-container" id="silt-institute" aria-labelledby="silt-institute-title">
         <div className="about-institute__lead">
-          <Eyebrow>The organization behind Flowst</Eyebrow>
-          <h2 id="silt-institute-title">Research into learning. Learning into practice.</h2>
-          <p>The SILT Institute—Systems for Integrated Learning Technologies—is an emerging research-led organization focused on improving how people learn in an AI-embedded world.</p>
-          <p>SILT Research studies learning science, human-AI interaction, project-based learning, assessment, personalization, and learning infrastructure. SILT Labs turns those questions into experiments and prototypes. Insights from both are intended to inform Flowst, the Institute's technology arm, and Pebbles, its experiential learning arm.</p>
+          <Eyebrow>About the SILT Institute</Eyebrow>
+          <h2 id="silt-institute-title">Research in Education for an AI-embedded world.</h2>
+          <p>The SILT Institute (Systems for Integrated Learning Technologies) is an emerging research-led organization dedicated to improving how people learn in an AI-embedded world.</p>
+          <p>Through SILT Research and SILT Labs, the Institute explores learning science, human-AI interaction, and learning infrastructure to support and strengthen existing education systems.</p>
+          <p>SILT is developing practical applications of this work through Flowst, its multi-agent learning platform, and Pebbles, its network of immersive and experiential learning initiatives.</p>
         </div>
         <div className="about-institute__model" aria-label="Four connected SILT functions">
           {functions.map((item) => <article key={item.title}><span>{item.number}</span><h3>{item.title}</h3><p>{item.copy}</p></article>)}
@@ -56,9 +57,9 @@ export default function AboutPage() {
           {principles.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.copy}</p></article>)}
         </div>
         <div className="about-institute__status">
-          <Eyebrow>Mission-led model</Eyebrow>
-          <h3>A structure intended to sustain the work.</h3>
-          <p>SILT is being developed toward a mission-led, PBC-style structure in which revenue from Flowst can help sustain research, experimentation, and the wider learning mission. The organizational and legal structure is not yet finalized.</p>
+          <Eyebrow>Our mission</Eyebrow>
+          <h3>Make AI a safe and supportive part of learning.</h3>
+          <p>Our mission is to explore how AI can be implemented and orchestrated safely, responsibly, and age-appropriately as a supportive layer for junior and senior secondary education and lifelong learning. We aim to strengthen, rather than replace, existing educational structures, educators, institutions, and human judgment as people prepare for an AI-embedded world.</p>
         </div>
       </section>
 

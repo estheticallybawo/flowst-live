@@ -18,7 +18,7 @@ export function Footer() {
           <span>Flowst</span>
         </Link>
         <p>Personalized, immersive, adaptive learning across school, home, visual expression, and project building.</p>
-        <p>Flowst is the technology arm of SILT Institute, alongside Pebbles, its experiential learning arm.</p>
+        <p>Flowst is built by the SILT Institute</p>
       </div>
       <div className="site-footer__links">
         {NAVIGATION_GROUPS.map((group) => (

@@ -215,7 +215,7 @@ test("slides ten through twelve present retention, founder insights, and the Peb
   assert.match(founder, /\/assets\/esther\.jpg/);
   assert.match(founder, /alt="Esther Bawo Tsotso, founder of Pebbles and creator of Flowst"/);
   assert.equal((founder.match(/class="founder-proof"/g) ?? []).length, 5);
-  for (const proof of ["Design has been my craft since seventeen", "I learned both the reach and the limit of one teacher", "Teaching mathematics shaped how I solve problems", "I designed Flowst as a system—not a chatbot", "I built Flowst from a personal pain point"]) assert.ok(founder.includes(proof), `missing founder proof: ${proof}`);
+  for (const proof of ["Design has been my craft since seventeen", "I learned both the reach and the limit of one teacher", "Teaching mathematics shaped how I solve problems", "I designed Flowst as a system,not a chatbot", "I built Flowst from a personal pain point"]) assert.ok(founder.includes(proof), `missing founder proof: ${proof}`);
   for (const detail of ["employed there within a month to design logos and business materials", "whether every child genuinely understood", "burned me out", "mathematics teacher regularly asked me to teach the class", "problem-solving skills and pattern recognition", "Six specialized agents", "five years of dedicated self-directed online learning", "chronic mental fatigue", "learning science, pedagogy, retrieval practice, and Socratic questioning", "foundation of Flowst\&apos;s multi-agent architecture"]) assert.ok(founder.includes(detail), `missing founder proof detail: ${detail}`);
   assert.doesNotMatch(founder, /pebbles-fact|Fifteen facts/);
   const ask = slide(13);  assert.ok(ask.toLowerCase().includes("$170k"));
