@@ -28,7 +28,7 @@ This gives Flowst a clear educational structure:
 
 | Agent | Role | Main Output |
 |---|---|---|
-| Miro | Orchestrator, memory, study guide, assessment | Study path, questions, score, next step |
+| Miro | Planner, memory, study guide, assessment | Study path, questions, score, next step |
 | Kyla | Theory and concept clarity | vocalization, clear vocal explanations | communicative and can be used to improve speaking and vocal communication
 | Amira | Visual interpretation and image refinement | Generated image, visual memory anchor, Mental model, concept map |
 

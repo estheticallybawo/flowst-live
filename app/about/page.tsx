@@ -27,7 +27,7 @@ const functions = [
 const principles = [
   { title: "Human enhancement", copy: "AI extends human capability; people retain oversight and authority over consequential decisions." },
   { title: "Infrastructure partnerships", copy: "SILT works through existing education, community, and sector infrastructure." },
-  { title: "Built from the Global South", copy: "Begin with Nigeria and Africa while developing approaches relevant across the Global South." },
+  { title: "Built from the Global South", copy: "Built in Nigeria with Africa in mind while developing approaches relevant across the Global South." },
 ] as const;
 
 export default function AboutPage() {
@@ -45,7 +45,7 @@ export default function AboutPage() {
         <div className="about-institute__lead">
           <Eyebrow>About the SILT Institute</Eyebrow>
           <h2 id="silt-institute-title">Research in Education for an AI-embedded world.</h2>
-          <p>The SILT Institute (Systems for Integrated Learning Technologies) is an emerging research-led organization dedicated to improving how people learn in an AI-embedded world.</p>
+          <p>The SILT Institute (Systems for Integrated Learning Technologies) is an emerging research-led organization dedicated to improving how people learn in preparation for an AI-embedded world.</p>
           <p>Through SILT Research and SILT Labs, the Institute explores learning science, human-AI interaction, and learning infrastructure to support and strengthen existing education systems.</p>
           <p>SILT is developing practical applications of this work through Flowst, its multi-agent learning platform, and Pebbles, its network of immersive and experiential learning initiatives.</p>
         </div>
@@ -59,7 +59,7 @@ export default function AboutPage() {
         <div className="about-institute__status">
           <Eyebrow>Our mission</Eyebrow>
           <h3>Make AI a safe and supportive part of learning.</h3>
-          <p>Our mission is to explore how AI can be implemented and orchestrated safely, responsibly, and age-appropriately as a supportive layer for junior and senior secondary education and lifelong learning. We aim to strengthen, rather than replace, existing educational structures, educators, institutions, and human judgment as people prepare for an AI-embedded world.</p>
+          <p>Our mission is to explore how AI can be implemented and orchestrated safely, responsibly, and age-appropriately as a supportive layer for junior and senior secondary education and lifelong learning. We aim to strengthen, existing educational structures, educators, institutions, and human judgment as people prepare for an AI-embedded world.</p>
         </div>
       </section>
 
@@ -73,7 +73,7 @@ export default function AboutPage() {
         <div className="about-founder__copy">
           <Eyebrow>The founder story</Eyebrow><h2>It began with the gap between recognition and explanation.</h2>
           <p>SILT Institute founder Esther Bawo Tsotso could often recognize an answer after years of courses and tutorials, yet explaining the same idea aloud exposed what had not become usable knowledge. Closing the material and explaining it back brought a different kind of clarity, and a question: as AI becomes more capable, how do people become more capable alongside it?</p>
-          <div className="about-founder__notes"><p><strong>Built from Nigeria</strong><span>Esther is a Nigerian software engineer, former educator, and media professional, finishing a Software Engineering degree at Miva Open University.</span></p><p><strong>Built by a learner</strong><span>Flowst grew from firsthand experience with self-directed learning, active explanation, and the need for a more supportive path.</span></p><p><strong>Built by a former teacher</strong><span>Past classroom experience shapes Flowst's pedagogy: begin with clear objectives, ask learners to recall and explain ideas, guide with questions and hints before revealing answers, and adapt the next step from observable evidence.</span></p></div>
+          <div className="about-founder__notes"><p><strong>Built from Nigeria</strong><span>Esther is a Nigerian software engineer, former educator, and media professional, finishing a Software Engineering degree at Miva Open University.</span></p><p><strong>Built by a learner</strong><span>Flowst grew from firsthand experience with self-directed learning, active explanation, and the need for a more supportive path.</span></p><p><strong>Built by a former teacher</strong><span>Past classroom experience shapes Flowst's thesis on how Technology can help add a personalized feedback layer tailored to each student's learning style and cognitive strenght at scale without additional workload on the Educator.</span></p></div>
         </div>
       </section>
 

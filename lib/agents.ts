@@ -30,7 +30,7 @@ export const AGENTS: readonly AgentProfile[] = [
   {
     id: "miro",
     name: "Miro",
-    role: "Learning Orchestrator",
+    role: "Learning Planner",
     world: "Preparation and continuity",
     status: "Live",
     contextLabel: "Prepares the experience",

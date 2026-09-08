@@ -14,11 +14,11 @@ export function Footer() {
       <div className="site-footer__brand">
         <Link href="/" className="site-logo" aria-label="Flowst home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/brand/flowst-mark-black.png" alt="" />
+          <img src="/assets/brand/flowst-mark-blue.png" alt="Flowst Logo" />
           <span>Flowst</span>
         </Link>
         <p>Personalized, immersive, adaptive learning across school, home, visual expression, and project building.</p>
-        <p>Flowst is built by the SILT Institute</p>
+        <p>Flowst is built by the SILT Institute, an emerging research-led organization dedicated to improving how people learn. </p>
       </div>
       <div className="site-footer__links">
         {NAVIGATION_GROUPS.map((group) => (

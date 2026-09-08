@@ -82,7 +82,7 @@ export function Header() {
       <nav className="site-nav" aria-label="Main navigation">
         <Link href="/" className="site-logo" aria-label="Flowst home" onClick={closeAll}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/brand/flowst-mark-black.png" alt="" />
+          <img src="/assets/brand/flowst-mark-blue.png" alt="Flowst Logo" />
           <span>Flowst</span>
         </Link>
 
