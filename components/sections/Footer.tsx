@@ -17,7 +17,7 @@ export function Footer() {
           <img src="/assets/brand/flowst-mark-blue.png" alt="Flowst Logo" />
           <span>Flowst</span>
         </Link>
-        <p>Personalized, immersive, adaptive learning across school, home, visual expression, and project building.</p>
+        <p>Preparing the next generation for an AI-embedded future with personalized, immersive & adaptive learning </p>
         <p>Flowst is built by the SILT Institute, an emerging research-led organization dedicated to improving how people learn. </p>
       </div>
       <div className="site-footer__links">
