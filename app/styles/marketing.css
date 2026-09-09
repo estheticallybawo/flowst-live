@@ -927,9 +927,9 @@
 
 @media (max-width: 620px) {
   .site-footer {
-    width: calc(100% - 1rem);
+    width: calc(100% - .5rem);
     margin-top: 3.5rem;
-    padding: 1.2rem;
+    padding: 1.4rem;
     border-radius: 1.65rem;
   }
 
@@ -948,7 +948,7 @@
   }
 
   .site-footer__top {
-    gap: 1.4rem;
+    gap: 2.25rem;
   }
 
   .site-footer__kicker {
@@ -994,14 +994,15 @@
     min-height: 36px;
     padding-inline: .85rem;
     font-size: .74rem;
+
   }
 
   .site-footer__directory {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .85rem 1rem;
+    gap: 1.15rem 1rem;
     width: min(100%, 23rem);
-    margin-top: 2.4rem;
-    padding-block: .5rem;
+    margin-top: 3rem;
+    padding-block: .65rem;
   }
 
   .site-footer__directory a {
@@ -1009,14 +1010,14 @@
   }
 
   .site-footer__line {
-    margin-top: .65rem;
+    margin-top: 1rem;
   }
 
   .site-footer__wordmark {
     grid-template-columns: 1fr;
     justify-items: center;
-    gap: .55rem;
-    padding-block: 1.25rem;
+    gap: .7rem;
+    padding-block: 1.6rem 1.45rem;
     text-align: center;
   }
 
@@ -1035,8 +1036,9 @@
   .site-footer__bottom {
     grid-template-columns: 1fr;
     justify-items: center;
-    gap: .6rem;
-    font-size: .61rem;
+    gap: .8rem;
+    font-size: .65rem;
+    line-height: 1.45;
     text-align: center;
   }
 
@@ -1048,7 +1050,8 @@
 
 @media (max-width: 400px) {
   .site-footer {
-    padding: 1rem;
+    width: calc(100% - .35rem);
+    padding: 1.25rem 1.15rem;
   }
 
   .site-footer__email {
@@ -1058,6 +1061,7 @@
   .site-footer__cta {
     grid-template-columns: 1fr;
     align-items: start;
+    gap: .4rem;
   }
 
   .site-footer__cta h2,
@@ -1069,26 +1073,17 @@
   }
 
   .site-footer__cta .marketing-button {
-    margin-top: .4rem;
+    margin-top: .55rem;
   }
 
   .site-footer__socials {
-    grid-template-columns: repeat(4, auto);
-    justify-content: space-between;
-  }
-
-  .site-footer__socials span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem 1rem;
   }
 
   .site-footer__directory {
-    gap: .7rem;
-    margin-top: 2rem;
+    gap: 1.1rem .8rem;
+    margin-top: 2.75rem;
   }
 
   .site-footer__wordmark span {
