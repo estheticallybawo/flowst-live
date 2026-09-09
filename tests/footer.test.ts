@@ -57,15 +57,17 @@ test("footer exposes four labeled social links and the SILT legal finish", () =>
 test("footer keeps its chosen dark composition responsive", () => {
   assert.match(styles, /\.site-footer \{[\s\S]*background: #0e131b/);
   assert.match(styles, /\.site-footer::before \{[\s\S]*radial-gradient/);
-  assert.match(styles, /\.site-footer__top \{[\s\S]*grid-template-columns: minmax\(0, 1fr\) minmax\(220px, \.3fr\)/);
-  assert.match(styles, /\.site-footer__directory \{[\s\S]*justify-content: center/);
-  assert.match(styles, /\.site-footer__wordmark \{[\s\S]*justify-content: center[\s\S]*gap: clamp/);
+  assert.match(styles, /\.site-footer__top \{[\s\S]*grid-template-columns: minmax\(0, 1\.4fr\) minmax\(220px, \.6fr\)/);
+  assert.match(styles, /\.site-footer__directory \{[\s\S]*grid-template-columns: repeat\(4/);
+  assert.match(styles, /\.site-footer__wordmark \{[\s\S]*grid-template-columns: minmax\(0, 1fr\) auto/);
   assert.match(styles, /\.site-footer__contact-stack \{[\s\S]*width: fit-content/);
   assert.match(styles, /\.site-footer__socials \{[\s\S]*grid-template-columns: repeat\(4/);
   assert.match(footer, /InstagramLogo/);
   assert.match(footer, /WhatsappLogo/);
-  assert.match(styles, /\.site-footer__directory \{[\s\S]*gap: clamp\(2\.25rem, 8vw, 8rem\)/);
+  assert.match(styles, /@media \(max-width: 980px\)[\s\S]*\.site-footer__directory/);
+  assert.match(styles, /@media \(max-width: 760px\)[\s\S]*\.site-footer__top \{[\s\S]*grid-template-columns: 1fr/);
   assert.match(styles, /@media \(max-width: 620px\)[\s\S]*\.site-footer__directory \{[\s\S]*grid-template-columns: repeat\(2/);
+  assert.match(styles, /@media \(max-width: 620px\)[\s\S]*\.site-footer__wordmark \{[\s\S]*grid-template-columns: 1fr/);
   assert.match(styles, /@media \(max-width: 400px\)[\s\S]*\.site-footer__cta \{[\s\S]*grid-template-columns: 1fr/);
   assert.match(styles, /overflow-wrap: anywhere/);
   assert.doesNotMatch(styles, /\.site-footer__directory \{[^}]*border-(?:top|bottom)/s);
