@@ -5,7 +5,7 @@ import { Eyebrow } from "@/components/marketing/Primitives";
 
 export const metadata: Metadata = {
   title: "Partner with the SILT ecosystem | Flowst and Pebbles",
-  description: "Partner with the emerging SILT Institute across Flowst technology, Pebbles experiences, research, and existing learning infrastructure.",
+  description: "Partner with the emerging SILT INSTITUTE  across Flowst technology, Pebbles experiences, research, and existing learning infrastructure.",
 };
 
 const partnerPaths = [
@@ -68,7 +68,7 @@ export default function PartnershipsPage() {
       <section className="partnership-hero marketing-container">
         <div className="partnership-hero__copy">
           <h1>Built with the people <strong>learning depends on.</strong></h1>
-          <p>SILT Institute is developing a research-led ecosystem around better learning. Through Flowst, its technology arm, and Pebbles, its experiential arm, SILT seeks to work with educators, communities, institutions, builders, and aligned partners through existing infrastructure in Nigeria, Africa, and across the Global South.</p>
+          <p>SILT INSTITUTE  is developing a research-led ecosystem around better learning. Through Flowst, its technology arm, and Pebbles, its experiential arm, SILT seeks to work with educators, communities, institutions, builders, and aligned partners through existing infrastructure in Nigeria, Africa, and across the Global South.</p>
           <div className="marketing-actions">
             <Button variant="accent" href="/support/contact?reason=partnership">Start a partnership conversation</Button>
             <Button variant="ghost" href="#partnership-paths">Explore ways to partner</Button>

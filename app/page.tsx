@@ -94,7 +94,7 @@ export default function HomePage() {
         </div>
       </PageHero>
 
-      <section className="product-index marketing-container" aria-labelledby="product-index-title">
+      <section id="use-cases" className="product-index marketing-container" aria-labelledby="product-index-title">
         <div className="section-lead">
           <Eyebrow>Four connected experiences</Eyebrow>
           <h2 id="product-index-title">Start where learning happens.</h2>
@@ -115,15 +115,15 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-      <section className="narrative-block marketing-container">
+      <section id="about-flowst" className="narrative-block marketing-container">
         <div className="section-lead">
           <Eyebrow>About Flowst</Eyebrow>
           <h2>Why we’re unique. Why Flowst. Why now.</h2>
-          <p>Flowst connects School, Home, Canvas, and Projects through adaptive learning experiences grounded in evidence, strengthened by specialized agents, and shaped by human authority. It is the debut technology of the emerging SILT Institute a research-led organization dedicated to improving how people learn.</p>
+          <p>Flowst connects School, Home, Canvas, and Projects through adaptive learning experiences grounded in evidence, strengthened by specialized agents, and shaped by human authority. It is the debut technology of the emerging SILT INSTITUTE  a research-led organization dedicated to improving how people learn.</p>
           <LinkArrow href="/about#silt-institute">Explore Flowst and SILT</LinkArrow>
         </div>
       </section>
-      <section className="narrative-block marketing-container">
+      <section id="intelligence" className="narrative-block marketing-container">
         <div className="section-lead">
           <Eyebrow>Six connected agents</Eyebrow>
           <h2>One responsibility each.</h2>
@@ -156,7 +156,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="narrative-block narrative-block--faq marketing-container">
+      <section id="support" className="narrative-block narrative-block--faq marketing-container">
         <div className="section-lead">
           <Eyebrow>Common questions</Eyebrow>
           <h2>A little clarity before you explore.</h2>

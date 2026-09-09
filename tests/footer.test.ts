@@ -1,0 +1,73 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+const footer = readFileSync("components/sections/Footer.tsx", "utf8");
+const homepage = readFileSync("app/page.tsx", "utf8");
+const navigation = readFileSync("lib/navigation.ts", "utf8");
+const styles = readFileSync("app/styles/marketing.css", "utf8");
+
+test("footer presents the contact lead and launch-list action", () => {
+  assert.match(footer, /Preparing the next generation of learners for an AI-embedded Future\./);
+  assert.match(footer, /href="mailto:info@useflowst\.com"/);
+  assert.match(footer, />\s*info@useflowst\.com\s*</);
+  assert.match(footer, /<h2>Stay update<\/h2>/);
+  assert.match(footer, /Be the first to know when we launch/);
+  assert.match(footer, /source="useflowst\.com\/footer"/);
+  assert.match(footer, /label="Get Notified"/);
+});
+
+test("footer uses four direct links to stable homepage sections", () => {
+  const links = [
+    ["Use Cases", "use-cases"],
+    ["Intelligence", "intelligence"],
+    ["About Us", "about-flowst"],
+    ["Support", "support"],
+  ];
+
+  for (const [label, id] of links) {
+    assert.match(footer, new RegExp('label: "' + label + '", href: "\\/#' + id + '"'));
+    assert.match(homepage, new RegExp('id="' + id + '"'));
+  }
+
+  assert.match(footer, /aria-label="Footer navigation"/);
+  assert.doesNotMatch(footer, /<details|<summary|site-footer__nav-items/);
+});
+
+test("footer exposes four labeled social links and the SILT legal finish", () => {
+  for (const link of [
+    "https://www.instagram.com/use_flowst/",
+    "https://www.linkedin.com/company/useflowst/",
+    "https://x.com/useflowst",
+    "https://wa.me/message/REEVGMHHR6XOJ1",
+  ]) {
+    assert.match(footer, new RegExp(link.replaceAll("/", "\\/")));
+  }
+
+  assert.match(footer, /target="_blank"/);
+  assert.match(footer, /rel="noreferrer"/);
+  assert.match(footer, /aria-label="Flowst by SILT INSTITUTE\s*"/);
+  assert.match(footer, /Flowst by SILT INSTITUTE\s*\. All rights reserved\./);
+  assert.match(footer, /<span>FLOWST<\/span>/);
+  assert.match(footer, /<small>Built by SILT INSTITUTE\s*<\/small>/);
+  assert.match(navigation, /href: "\/privacy"/);
+  assert.match(navigation, /href: "\/terms"/);
+});
+
+test("footer keeps its chosen dark composition responsive", () => {
+  assert.match(styles, /\.site-footer \{[\s\S]*background: #0e131b/);
+  assert.match(styles, /\.site-footer::before \{[\s\S]*radial-gradient/);
+  assert.match(styles, /\.site-footer__top \{[\s\S]*grid-template-columns: minmax\(0, 1fr\) minmax\(220px, \.3fr\)/);
+  assert.match(styles, /\.site-footer__directory \{[\s\S]*justify-content: center/);
+  assert.match(styles, /\.site-footer__wordmark \{[\s\S]*justify-content: center[\s\S]*gap: clamp/);
+  assert.match(styles, /\.site-footer__contact-stack \{[\s\S]*width: fit-content/);
+  assert.match(styles, /\.site-footer__socials \{[\s\S]*grid-template-columns: repeat\(4/);
+  assert.match(footer, /InstagramLogo/);
+  assert.match(footer, /WhatsappLogo/);
+  assert.match(styles, /\.site-footer__directory \{[\s\S]*gap: clamp\(2\.25rem, 8vw, 8rem\)/);
+  assert.match(styles, /@media \(max-width: 620px\)[\s\S]*\.site-footer__directory \{[\s\S]*grid-template-columns: repeat\(2/);
+  assert.match(styles, /@media \(max-width: 400px\)[\s\S]*\.site-footer__cta \{[\s\S]*grid-template-columns: 1fr/);
+  assert.match(styles, /overflow-wrap: anywhere/);
+  assert.doesNotMatch(styles, /\.site-footer__directory \{[^}]*border-(?:top|bottom)/s);
+  assert.doesNotMatch(styles, /\.site-footer__socials \{[^}]*border-(?:top|bottom)/s);
+});

@@ -3,8 +3,8 @@ import { SiteShell } from "@/components/marketing/SiteShell";
 import { ClosingStatement, Eyebrow } from "@/components/marketing/Primitives";
 
 export const metadata: Metadata = {
-  title: "About Flowst and SILT Institute",
-  description: "Meet the emerging SILT Institute, the research and experimentation layer behind Flowst technology and Pebbles experiences.",
+  title: "About Flowst and SILT INSTITUTE ",
+  description: "Meet the emerging SILT INSTITUTE , the research and experimentation layer behind Flowst technology and Pebbles experiences.",
 };
 
 const beliefs = [
@@ -35,7 +35,7 @@ export default function AboutPage() {
     <SiteShell>
       <section className="about-hero marketing-container">
         <h1>What makes Flowst <strong>different</strong></h1>
-        <p>Flowst is being built by the SILT Institute around the need for a more supportive approach to learning, on the thesis of how Technology can help add a personalized feedback layer tailored to each student's learning style and cognitive strenght at scale without additional workload on the Educator.</p>
+        <p>Flowst is being built by the SILT INSTITUTE  around the need for a more supportive approach to learning, on the thesis of how Technology can help add a personalized feedback layer tailored to each student's learning style and cognitive strength at scale without additional workload on the Educator.</p>
         <nav className="about-hero__pagination" aria-label="Jump to Flowst beliefs">
           {beliefs.map((belief, index) => <a href={`#belief-${index + 1}`} key={belief.title} aria-label={`Belief ${index + 1}: ${belief.title}`}><span>{String(index + 1).padStart(2, "0")}</span></a>)}
         </nav>
@@ -43,9 +43,9 @@ export default function AboutPage() {
 
       <section className="about-institute marketing-container" id="silt-institute" aria-labelledby="silt-institute-title">
         <div className="about-institute__lead">
-          <Eyebrow>About the SILT Institute</Eyebrow>
+          <Eyebrow>About the SILT INSTITUTE </Eyebrow>
           <h2 id="silt-institute-title">Research in Education for an AI-embedded world.</h2>
-          <p>The SILT Institute (Systems for Integrated Learning Technologies) is an emerging research-led organization dedicated to improving how people learn in preparation for an AI-embedded world.</p>
+          <p>The SILT INSTITUTE  (Systems for Integrated Learning Technologies) is an emerging research-led organization dedicated to improving how people learn in preparation for an AI-embedded world.</p>
           <p>Through SILT Research and SILT Labs, the Institute explores learning science, human-AI interaction, and learning infrastructure to support and strengthen existing education systems.</p>
           <p>SILT is developing practical applications of this work through Flowst, its multi-agent learning platform, and Pebbles, its network of immersive and experiential learning initiatives.</p>
         </div>
@@ -69,17 +69,17 @@ export default function AboutPage() {
       </section>
 
       <section className="about-founder marketing-container" id="founder">
-        <div className="about-founder__portrait">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/esther.jpg" alt="Esther Bawo Tsotso, founder of SILT Institute and creator of Flowst and Pebbles" /></div>
+        <div className="about-founder__portrait">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/esther.jpg" alt="Esther Bawo Tsotso, founder of SILT INSTITUTE  and creator of Flowst and Pebbles" /></div>
         <div className="about-founder__copy">
           <Eyebrow>The founder story</Eyebrow><h2>It began with the gap between recognition and explanation.</h2>
-          <p>SILT Institute founder Esther Bawo Tsotso could often recognize an answer after years of courses and tutorials, yet explaining the same idea aloud exposed what had not become usable knowledge. Closing the material and explaining it back brought a different kind of clarity, and a question: as AI becomes more capable, how do people become more capable alongside it?</p>
-          <div className="about-founder__notes"><p><strong>Built from Nigeria</strong><span>Esther is a Nigerian software engineer, former educator, and media professional, finishing a Software Engineering degree at Miva Open University.</span></p><p><strong>Built by a learner</strong><span>Flowst grew from firsthand experience with self-directed learning, active explanation, and the need for a more supportive path.</span></p><p><strong>Built by a former teacher</strong><span>Past classroom experience shapes Flowst's thesis on how Technology can help add a personalized feedback layer tailored to each student's learning style and cognitive strenght at scale without additional workload on the Educator.</span></p></div>
+          <p>SILT INSTITUTE  founder and head researcher Esther Bawo Tsotso could often recognize an answer after years of courses and tutorials, yet explaining the same idea aloud exposed what had not become usable knowledge. Closing the material and explaining it back brought a different kind of clarity, and a question: as AI becomes more capable, how do people become more capable alongside it?</p>
+          <div className="about-founder__notes"><p><strong>Built from Nigeria</strong><span>Esther is a Nigerian software engineer, former educator, and media professional, finishing a Software Engineering degree at Miva Open University.</span></p><p><strong>Built by a learner</strong><span>Flowst grew from firsthand experience with self-directed learning, active explanation, and the need for a more supportive path.</span></p><p><strong>Built by a former teacher</strong><span>Past classroom experience shapes Flowst's thesis on how Technology can help add a personalized feedback layer tailored to each student's learning style and cognitive strength at scale without additional workload on the Educator.</span></p></div>
         </div>
       </section>
 
       <section className="about-ambition marketing-container">
         <Eyebrow>The experiential arm</Eyebrow><h2>Make learning joyful now and memorable for life.</h2>
-        <p>Pebbles is SILT Institute's experiential learning arm. Its planned and emerging initiatives are intended to create formative learning memories and help the next generation associate learning with curiosity, connection, and joyful discovery.</p>
+        <p>Pebbles is SILT INSTITUTE 's experiential learning arm. Its planned and emerging initiatives are intended to create formative learning memories and help the next generation associate learning with curiosity, connection, and joyful discovery.</p>
         <div className="about-ambition__path" aria-label="Pebbles experiential learning path"><span><i>01</i><strong>Learn deeply</strong></span><span><i>02</i><strong>Build with confidence</strong></span><span><i>03</i><strong>Grow alongside others</strong></span></div>
       </section>
 

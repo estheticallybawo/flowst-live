@@ -34,6 +34,6 @@ test("SILT copy keeps mission, geography, and human responsibility clear", () =>
 test("public framing no longer makes Flowst a Pebbles product", () => {
   assert.doesNotMatch(publicCopy, /Flowst is (?:the )?(?:first )?(?:intelligent )?(?:learning )?product by Pebbles/i);
   assert.doesNotMatch(publicCopy, /intelligence layer by Pebbles/i);
-  assert.match(footer, /SILT Institute/);
+  assert.match(footer, /SILT INSTITUTE /);
   assert.match(partnerships, /Nigeria, Africa, and across the Global South/);
 });
