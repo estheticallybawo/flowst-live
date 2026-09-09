@@ -37,9 +37,9 @@ export function Header() {
     const updateVisibility = () => {
       const currentPosition = window.scrollY;
 
-      if (currentPosition <= 32 || currentPosition < previousPosition || openMenu || mobileOpen) {
+      if (currentPosition <= 16 || currentPosition < previousPosition || openMenu || mobileOpen) {
         setNavVisible(true);
-      } else if (currentPosition > previousPosition && currentPosition > 96) {
+      } else if (currentPosition > previousPosition) {
         setNavVisible(false);
       }
 
