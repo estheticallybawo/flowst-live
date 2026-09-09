@@ -12,21 +12,21 @@ const slide = (number: number) => {
 test("investor pitch is an exact fourteen-slide conversation deck", () => {
   assert.equal((pitch.match(/<section class="slide/g) ?? []).length, 14);
   assert.ok(pitch.includes('<h1 id="t1">Flowst</h1>'));
-  assert.match(pitch, /Pebbles presents Flowst/);
-  assert.match(pitch, /The intelligence layer for learning built around/);
+  assert.match(pitch, /SILT Institute presents Flowst/);
+  assert.match(pitch, /The intelligence layer for learning, being developed through/);
   assert.doesNotMatch(pitch, /Agenda/i);
   assert.equal((pitch.match(/\d{2} \/ 14/g) ?? []).length, 14);
-  assert.equal((pitch.match(/Pebbles - Learning can be fun · 2026/g) ?? []).length, 14);
+  assert.equal((pitch.match(/SILT Institute · Flowst investor pitch · 2026/g) ?? []).length, 14);
 });
 
-test("slide two frames the deck as one Pebbles ecosystem", () => {
+test("slide two establishes the SILT Institute ecosystem", () => {
   const ecosystem = slide(2);
   assert.match(ecosystem, /The ecosystem/);
-  assert.match(ecosystem, /This pitch deck demonstrates how the interconnected solutions to lifelong learning fits into one ecosystem - Pebbles/);
+  assert.match(ecosystem, /SILT Research and SILT Labs can inform Flowst technology and Pebbles experiences within one learning ecosystem/);
   assert.match(ecosystem, /02 \/ 14/);
 });
 
-test("slide three connects the Pebbles problem to the Flowst case study", () => {
+test("slide three connects the learning problem to the Flowst case study", () => {
   const problem = slide(3);
   assert.match(problem, /The Problem/);
   assert.match(problem, /Lifelong learning/);
@@ -86,23 +86,22 @@ test("slide three connects the Pebbles problem to the Flowst case study", () => 
     assert.ok(!solution.includes(redundant), "redundant slide-four content remains: " + redundant);
   }
 });
-test("slide four establishes the Pebbles moonshot portfolio without presenting future directions as active products", () => {
+test("slide four establishes the SILT hierarchy without presenting future directions as active products", () => {
   const products = slide(4);
-  for (const pillar of ["Technology", "Pedagogy", "Experiences", "Recreation", "Media", "Places &amp; Research", "Farms &amp; Agriculture"]) assert.ok(products.includes(pillar), `missing ${pillar}`);
-  assert.match(products, /First active portfolio territory/);
-  assert.match(products, /Infrastructural support for lifelong learning at scale for the Global South/);
-  assert.match(products, /Flowst<\/strong> is the first product in Pebbles&apos; Technology portfolio/);
-  assert.match(products, /Pebbles grows and goes where ever learning does/);
-  assert.match(products, /learn and earn/);
-  assert.match(products, /complement the structures people already trust/);
-  assert.match(products, /expand human potential/);
-  assert.match(products, /Travel, cultural exposure, field visits/);
-  assert.match(products, /Toys, kits, games, sports, and outdoor play/);
-  assert.match(products, /Learning museums and Pebble Labs/);
-  assert.match(products, /Pebbles grows and goes where ever learning does/);
-  assert.match(products, /Learning farms, school gardens, agricultural labs/);
-  assert.match(products, /enterprise, and local livelihoods/);
-  assert.doesNotMatch(products, /<h3>Experiences<\/h3><p>Toys, kits, games/);
+  for (const pillar of ["Flowst · Technology", "Pebbles · experiential learning arm"]) assert.ok(products.includes(pillar), `missing ${pillar}`);
+  assert.match(products, /SILT Research \+ SILT Labs/);
+  assert.match(products, /SILT Institute turns research into two complementary learning arms/);
+  assert.match(products, /experiments are intended to inform <strong>Flowst<\/strong>, the Institute&apos;s technology arm/);
+  assert.match(products, /Pebbles · experiential learning arm/);
+  assert.match(products, /SILT studies learning science, human-AI interaction, AI safety/);
+  assert.match(products, /Additional technology products may follow/);
+
+  assert.match(products, /Shape learning through experience/);
+  assert.match(products, /thoughtfully designed environments, activities, and encounters/);
+  assert.match(products, /a field experience, a creative learning space, or a hands-on encounter with place and community/);
+  for (const overexposed of ["<h3>Pedagogy</h3>", "<h3>Recreation</h3>", "<h3>Media</h3>", "<h3>Learning places</h3>", "<h3>Farms &amp; Agriculture</h3>"]) {
+    assert.ok(!products.includes(overexposed), `over-detailed Pebbles category remains: ${overexposed}`);
+  }
   for (const obsolete of ["Flowst Games", "Flowst Media", "Flowst Spatial", "Flowst Integrations", "Flowst Places", "Flowst Prisms", "Flowst Life", "Moonshot Franchises"]) {
     assert.ok(!products.includes(obsolete), `obsolete portfolio name remains: ${obsolete}`);
   }
@@ -112,8 +111,8 @@ test("slide four establishes the Pebbles moonshot portfolio without presenting f
 
 test("market opportunity is dedicated and explicitly directional", () => {
   const market = slide(7);
-  for (const value of ["$5.8T", "$210B", "$12.6M", "Pebbles global TAM", "World Bank + UNESCO", "20 partners × 5 schools × $12,588 ARR", "100 schools · 5,000 students · ≈ $1.26M ARR"]) assert.ok(market.includes(value));
-  assert.match(market, /global learning economy through Flowst and schools/i);
+  for (const value of ["$5.8T", "$210B", "$12.6M", "Global education context", "World Bank + UNESCO", "20 partners × 5 schools × $12,588 ARR", "100 schools · 5,000 students · ≈ $1.26M ARR"]) assert.ok(market.includes(value));
+  assert.match(market, /SILT Institute&apos;s opportunity begins with Flowst and school partnerships/i);
   assert.match(market, /Illustrative Year 1 obtainable benchmark/i);
   assert.match(market, /latest comparable 2022 total/i);
   for (const obsolete of ["$1T+", "1,000 × $399 × 12", "50,000 students × $13 × 12"]) assert.ok(!market.includes(obsolete));
@@ -139,7 +138,7 @@ test("slide nine presents the WeArePebbles Network as a borderless distribution 
   for (const claim of ["Distribution as a moat", "WeArePebbles Network", "borderless school distribution", "Independent earning by design", "alternative earning potential", "work, service, study, or enterprise", "No branch office", "No field-sales payroll", "No founder in every city", "NYSC is a potential talent channel", "all 36 states + FCT", "No NYSC partnership is implied", "Global South replication", "country-specific contracts, currency, tax, privacy, safeguarding, and payout rules", "WeArePebbles Circles"]) {
     assert.ok(distribution.includes(claim), "missing distribution claim: " + claim);
   }
-  for (const step of ["Apply from anywhere", "Learn the playbook", "Become the local first contact", "Pebbles carries the infrastructure", "Earn as adoption continues"]) {
+  for (const step of ["Apply from anywhere", "Learn the playbook", "Become the local first contact", "SILT coordinates the operating structure", "Earn as adoption continues"]) {
     assert.ok(distribution.includes(step), "missing distribution step: " + step);
   }
   for (const boundary of ["independent commercial partners, not employees", "school representatives", "AI agents", "pricing, contracts, billing, provisioning, onboarding", "learner-data boundaries", "supporting only the number of schools they can serve well"]) {
@@ -151,10 +150,10 @@ test("slide nine presents the WeArePebbles Network as a borderless distribution 
   for (const retiredVendor of ["Together AI", "Qwen"]) assert.ok(!pitch.includes(retiredVendor), "retired vendor detail remains: " + retiredVendor);
   assert.doesNotMatch(distribution, /Responsive PWA|Cloud-native foundation|AWS KMS|field-level encryption/);
 });
-test("slides ten through twelve present retention, founder insights, and the Pebbles fact base", () => {
+test("slides ten through twelve present retention, founder insights, and SILT institutional framing", () => {
   const retention = slide(10);
   assert.match(retention, /Retention as a moat/);
-  assert.match(retention, /<span class="pebbles-highlight">Pebbles<\/span> is adding a tangible reward layer to existing retention engines/);
+  assert.match(retention, /<span class="pebbles-highlight">Pebbles<\/span> is planned to add a tangible reward layer/);
   assert.doesNotMatch(retention, />Pebble is adding/);
   assert.match(pitch, /\.reward-loop-slide \{[^}]*background: var\(--blue\)/s);
   for (const [brand, asset] of [["Apple", "/assets/reference-marks/apple.svg"], ["TikTok", "/assets/reference-marks/tiktok.svg"], ["Lovable", "/assets/reference-marks/lovable.ico"]]) {
@@ -168,8 +167,8 @@ test("slides ten through twelve present retention, founder insights, and the Peb
   assert.match(retention, /Reference examples only · no affiliation or endorsement/);
   assert.match(retention, /Adds the reward layer/);
   assert.match(retention, /A repeatable reward-powered distribution loop/);
-  assert.match(retention, /earning power to the people who expand access and keep learning active/);
-  assert.match(retention, /same playbook can be repeated across every manageable school portfolio and local community/);
+  assert.match(retention, /earning opportunities for people who expand access and help keep learning active/);
+  assert.match(retention, /model could be repeated across manageable school portfolios and local community/);
   for (const step of ["Partner joins", "Partner equips schools", "School activates families", "Both sides keep growing", "Active participation earns"]) assert.ok(retention.includes(step));
   assert.doesNotMatch(retention, /<b>0[1-5]<\/b>/);
   assert.match(retention, /first approved month is free/);
@@ -182,7 +181,7 @@ test("slides ten through twelve present retention, founder insights, and the Peb
   assert.match(retention, /Partners keep the proposed \$39 membership active/);
   assert.match(retention, /Schools sustain learner subscriptions/);
   assert.doesNotMatch(retention, /More schools → more active learners|Repeatable and replicable/);
-  assert.match(retention, /Active Pebbles Partners/);
+  assert.match(retention, /Proposed partner share/);
   assert.match(retention, /5%/);
   assert.match(retention, /proposed \$39 membership remains active/);
   assert.match(retention, /Qualifying schools/);
@@ -201,11 +200,11 @@ test("slides ten through twelve present retention, founder insights, and the Peb
   const founder = slide(12);
   assert.match(founder, /Founder \+ Team/);
   assert.match(founder, /Esther Bawo Tsotso/);
-  assert.match(founder, /Founder of Pebbles · Creator of Flowst/);
+  assert.match(founder, /Founder of the emerging SILT Institute · Creator of Flowst and Pebbles/);
   assert.match(founder, /The founder brings the pattern\. A roundtable is forming around the mission/);
   assert.match(founder, /Roundtable team · in formation/);
   assert.match(founder, /Built as a roundtable, not a hierarchy/);
-  assert.match(founder, /product, learning, school, and operational perspectives/);
+  assert.match(founder, /research, product, learning, school, and operational perspectives/);
   assert.match(founder, /Prospective-member discussions are ongoing/);
   assert.match(founder, /No appointments will be announced until roles and commitments are mutually confirmed/);
   assert.doesNotMatch(founder, /this weekend|confirmed team member|appointed team/i);
@@ -213,20 +212,20 @@ test("slides ten through twelve present retention, founder insights, and the Peb
   assert.match(founder, /final-year Software Engineering student at Miva Open University/);
   assert.match(founder, /human-centered intelligent digital experiences/);
   assert.match(founder, /\/assets\/esther\.jpg/);
-  assert.match(founder, /alt="Esther Bawo Tsotso, founder of Pebbles and creator of Flowst"/);
+  assert.match(founder, /alt="Esther Bawo Tsotso, founder of SILT Institute and creator of Flowst and Pebbles"/);
   assert.equal((founder.match(/class="founder-proof"/g) ?? []).length, 5);
   for (const proof of ["Design has been my craft since seventeen", "I learned both the reach and the limit of one teacher", "Teaching mathematics shaped how I solve problems", "I designed Flowst as a system,not a chatbot", "I built Flowst from a personal pain point"]) assert.ok(founder.includes(proof), `missing founder proof: ${proof}`);
   for (const detail of ["employed there within a month to design logos and business materials", "whether every child genuinely understood", "burned me out", "mathematics teacher regularly asked me to teach the class", "problem-solving skills and pattern recognition", "Six specialized agents", "five years of dedicated self-directed online learning", "chronic mental fatigue", "learning science, pedagogy, retrieval practice, and Socratic questioning", "foundation of Flowst\&apos;s multi-agent architecture"]) assert.ok(founder.includes(detail), `missing founder proof detail: ${detail}`);
   assert.doesNotMatch(founder, /pebbles-fact|Fifteen facts/);
   const ask = slide(13);  assert.ok(ask.toLowerCase().includes("$170k"));
-  for (const use of ["Flowst product iteration", "AI inference, infrastructure, and architecture", "Learning evidence, research, and evaluation", "Patent filings, safeguarding, privacy, and IP protection", "Pebbles brand storytelling", "Partner recruitment, training", "Partner-led school distribution"]) assert.ok(ask.includes(use));
+  for (const use of ["Flowst product iteration", "AI inference, infrastructure, and architecture", "Learning evidence, research, and evaluation", "Patent filings, safeguarding, privacy, and IP protection", "SILT Institute, Flowst, and Pebbles positioning and storytelling", "Partner recruitment, training", "Partner-led school distribution"]) assert.ok(ask.includes(use));
   for (const stale of ["$100k", "$4.6M", "$15k", "$55k", "$85k", "pre-money"]) assert.ok(!ask.toLowerCase().includes(stale.toLowerCase()));
   assert.doesNotMatch(ask, /class="action"/);
   assert.doesNotMatch(ask, /exit strategy/i);
 
   const closing = slide(14);
   assert.ok(closing.includes("Thank you."));
-  assert.match(closing, /fun now and memorable for life/);
+  assert.match(closing, /improve how people learn in preparation for an AI-embedded world/);
   assert.ok(closing.includes("info@useflowst.com"));
   assert.match(closing, /due diligence conversation/i);
   assert.ok(closing.includes('href="https://cal.com/estherbawot"'));
@@ -236,6 +235,8 @@ test("claims remain measured and obsolete investor sections are removed", () => 
   assert.match(pitch, /Target only, not historical performance/);
   assert.match(pitch, /Planned and pre-launch/);
   assert.match(pitch, /proposed and unvalidated/);
+  assert.match(pitch, /funding instrument and recipient entity will be finalized/);
+  assert.doesNotMatch(pitch, /Flowst<\/strong> is the first product in Pebbles/);
   assert.doesNotMatch(pitch, /Technology \+ defensibility/);
   assert.doesNotMatch(pitch, /Traction \+ sequencing/);
 });
