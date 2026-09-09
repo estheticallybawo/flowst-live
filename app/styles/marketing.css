@@ -729,7 +729,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
   gap: clamp(1rem, 3vw, 3rem);
-  width: min(100%, 64rem);
+  width: min(100%, 105rem);
   margin: clamp(3rem, 5vw, 4.5rem) auto 0;
   padding-block: .75rem;
   text-align: center;
@@ -751,7 +751,7 @@
 
 .site-footer__line {
   width: 100%;
-  margin: clamp(.75rem, 1.5vw, 1.25rem) 0 0;
+  margin: clamp(.5rem, 1.5vw, 1.25rem) 0 0;
   border: 0;
   border-top: 1px solid rgba(255, 255, 255, .12);
 }
@@ -978,15 +978,32 @@
   }
 
   .site-footer__cta {
-    gap: .25rem .65rem;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: .45rem;
+    text-align: center;
+  }
+
+  .site-footer__cta h2,
+  .site-footer__cta p,
+  .site-footer__cta .marketing-button {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: center;
   }
 
   .site-footer__cta h2 {
     font-size: 1rem;
+    text-align: center;
+    justify-items: center;
+    align-items: center;
   }
 
   .site-footer__cta p {
     font-size: .68rem;
+    text-align: center;
+    align-items: center;
+
   }
 
   .site-footer__cta .marketing-button {
@@ -994,11 +1011,12 @@
     min-height: 36px;
     padding-inline: .85rem;
     font-size: .74rem;
+    justify-items: center;
 
   }
 
   .site-footer__directory {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.15rem 1rem;
     width: min(100%, 23rem);
     margin-top: 3rem;
@@ -1016,8 +1034,8 @@
   .site-footer__wordmark {
     grid-template-columns: 1fr;
     justify-items: center;
-    gap: .7rem;
-    padding-block: 1.6rem 1.45rem;
+    gap: 1.7rem;
+    padding-block: 2.6rem 2.45rem;
     text-align: center;
   }
 
@@ -1036,7 +1054,7 @@
   .site-footer__bottom {
     grid-template-columns: 1fr;
     justify-items: center;
-    gap: .8rem;
+    gap: 1.2rem;
     font-size: .65rem;
     line-height: 1.45;
     text-align: center;
@@ -1044,7 +1062,7 @@
 
   .site-footer__legal {
     justify-content: center;
-    gap: 1rem;
+    gap: 1.2rem;
   }
 }
 
@@ -1060,8 +1078,10 @@
 
   .site-footer__cta {
     grid-template-columns: 1fr;
-    align-items: start;
-    gap: .4rem;
+    align-items: center;
+    justify-items: center;
+    gap: .45rem;
+    text-align: center;
   }
 
   .site-footer__cta h2,
@@ -1069,7 +1089,7 @@
   .site-footer__cta .marketing-button {
     grid-column: 1;
     grid-row: auto;
-    justify-self: start;
+    justify-self: center;
   }
 
   .site-footer__cta .marketing-button {
