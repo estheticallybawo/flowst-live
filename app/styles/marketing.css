@@ -52,6 +52,7 @@
 }
 
 .site-nav {
+  position: relative;
   width: min(100%, 1320px);
   margin: auto;
   min-height: 66px;
@@ -187,6 +188,24 @@
   background: white;
   padding: .65rem .8rem;
   font: 600 .85rem/1 var(--font-body);
+}
+
+.nav-item__label {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+.nav-item__icon {
+  display: none;
+}
+
+.nav-item__caret {
+  transition: transform .2s var(--ease-soft);
+}
+
+.nav-group__trigger[aria-expanded="true"] .nav-item__caret {
+  transform: rotate(180deg);
 }
 
 .marketing-eyebrow {
@@ -1241,16 +1260,24 @@
   }
 
   .mobile-menu-toggle {
-    display: inline-flex;
+    display: inline-grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    padding: 0;
+    color: var(--color-foreground);
+    cursor: pointer;
   }
 
   .site-navigation {
     display: none;
     position: absolute;
-    left: 1rem;
-    right: 1rem;
+    left: 0;
+    right: 0;
     top: calc(100% + .5rem);
-    padding: 1rem;
+    justify-content: stretch;
+    gap: .35rem;
+    padding: .55rem;
     border-radius: 1.3rem;
     background: rgba(255, 255, 255, .98);
     border: 1px solid white;
@@ -1260,10 +1287,13 @@
 
   .site-navigation.is-open {
     display: grid;
+    width: 100%;
   }
 
   .site-nav__groups {
     display: grid;
+    width: 100%;
+    gap: .08rem;
   }
 
   .nav-group {
@@ -1274,7 +1304,12 @@
   .nav-direct {
     width: 100%;
     justify-content: space-between;
-    padding: .85rem;
+    min-height: 42px;
+    padding: .68rem .72rem;
+  }
+
+  .nav-item__icon {
+    display: block;
   }
 
   .nav-dropdown {
@@ -1286,15 +1321,39 @@
     transform: none;
     box-shadow: none;
     background: #f5f8fd;
-    margin-bottom: .5rem;
+    margin: .1rem .2rem .35rem;
+    padding: .35rem;
   }
 
   .nav-dropdown.is-open {
     display: grid;
   }
 
+  .nav-dropdown a {
+    padding: .62rem .68rem;
+  }
+
   .nav-notify {
     width: 100%;
+    min-height: 44px;
+    margin-top: .15rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .site-header {
+    top: 8px;
+    margin-top: 8px;
+    padding-inline: .5rem;
+  }
+
+  .site-nav {
+    min-height: 58px;
+    padding: .35rem .4rem .35rem .85rem;
+  }
+
+  .site-navigation {
+    top: calc(100% + .4rem);
   }
 }
 

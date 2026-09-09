@@ -18,5 +18,10 @@ test("every navigation route resolves to a page", () => {
 });
 test("header implements accessible dropdown interactions", () => {
   const source=readFileSync("components/sections/Header.tsx","utf8");
+  const styles=readFileSync("app/styles/marketing.css","utf8");
   for (const text of ["onMouseEnter","onMouseLeave","onFocus","Escape","pointerdown","aria-expanded"]) assert.match(source,new RegExp(text));
+  for (const icon of ["List", "X", "SquaresFour", "Compass", "Brain", "Lifebuoy", "Info"]) assert.match(source,new RegExp(icon));
+  assert.match(source, /Open navigation/);
+  assert.match(styles, /@media \(max-width: 1040px\)[\s\S]*justify-content: stretch/);
+  assert.match(styles, /\.mobile-menu-toggle \{[\s\S]*place-items: center/);
 });

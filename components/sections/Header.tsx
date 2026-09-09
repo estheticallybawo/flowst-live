@@ -3,8 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import {
+  Brain,
+  CaretDown,
+  Compass,
+  Info,
+  Lifebuoy,
+  List,
+  SquaresFour,
+  X,
+} from "@phosphor-icons/react";
 import { useNotify } from "@/components/NotifyProvider";
 import { NAVIGATION_GROUPS, PRIMARY_LINKS } from "@/lib/navigation";
+
+const GROUP_ICONS = [SquaresFour, Compass, Brain, Lifebuoy] as const;
 
 function isActive(pathname: string, href: string) {
   return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
@@ -93,15 +105,20 @@ export function Header() {
           aria-controls="site-navigation"
           onClick={() => setMobileOpen((value) => !value)}
         >
-          <span className="sr-only">Toggle navigation</span>
-          <span aria-hidden="true">{mobileOpen ? "Close" : "Menu"}</span>
+          <span className="sr-only">{mobileOpen ? "Close navigation" : "Open navigation"}</span>
+          {mobileOpen ? (
+            <X size={20} weight="bold" aria-hidden="true" />
+          ) : (
+            <List size={22} weight="bold" aria-hidden="true" />
+          )}
         </button>
 
         <div id="site-navigation" className={`site-navigation${mobileOpen ? " is-open" : ""}`}>
           <div className="site-nav__groups">
-            {NAVIGATION_GROUPS.map((group) => {
+            {NAVIGATION_GROUPS.map((group, index) => {
               const active = group.items.some((item) => isActive(pathname, item.href));
               const open = openMenu === group.label;
+              const GroupIcon = GROUP_ICONS[index];
               return (
                 <div
                   className="nav-group"
@@ -117,7 +134,11 @@ export function Header() {
                     onClick={() => setOpenMenu(open ? null : group.label)}
                     onFocus={() => setOpenMenu(group.label)}
                   >
-                    {group.label}<span aria-hidden="true">⌄</span>
+                    <span className="nav-item__label">
+                      <GroupIcon className="nav-item__icon" size={17} weight="regular" aria-hidden="true" />
+                      <span>{group.label}</span>
+                    </span>
+                    <CaretDown className="nav-item__caret" size={13} weight="bold" aria-hidden="true" />
                   </button>
                   <div
                     id={`menu-${group.label.toLowerCase()}`}
@@ -147,7 +168,10 @@ export function Header() {
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
                 onClick={closeAll}
               >
-                {item.label}
+                <span className="nav-item__label">
+                  <Info className="nav-item__icon" size={17} weight="regular" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </span>
               </Link>
             ))}
           </div>
