@@ -75,7 +75,7 @@ export function Footer() {
         <hr className="site-footer__line"/>
       <div className="site-footer__wordmark" aria-label="Flowst by SILT INSTITUTE ">
         <span>FLOWST</span>
-        <small>Built by SILT INSTITUTE </small>
+          <small>Built by <a href="https://silt-institute.com" target="_blank" rel="noreferrer">SILT INSTITUTE</a></small>
       </div>
 
       <div className="site-footer__bottom">

@@ -49,7 +49,7 @@ test("footer exposes four labeled social links and the SILT legal finish", () =>
   assert.match(footer, /aria-label="Flowst by SILT INSTITUTE\s*"/);
   assert.match(footer, /Flowst by SILT INSTITUTE\s*\. All rights reserved\./);
   assert.match(footer, /<span>FLOWST<\/span>/);
-  assert.match(footer, /<small>Built by SILT INSTITUTE\s*<\/small>/);
+  assert.match(footer, /<small>Built by <a href="https:\/\/silt-institute\.com" target="_blank" rel="noreferrer">SILT INSTITUTE<\/a><\/small>/);
   assert.match(navigation, /href: "\/privacy"/);
   assert.match(navigation, /href: "\/terms"/);
 });

@@ -43,7 +43,7 @@ export default function AboutPage() {
 
       <section className="about-institute marketing-container" id="silt-institute" aria-labelledby="silt-institute-title">
         <div className="about-institute__lead">
-          <Eyebrow>About the SILT INSTITUTE </Eyebrow>
+          <Eyebrow>About the <a href="https://silt-institute.com" target="_blank" rel="noreferrer">SILT INSTITUTE</a></Eyebrow>
           <h2 id="silt-institute-title">Research in Education for an AI-embedded world.</h2>
           <p>The SILT INSTITUTE  (Systems for Integrated Learning Technologies) is an emerging research-led organization dedicated to improving how people learn in preparation for an AI-embedded world.</p>
           <p>Through SILT Research and SILT Labs, the Institute explores learning science, human-AI interaction, and learning infrastructure to support and strengthen existing education systems.</p>

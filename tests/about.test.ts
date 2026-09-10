@@ -23,7 +23,7 @@ test("About page presents SILT and retains the founder story and experiential ar
   assert.match(source, /id="silt-institute"/);
   assert.match(source, /SILT Research/);
   assert.match(source, /SILT Labs/);
-  assert.match(source, /About the SILT INSTITUTE /);
+  assert.match(source, /About the <a href="https:\/\/silt-institute\.com" target="_blank" rel="noreferrer">SILT INSTITUTE<\/a>/);
   assert.match(source, /multi-agent learning platform/);
   assert.match(source, /safe and supportive part of learning/);
   assert.match(source, /junior and senior secondary education and lifelong learning/);
