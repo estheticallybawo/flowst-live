@@ -68,7 +68,7 @@ export default function PartnershipsPage() {
       <section className="partnership-hero marketing-container">
         <div className="partnership-hero__copy">
           <h1>Built with the people <strong>learning depends on.</strong></h1>
-          <p>SILT INSTITUTE  is developing a research-led ecosystem around better learning. Through Flowst, its technology arm, and Pebbles, its experiential arm, SILT seeks to work with educators, communities, institutions, builders, and aligned partners through existing infrastructure in Nigeria, Africa, and across the Global South.</p>
+          <p> The <a href="https://silt-institute.com" target="_blank" rel="noreferrer">SILT INSTITUTE</a> is developing a research-led ecosystem around better learning. Through Flowst, its technology arm, and Pebbles, its experiential arm, SILT seeks to work with educators, communities, institutions, builders, and aligned partners through existing infrastructure in Nigeria, Africa, and across the Global South.</p>
           <div className="marketing-actions">
             <Button variant="accent" href="/support/contact?reason=partnership">Start a partnership conversation</Button>
             <Button variant="ghost" href="#partnership-paths">Explore ways to partner</Button>
