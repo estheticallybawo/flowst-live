@@ -58,7 +58,7 @@ export default function AboutPage() {
         </div>
         <div className="about-institute__status">
           <Eyebrow>Our mission</Eyebrow>
-          <h3>Make AI a safe and supportive part of learning.</h3>
+          <h3>Build intelligent systems that are a safe and supportive part of learning.</h3>
           <p>Our mission is to explore how AI can be implemented and orchestrated safely, responsibly, and age-appropriately as a supportive layer for junior and senior secondary education and lifelong learning. We aim to strengthen existing educational structures, educators, institutions, and human judgment as people prepare for an AI-embedded world.</p>
         </div>
       </section>
