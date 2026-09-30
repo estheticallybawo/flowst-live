@@ -32,7 +32,7 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
     items: [
       { label: "Miro · Plans", href: "/agents/miro", description: "Prepares focused learning paths and coordinates the agent team." },
       { label: "Kyla · Clarifies", href: "/agents/kyla", description: "Makes difficult concepts clearer and surfaces misconceptions." },
-      { label: "Amira · Teaches", href: "/agents/amira", description: "Guides learning through voice, text, questions, and hints." },
+      { label: "Amina · Teaches", href: "/agents/amina", description: "Guides learning through voice, text, questions, and hints." },
       { label: "Neo · Visualizes", href: "/agents/neo", description: "Turns abstract ideas into visual and interactive experiences." },
       { label: "Nyles · Builds", href: "/agents/nyles", description: "Turns ideas into practical projects through guided planning and iteration." },
       { label: "Kai · Interprets", href: "/agents/kai", description: "Finds learning evidence and helps make progress visible." },

@@ -1,4 +1,4 @@
-export type AgentId = "miro" | "kyla" | "amira" | "neo" | "nyles" | "kai";
+export type AgentId = "miro" | "kyla" | "amina" | "neo" | "nyles" | "kai";
 
 export type FeatureStatus = "Live" | "Coming soon" | "Beta" | "Deprecated";
 export type ContextLabel = "Prepares the experience" | "Builds clarity" | "Teaches through conversation" | "Makes learning visual" | "Builds projects with you" | "Finds learning evidence";
@@ -42,7 +42,7 @@ export const AGENTS: readonly AgentProfile[] = [
     flow: [
       { title: "Ground", description: "Begin with teacher-approved or learner-chosen material." },
       { title: "Plan", description: "Shape a focused route around objectives, evidence, and time." },
-      { title: "Coordinate", description: "Bring in Kyla, Amira, Neo, Nyles, and Kai when their roles are useful." },
+      { title: "Coordinate", description: "Bring in Kyla, Amina, Neo, Nyles, and Kai when their roles are useful." },
       { title: "Continue", description: "Carry relevant context into the next experience." },
     ],
     model: { name: "Flowst orchestration layer" },
@@ -76,17 +76,17 @@ export const AGENTS: readonly AgentProfile[] = [
     assets: { avatar: "/assets/mascots/kyla/kyla-avatar.png", portrait: "/assets/mascots/kyla/kyla.jpeg" },
   },
   {
-    id: "amira",
-    name: "Amira",
+    id: "amina",
+    name: "Amina",
     role: "Conversational Teaching Assistant",
     world: "Explanation and guided dialogue",
     status: "Live",
     contextLabel: "Teaches through conversation",
-    summary: "Amira helps learners work through an idea using clear explanations, questions, voice, text, and guided hints.",
+    summary: "Amina helps learners work through an idea using clear explanations, questions, voice, text, and guided hints.",
     promise: "Make difficult ideas easier to enter without taking the thinking away from the learner.",
     personality: ["Warm", "Patient", "Curious", "Plain-spoken"],
     bestFor: ["Explaining an idea in another way", "Inviting self-explanation", "Supporting voice or text participation", "Giving hints before revealing answers"],
-    flowName: "Amira's role",
+    flowName: "Amina's role",
     flow: [
       { title: "Listen", description: "Notice what the learner is trying to say or solve." },
       { title: "Explain", description: "Offer a grounded explanation suited to the current evidence." },
@@ -95,9 +95,9 @@ export const AGENTS: readonly AgentProfile[] = [
     ],
     model: { name: "Grounded conversational teaching", voice: "Warm, calm, and direct" },
     goals: ["Support understanding", "Encourage active participation", "Make help feel low-pressure", "Avoid immediate answer exposure"],
-    teachingNotes: ["Amira stays inside the approved objective and source context.", "A learner can choose text or voice where those modes are available."],
+    teachingNotes: ["Amina stays inside the approved objective and source context.", "A learner can choose text or voice where those modes are available."],
     tags: ["Explain", "Dialogue", "Hints"],
-    assets: { avatar: "/assets/mascots/amira/avatar.png", portrait: "/assets/mascots/amira/portrait.png" },
+    assets: { avatar: "/assets/mascots/amina/avatar.png", portrait: "/assets/mascots/amina/portrait.png" },
   },
   {
     id: "neo",

@@ -11,7 +11,7 @@ const ACCENTS: Record<TagAccent, [string, string]> = {
   miro: ["var(--agent-miro-soft)", "var(--agent-miro)"],
   kyla: ["var(--agent-kyla-soft)", "var(--agent-kyla)"],
   neo: ["var(--agent-neo-soft)", "var(--agent-neo)"],
-  amira: ["var(--agent-amira-soft)", "var(--agent-amira)"],
+  amina: ["var(--agent-amina-soft)", "var(--agent-amina)"],
   nyles: ["var(--agent-nyles-soft)", "var(--agent-nyles)"],
   kai: ["var(--agent-kai-soft)", "var(--agent-kai)"],
   neutral: ["var(--color-surface-glass-strong)", "var(--color-soft-muted)"],

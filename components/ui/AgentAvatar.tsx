@@ -10,7 +10,7 @@ const SOFT: Record<AgentId, string> = {
   miro: "var(--agent-miro-soft)",
   kyla: "var(--agent-kyla-soft)",
   neo: "var(--agent-neo-soft)",
-  amira: "var(--agent-amira-soft)",
+  amina: "var(--agent-amina-soft)",
   nyles: "var(--agent-nyles-soft)",
   kai: "var(--agent-kai-soft)",
 };
@@ -18,7 +18,7 @@ const GLOW: Record<AgentId, string> = {
   miro: "var(--glow-miro)",
   kyla: "var(--glow-kyla)",
   neo: "var(--glow-neo)",
-  amira: "var(--glow-amira)",
+  amina: "var(--glow-amina)",
   nyles: "var(--glow-nyles)",
   kai: "var(--glow-kai)",
 };
@@ -35,7 +35,7 @@ interface AgentAvatarProps {
 export function AgentAvatar({
   src,
   alt = "",
-  agent = "amira",
+  agent = "amina",
   size = 120,
   glow = true,
   style,

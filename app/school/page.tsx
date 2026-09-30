@@ -22,7 +22,7 @@ const chapters = [
       { title: "Start with your curriculum", copy: "Upload trusted material and define the learning objectives students need to reach." },
       { title: "Prepare without starting from scratch", copy: "Miro organizes grounded context and drafts the lesson structure around those objectives." },
       { title: "Review before students see it", copy: "Teachers approve the lesson, visuals, activities, and academic boundaries." },
-      { title: "Teach with classroom assistance", copy: "Amira supports explanations while Neo creates diagrams and interactive ways into the idea." },
+      { title: "Teach with classroom assistance", copy: "Amina supports explanations while Neo creates diagrams and interactive ways into the idea." },
       { title: "Continue beyond the lesson", copy: "Send objective-linked practice that carries the classroom context forward." },
       { title: "See the learning behind the score", copy: "Kai surfaces recall, explanation quality, misconceptions, and where support is still needed." },
       { title: "Give feedback the learner can use", copy: "Show what is secure, what needs attention, and a focused next step linked to the approved objective." },

@@ -58,11 +58,11 @@ test("slide three connects the learning problem to the Flowst case study", () =>
   assert.doesNotMatch(product, /Why now/);
 });test("slide six presents the specialist agents as the key differentiator", () => {
   const solution = slide(6);
-  for (const [agent, role] of [["Miro", "Prepares"], ["Kyla", "Clarifies"], ["Amira", "Teaches"], ["Neo", "Visualizes"], ["Nyles", "Builds"], ["Kai", "Interprets"]]) {
+  for (const [agent, role] of [["Miro", "Prepares"], ["Kyla", "Clarifies"], ["Amina", "Teaches"], ["Neo", "Visualizes"], ["Nyles", "Builds"], ["Kai", "Interprets"]]) {
     assert.ok(solution.includes(agent), "missing " + agent);
     assert.ok(solution.includes(role), "missing " + role);
   }
-  for (const asset of ["/assets/mascots/miro/avatar.png", "/assets/mascots/kyla/kyla-avatar.png", "/assets/mascots/amira/avatar.png", "/assets/mascots/neo/avatar.png", "/assets/mascots/nyles/avatar.png", "/assets/mascots/kai/avatar.png"]) {
+  for (const asset of ["/assets/mascots/miro/avatar.png", "/assets/mascots/kyla/kyla-avatar.png", "/assets/mascots/amina/avatar.png", "/assets/mascots/neo/avatar.png", "/assets/mascots/nyles/avatar.png", "/assets/mascots/kai/avatar.png"]) {
     assert.ok(solution.includes(asset), "missing mascot " + asset);
   }
   for (const description of [

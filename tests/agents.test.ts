@@ -4,10 +4,10 @@ import test from "node:test";
 import { AGENTS, getAgentById, getAgentStaticParams, isAgentId } from "../lib/agents.ts";
 
 test("marketing roster includes Kyla as the Clarity Agent", () => {
-  assert.deepEqual(AGENTS.map((agent) => agent.id), ["miro","kyla","amira","neo","nyles","kai"]);
+  assert.deepEqual(AGENTS.map((agent) => agent.id), ["miro","kyla","amina","neo","nyles","kai"]);
   assert.equal(getAgentById("kyla")?.role, "Clarity Agent");
   assert.equal(isAgentId("kyla"), true);
-  assert.deepEqual(getAgentStaticParams().map(({id}) => id), ["miro","kyla","amira","neo","nyles","kai"]);
+  assert.deepEqual(getAgentStaticParams().map(({id}) => id), ["miro","kyla","amina","neo","nyles","kai"]);
 });
 
 test("every vision-first agent has complete profile content and artwork", () => {

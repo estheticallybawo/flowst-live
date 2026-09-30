@@ -1,9 +1,9 @@
-# Flowst Learning Mode ,  Miro → Kyla → Amira Product Flow
+# Flowst Learning Mode ,  Miro → Kyla → Amina Product Flow
 
 **Product:** Flowst AI  
 **Flow Name:** Learn it. See it. Own it.  
-**Agents:** Miro, Kyla, Amira  
-**Purpose:** Define the premium learning flow where Miro organizes the learning journey, Kyla teaches the theory, Amira turns the learner’s mental model into images, and Miro assesses progress.
+**Agents:** Miro, Kyla, Amina  
+**Purpose:** Define the premium learning flow where Miro organizes the learning journey, Kyla teaches the theory, Amina turns the learner’s mental model into images, and Miro assesses progress.
 
 ---
 
@@ -13,13 +13,13 @@ Flowst should not feel like a normal AI tutor that only answers questions.
 
 The core Flowst learning loop is:
 
-> **Learn it with Kyla. See it with Amira. Own it with Miro.**
+> **Learn it with Kyla. See it with Amina. Own it with Miro.**
 
 This gives Flowst a clear educational structure:
 
 1. **Miro** organizes the learning goal only on premium.
 2. **Kyla** teaches the concept with the goal to help the user communicate clearly free but limited usage, Pro plan unlock more usage.
-3. **Amira** turns concepts into personalized mental models then into a visual images only avaliable on with Premium plan.
+3. **Amina** turns concepts into personalized mental models then into a visual images only avaliable on with Premium plan.
 4. **Miro** evaluates what the user understood, remembered, and should review next.
 
 ---
@@ -30,7 +30,7 @@ This gives Flowst a clear educational structure:
 |---|---|---|
 | Miro | Planner, memory, study guide, assessment | Study path, questions, score, next step |
 | Kyla | Theory and concept clarity | vocalization, clear vocal explanations | communicative and can be used to improve speaking and vocal communication
-| Amira | Visual interpretation and image refinement | Generated image, visual memory anchor, Mental model, concept map |
+| Amina | Visual interpretation and image refinement | Generated image, visual memory anchor, Mental model, concept map |
 
 ---
 
@@ -51,13 +51,13 @@ Kyla teaches theory and helps user create a mental model
 ↓
 Miro receives Kyla output
 ↓
-Miro sends the mental model to Amira
+Miro sends the mental model to Amina
 ↓
-Amira generates and refines concept images
+Amina generates and refines concept images
 ↓
 User compares image with their mental model
 ↓
-Amira helps user refine the visual
+Amina helps user refine the visual
 ↓
 Miro assesses understanding, visual clarity, and recall readiness
 ↓
@@ -81,7 +81,7 @@ Miro can:
 - turn content into study questions
 - decide which agent should teach first
 - send the user to Kyla for theory
-- pass Kyla’s output to Amira
+- pass Kyla’s output to Amina
 - assess the final result
 - store weak points and progress
 - generate a reward summary
@@ -116,17 +116,17 @@ Kyla should produce:
 
 ---
 
-## 6. Amira’s Role
+## 6. Amina’s Role
 
-Amira handles the visual phase.
+Amina handles the visual phase.
 
 helps user create their own mental model
 
-Amira should not be only an image generator. She should be a **visual learning agent** powered by image generation.
+Amina should not be only an image generator. She should be a **visual learning agent** powered by image generation.
 
-Amira takes the learner’s mental model from Kyla and uses it to create visual representations.
+Amina takes the learner’s mental model from Kyla and uses it to create visual representations.
 
-Amira helps the user:
+Amina helps the user:
 
 - see the concept as an image
 - compare the generated image with their own mental model
@@ -135,9 +135,9 @@ Amira helps the user:
 - strengthen visual memory
 - create a picture-based anchor for retention
 
-### Amira Output
+### Amina Output
 
-Amira should produce:
+Amina should produce:
 
 - generated concept image
 - refined image prompt
@@ -151,7 +151,7 @@ Amira should produce:
 
 ## 7. Miro’s Assessment
 
-After Kyla and Amira, Miro checks:
+After Kyla and Amina, Miro checks:
 
 - theory understanding
 - visual understanding
@@ -212,9 +212,9 @@ Kyla teaches the theory using  mental model and encourages vocalization:
 
 > Think of a REST API like a restaurant ordering system. The client makes a request, the server receives it, and a response comes back, now tell me how you would describe it in your terms with things you've encoutered in the real world.
 
-### Amira
+### Amina
 
-Amira generates a visual of:
+Amina generates a visual of:
 
 - client device
 - request path
@@ -223,7 +223,7 @@ Amira generates a visual of:
 - response path
 - HTTP methods
 
-Amira asks:
+Amina asks:
 
 > Does this image match how you now see REST APIs? Tell me how you picture Rest APIs and i generate an image for it?
 
