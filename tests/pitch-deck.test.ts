@@ -12,14 +12,14 @@ const slide = (number: number) => {
 test("investor pitch is an exact fourteen-slide conversation deck", () => {
   assert.equal((pitch.match(/<section class="slide/g) ?? []).length, 14);
   assert.ok(pitch.includes('<h1 id="t1">Flowst</h1>'));
-  assert.match(pitch, /SILT Institute presents Flowst/);
+  assert.match(pitch, /SILT presents Flowst/);
   assert.match(pitch, /The intelligence layer for learning, being developed through/);
   assert.doesNotMatch(pitch, /Agenda/i);
   assert.equal((pitch.match(/\d{2} \/ 14/g) ?? []).length, 14);
-  assert.equal((pitch.match(/SILT Institute · Flowst investor pitch · 2026/g) ?? []).length, 14);
+  assert.equal((pitch.match(/SILT · Flowst investor pitch · 2026/g) ?? []).length, 14);
 });
 
-test("slide two establishes the SILT Institute ecosystem", () => {
+test("slide two establishes the SILT ecosystem", () => {
   const ecosystem = slide(2);
   assert.match(ecosystem, /The ecosystem/);
   assert.match(ecosystem, /SILT Research and SILT Labs can inform Flowst technology and Pebbles experiences within one learning ecosystem/);
@@ -90,7 +90,7 @@ test("slide four establishes the SILT hierarchy without presenting future direct
   const products = slide(4);
   for (const pillar of ["Flowst · Technology", "Pebbles · experiential learning arm"]) assert.ok(products.includes(pillar), `missing ${pillar}`);
   assert.match(products, /SILT Research \+ SILT Labs/);
-  assert.match(products, /SILT Institute turns research into two complementary learning arms/);
+  assert.match(products, /SILT turns research into two complementary learning arms/);
   assert.match(products, /experiments are intended to inform <strong>Flowst<\/strong>, the Institute&apos;s technology arm/);
   assert.match(products, /Pebbles · experiential learning arm/);
   assert.match(products, /SILT studies learning science, human-AI interaction, AI safety/);
@@ -112,7 +112,7 @@ test("slide four establishes the SILT hierarchy without presenting future direct
 test("market opportunity is dedicated and explicitly directional", () => {
   const market = slide(7);
   for (const value of ["$5.8T", "$210B", "$12.6M", "Global education context", "World Bank + UNESCO", "20 partners × 5 schools × $12,588 ARR", "100 schools · 5,000 students · ≈ $1.26M ARR"]) assert.ok(market.includes(value));
-  assert.match(market, /SILT Institute&apos;s opportunity begins with Flowst and school partnerships/i);
+  assert.match(market, /SILT&apos;s opportunity begins with Flowst and school partnerships/i);
   assert.match(market, /Illustrative Year 1 obtainable benchmark/i);
   assert.match(market, /latest comparable 2022 total/i);
   for (const obsolete of ["$1T+", "1,000 × $399 × 12", "50,000 students × $13 × 12"]) assert.ok(!market.includes(obsolete));
@@ -208,7 +208,7 @@ test("slides ten through twelve present retention, founder insights, and SILT in
   assert.match(founder, /Prospective-member discussions are ongoing/);
   assert.match(founder, /No appointments will be announced until roles and commitments are mutually confirmed/);
   assert.doesNotMatch(founder, /this weekend|confirmed team member|appointed team/i);
-  assert.match(founder, /I\&apos;m Esther, 36, Nigerian/);
+  assert.match(founder, /I\&apos;m Esther, Nigerian/);
   assert.match(founder, /final-year Software Engineering student at Miva Open University/);
   assert.match(founder, /human-centered intelligent digital experiences/);
   assert.match(founder, /\/assets\/esther\.jpg/);

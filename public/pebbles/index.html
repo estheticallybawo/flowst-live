@@ -1,403 +1,1948 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#edf5ff">
-  <title>Founding Team Conversations | SILT Institute</title>
-  <meta name="description" content="Exploratory founding-team conversations about shaping SILT Institute, Flowst technology, and Pebbles experiences.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --paper: #fff; --canvas: #edf5ff; --ink: #101722; --muted: #566576;
-      --soft: #8090a2; --line: rgba(16,23,34,.14); --blue: #315f88;
-      --mint: #d9eee7; --amber: #f2d599; --warm: #fffaf0; --dark: #101720;
-      --display: "Unbounded", system-ui, sans-serif; --body: "Albert Sans", system-ui, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { width: 100%; max-width: 100%; scroll-behavior: smooth; overflow-x: clip; }
-    body {
-      width: 100%; max-width: 100%; min-height: 100dvh; margin: 0;
-      padding: clamp(10px, 2vw, 28px) clamp(8px, 2vw, 28px) clamp(32px, 5vw, 72px);
-      overflow-x: clip; color: var(--ink);
-      background: radial-gradient(circle at 12% 0%, #d8eaff, transparent 31rem), var(--canvas);
-      font-family: var(--body); -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    button, a { font: inherit; }
-    button:focus-visible, a:focus-visible { outline: 4px solid #2d7eea; outline-offset: 4px; }
-    .deck-shell, .presentation { width: 100%; max-width: 1600px; }
-    .deck-shell { margin: 0 auto; }
-    .presentation { display: grid; gap: clamp(14px, 2.5vw, 40px); }
-    .slide {
-      position: relative; width: 100%; min-width: 0; height: auto;
-      min-height: clamp(760px, 56.25vw, 900px); overflow: hidden; isolation: isolate;
-      padding: clamp(42px, 4.1vw, 66px) clamp(32px, 5.5vw, 88px) clamp(48px, 4.5vw, 72px);
-      border: 1px solid rgba(255,255,255,.92); border-radius: clamp(24px, 2.6vw, 42px);
-      background: var(--paper); box-shadow: 0 34px 90px rgba(45,64,101,.13), inset 0 1px #fff;
-    }
-    .slide::after { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(140deg, rgba(232,241,251,.68), transparent 46%); }
-    .slide.dark { color: #fff; background: var(--dark); border-color: rgba(255,255,255,.08); }
-    .slide.dark::after { background: radial-gradient(circle at 82% 14%, rgba(49,95,136,.55), transparent 38rem); }
-    .slide.blue { background: #eaf3fc; }
-    .slide.warm { background: var(--warm); }
-    .head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 16px; font: 600 24px/1 var(--display); }
-    .brand small, .label, .index { color: var(--blue); font: 600 17px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
-    .brand small { font-size: 14px; font-weight: 500; }
-    .dark .brand small, .dark .label, .dark .index { color: #bdd9f2; }
-    .title { max-width: 1320px; margin: clamp(24px, 2.5vw, 36px) 0 0; font: 600 clamp(34px, 4.4vw, 66px)/1.08 var(--display); letter-spacing: -.045em; text-wrap: balance; }
-    .title.compact { font-size: clamp(32px, 3.8vw, 56px); }
-    .title em { color: var(--blue); font-style: normal; }
-    .dark .title em { color: #bdd9f2; }
-    .footer { position: absolute; left: 104px; right: 104px; bottom: 29px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; color: var(--soft); font-size: 15px; }
-    .footer strong { flex: 0 0 auto; color: var(--ink); font: 600 15px/1 var(--display); }
-    .dark .footer { color: rgba(255,255,255,.48); }
-    .dark .footer strong { color: #fff; }
-    .source { max-width: 1500px; line-height: 1.35; }
-    .source a { text-underline-offset: 3px; }
-    .cover { display: grid; grid-template-rows: auto 1fr auto; }
-    .cover::before { content: ""; position: absolute; width: 760px; height: 760px; right: -170px; top: -220px; z-index: -1; border-radius: 50%; background: radial-gradient(circle, var(--mint), #dcecff 54%, transparent 73%); }
-    .cover-copy { align-self: center; max-width: 1450px; }
-    .cover-kicker { display: block; margin-bottom: 34px; color: var(--blue); font: 600 20px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
-    .cover h1 { margin: 0; font: 600 clamp(48px, 7vw, 112px)/.98 var(--display); letter-spacing: -.065em; }
-    .cover p { max-width: 1050px; margin: clamp(24px, 2.5vw, 36px) 0 0; color: var(--muted); font-size: clamp(18px, 2.1vw, 32px); line-height: 1.38; text-wrap: balance; }
-    .cover p strong { color: var(--ink); }
-    .architecture { margin-top: 56px; display: grid; border-top: 1px solid rgba(255,255,255,.16); }
-    .architecture article { display: grid; grid-template-columns: 250px 420px 1fr; align-items: center; min-height: 150px; border-bottom: 1px solid rgba(255,255,255,.16); }
-    .architecture small { color: #9dc5e8; font: 600 16px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
-    .architecture h3 { margin: 0; font: 600 29px/1.15 var(--display); letter-spacing: -.025em; }
-    .architecture p { margin: 0; max-width: 840px; color: rgba(255,255,255,.68); font-size: 23px; line-height: 1.4; }
-    .architecture article:first-child h3 { color: var(--amber); }
-    .problem-thesis { margin: 48px 0 0; max-width: 1580px; font: 500 42px/1.25 var(--body); letter-spacing: -.025em; }
-    .problem-thesis strong { color: var(--blue); font-weight: 700; }
-    .problem-evidence { margin-top: 62px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 84px; align-items: end; }
-    .problem-evidence blockquote { margin: 0; padding-left: 34px; border-left: 8px solid var(--amber); color: var(--muted); font-size: 28px; line-height: 1.45; }
-    .curve { min-height: 240px; padding: 28px 36px; border: 1px solid var(--line); border-radius: 30px; background: rgba(255,255,255,.62); }
-    .curve small { color: var(--blue); font: 600 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
-    .curve strong { display: block; margin-top: 24px; font: 600 68px/1 var(--display); letter-spacing: -.045em; }
-    .curve p { margin: 20px 0 0; color: var(--muted); font-size: 22px; line-height: 1.35; }
-    .portfolio { margin-top: 58px; display: grid; grid-template-columns: 610px 1fr; gap: 74px; }
-    .portfolio-now { position: relative; min-height: 620px; padding: 46px; border-radius: 34px; color: #fff; background: var(--blue); overflow: hidden; }
-    .portfolio-now::after { content: "NOW"; position: absolute; right: -16px; bottom: -30px; color: rgba(255,255,255,.08); font: 700 150px/1 var(--display); }
-    .portfolio-now small { color: #cce3f6; font: 600 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
-    .portfolio-now h3 { margin: 100px 0 22px; font: 600 60px/1 var(--display); letter-spacing: -.045em; }
-    .portfolio-now p { margin: 0; max-width: 470px; font-size: 25px; line-height: 1.42; }
-    .portfolio-later { padding-top: 12px; }
-    .portfolio-later > span { color: var(--blue); font: 600 16px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
-    .pebbles-story { margin-top: 34px; padding: 46px; border-radius: 34px; background: rgba(255,255,255,.62); }
-    .pebbles-story h3 { max-width: 650px; margin: 0; font: 600 48px/1.05 var(--display); letter-spacing: -.045em; }
-    .pebbles-story p { max-width: 720px; margin: 24px 0 0; color: var(--muted); font-size: 23px; line-height: 1.48; }
-    .pebbles-story .pebbles-hints { padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink); font-size: 18px; }    .portfolio-list { margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 70px; }
-    .portfolio-list article { padding: 27px 0; border-top: 1px solid var(--line); }
-    .portfolio-list b { color: var(--blue); font: 600 16px/1 var(--display); }
-    .portfolio-list h3 { margin: 10px 0 0; font: 600 27px/1.15 var(--display); letter-spacing: -.025em; }
-    .portfolio-list p { margin: 11px 0 0; color: var(--muted); font-size: 18px; line-height: 1.35; }
-    .product-layout { margin-top: 46px; display: grid; grid-template-columns: .92fr 1.08fr; gap: 68px; align-items: center; }
-    .product-copy > p { max-width: 720px; margin: 0; color: rgba(255,255,255,.67); font-size: 27px; line-height: 1.45; }
-    .evidence-chain { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 12px; }
-    .evidence-chain span { padding: 15px 20px; border: 1px solid rgba(255,255,255,.19); border-radius: 999px; color: #d7e9f8; font: 600 17px/1 var(--display); }
-    .agents { display: grid; border-top: 1px solid rgba(255,255,255,.16); }
-    .agent { display: grid; grid-template-columns: 64px 150px 1fr; gap: 22px; align-items: center; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,.16); }
-    .agent img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; background: rgba(255,255,255,.1); }
-    .agent strong { font: 600 20px/1.1 var(--display); }
-    .agent p { margin: 0; color: rgba(255,255,255,.62); font-size: 18px; line-height: 1.3; }
-    .opportunity { margin-top: 70px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 80px; }
-    .global-number { padding-right: 70px; border-right: 1px solid var(--line); }
-    .global-number small, .beachhead small { color: var(--blue); font: 600 16px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
-    .global-number strong, .beachhead strong { display: block; margin-top: 26px; font: 600 112px/.95 var(--display); letter-spacing: -.065em; }
-    .global-number p, .beachhead p { max-width: 680px; margin: 30px 0 0; color: var(--muted); font-size: 24px; line-height: 1.4; }
-    .beachhead strong { font-size: 92px; color: var(--blue); }
-    .market-path { margin-top: 48px; padding-top: 30px; border-top: 1px solid var(--line); color: var(--ink); font-size: 22px; line-height: 1.4; }
-    .market-path b { font: 600 20px/1 var(--display); }
-    .revenue { margin-top: 56px; display: grid; grid-template-columns: .95fr 1.05fr; gap: 78px; align-items: stretch; }
-    .revenue-example { padding: 48px; border-radius: 34px; color: #fff; background: var(--blue); }
-    .revenue-example small { color: #d0e6f8; font: 600 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
-    .revenue-example strong { display: block; margin-top: 56px; font: 600 92px/.95 var(--display); letter-spacing: -.055em; }
-    .revenue-example p { margin: 26px 0 0; font-size: 25px; line-height: 1.4; }
-    .revenue-example span { display: block; margin-top: 46px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.28); color: rgba(255,255,255,.72); font-size: 18px; line-height: 1.4; }
-    .revenue-streams { display: grid; border-top: 1px solid var(--line); }
-    .revenue-streams article { display: grid; grid-template-columns: 180px 1fr; gap: 28px; padding: 21px 0; border-bottom: 1px solid var(--line); }
-    .revenue-streams strong { color: var(--blue); font: 600 29px/1 var(--display); }
-    .revenue-streams h3 { margin: 0; font: 600 24px/1.15 var(--display); }
-    .revenue-streams p { margin: 10px 0 0; color: var(--muted); font-size: 19px; line-height: 1.35; }
-    .network-path { margin-top: 56px; display: grid; grid-template-columns: repeat(5,1fr); border-top: 1px solid rgba(255,255,255,.18); }
-    .network-path article { min-height: 390px; padding: 36px 28px; border-right: 1px solid rgba(255,255,255,.18); }
-    .network-path article:last-child { border-right: 0; }
-    .network-path b { color: #9dc5e8; font: 600 16px/1 var(--display); }
-    .network-path h3 { margin: 95px 0 18px; font: 600 24px/1.2 var(--display); letter-spacing: -.025em; }
-    .network-path p { margin: 0; color: rgba(255,255,255,.62); font-size: 18px; line-height: 1.4; }
-    .network-bottom { margin-top: 36px; display: flex; justify-content: space-between; gap: 48px; color: rgba(255,255,255,.64); font-size: 21px; line-height: 1.4; }
-    .network-bottom strong { color: var(--amber); font: 600 20px/1.3 var(--display); }
-    .retention-layout { margin-top: 42px; }
-    .retention-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
-    .retention-side { padding: 24px 0 0; border-top: 8px solid var(--amber); }
-    .retention-side.network { border-top-color: var(--blue); }
-    .retention-side small { color: var(--blue); font: 600 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
-    .retention-side h3 { margin: 14px 0 0; font: 600 31px/1.15 var(--display); letter-spacing: -.03em; }
-    .retention-side > p { max-width: 760px; margin: 14px 0 0; color: var(--muted); font-size: 20px; line-height: 1.4; }
-    .retention-benefits { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-    .retention-benefits li { display: grid; grid-template-columns: 112px 1fr; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 17px; line-height: 1.35; }
-    .retention-benefits strong { color: var(--blue); font: 600 20px/1.2 var(--display); }
-    .reward-rule { margin-top: 24px; padding: 22px 28px; display: grid; grid-template-columns: 220px 1.2fr .8fr; gap: 28px; align-items: center; color: #fff; background: var(--blue); }
-    .reward-rule strong { color: var(--amber); font: 600 18px/1.2 var(--display); }
-    .reward-rule p, .reward-rule span { margin: 0; font-size: 17px; line-height: 1.35; }
-    .reward-rule span { color: rgba(255,255,255,.72); }
-    .offer-layout { margin-top: 56px; display: grid; grid-template-columns: .92fr 1.08fr; gap: 84px; }
-    .offer-number small { color: #bcd9f2; font: 600 16px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
-    .offer-number strong { display: block; margin-top: 30px; color: var(--amber); font: 600 142px/.9 var(--display); letter-spacing: -.07em; }
-    .offer-number p { max-width: 690px; margin: 34px 0 0; color: rgba(255,255,255,.74); font-size: 25px; line-height: 1.42; }
-    .offer-terms { display: grid; border-top: 1px solid rgba(255,255,255,.18); }
-    .offer-terms article { display: grid; grid-template-columns: 64px 1fr; gap: 22px; padding: 25px 0; border-bottom: 1px solid rgba(255,255,255,.18); }
-    .offer-terms b { color: #9dc5e8; font: 600 16px/1 var(--display); }
-    .offer-terms h3 { margin: 0; font: 600 22px/1.2 var(--display); }
-    .offer-terms p { margin: 9px 0 0; color: rgba(255,255,255,.62); font-size: 18px; line-height: 1.35; }
-    @media (max-width: 1280px) {
-      body { padding: 12px; background: var(--canvas); }
-      .presentation { gap: 14px; }
-      .slide { width: 100%; height: auto; min-height: calc(100dvh - 24px); overflow: hidden; padding: clamp(28px, 5vw, 52px) clamp(24px, 5vw, 48px) 32px; border-radius: 26px; box-shadow: 0 18px 46px rgba(45,64,101,.11), inset 0 1px #fff; }
-      .head { gap: 14px; }
-      .brand { gap: 10px; font-size: 17px; }
-      .brand small { font-size: 10px; }
-      .brand small, .label, .index { font-size: 11px; }
-      .title, .title.compact { max-width: none; margin-top: 24px; font-size: clamp(32px, 4.5vw, 48px); line-height: 1.08; letter-spacing: -.05em; text-wrap: pretty; }
-      .footer { position: relative; left: auto; right: auto; bottom: auto; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; }
-      .dark .footer { border-top-color: rgba(255,255,255,.16); }
-      .footer strong { font-size: 12px; }
-      .cover { display: flex; flex-direction: column; }
-      .cover::before { width: 430px; height: 430px; right: -210px; top: -170px; }
-      .cover-copy { margin: auto 0; padding: 54px 0 48px; }
-      .cover-kicker { margin-bottom: 24px; font-size: 12px; }
-      .cover h1 { max-width: 760px; font-size: clamp(46px, 7vw, 72px); line-height: 1; }
-      .cover p { max-width: 760px; margin-top: 26px; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.45; }
-      .architecture { margin-top: 32px; }
-      .architecture article { grid-template-columns: 1fr; min-height: 0; padding: 24px 0; }
-      .architecture h3 { margin-top: 10px; font-size: 24px; }
-      .architecture p { margin-top: 12px; font-size: 18px; }
-      .problem-thesis { margin-top: 28px; font-size: 23px; line-height: 1.4; }
-      .problem-evidence { margin-top: 34px; grid-template-columns: 1fr; gap: 28px; }
-      .problem-evidence blockquote { padding-left: 20px; border-left-width: 5px; font-size: 21px; }
-      .curve { min-height: 0; padding: 26px; border-radius: 22px; }
-      .curve strong { margin-top: 20px; font-size: 56px; }
-      .curve p { font-size: 19px; }
-      .portfolio { margin-top: 34px; grid-template-columns: 1fr; gap: 30px; }
-      .portfolio-now { min-height: 0; padding: 30px; border-radius: 24px; }
-      .portfolio-now::after { font-size: 92px; }
-      .portfolio-now h3 { margin: 56px 0 18px; font-size: 40px; }
-      .portfolio-now p { font-size: 20px; }
-      .pebbles-story { margin-top: 34px; padding: 46px; border-radius: 34px; background: rgba(255,255,255,.62); }
-    .pebbles-story h3 { max-width: 650px; margin: 0; font: 600 48px/1.05 var(--display); letter-spacing: -.045em; }
-    .pebbles-story p { max-width: 720px; margin: 24px 0 0; color: var(--muted); font-size: 23px; line-height: 1.48; }
-    .pebbles-story .pebbles-hints { padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink); font-size: 18px; }    .portfolio-list { margin-top: 24px; grid-template-columns: 1fr; }
-      .portfolio-list article { padding: 22px 0; }
-      .portfolio-list h3 { font-size: 24px; }
-      .portfolio-list p { font-size: 17px; }
-      .product-layout { margin-top: 32px; grid-template-columns: 1fr; gap: 34px; }
-      .product-copy > p { font-size: 21px; }
-      .evidence-chain { margin-top: 28px; gap: 9px; }
-      .evidence-chain span { padding: 12px 14px; font-size: 13px; }
-      .agent { grid-template-columns: 48px 1fr; gap: 8px 14px; padding: 18px 0; }
-      .agent img { width: 46px; height: 46px; grid-row: 1 / span 2; }
-      .agent strong { font-size: 18px; }
-      .agent p { grid-column: 2; font-size: 16px; }
-      .opportunity { margin-top: 36px; grid-template-columns: 1fr; gap: 34px; }
-      .global-number { padding: 0 0 34px; border-right: 0; border-bottom: 1px solid var(--line); }
-      .global-number strong, .beachhead strong { margin-top: 20px; font-size: clamp(64px, 18vw, 88px); }
-      .global-number p, .beachhead p { margin-top: 24px; font-size: 20px; }
-      .market-path { margin-top: 30px; padding-top: 24px; font-size: 18px; }
-      .revenue { margin-top: 34px; grid-template-columns: 1fr; gap: 36px; }
-      .revenue-example { padding: 30px; border-radius: 24px; }
-      .revenue-example strong { margin-top: 42px; font-size: clamp(58px, 17vw, 82px); }
-      .revenue-example p { margin-top: 22px; font-size: 21px; }
-      .revenue-example span { margin-top: 30px; font-size: 16px; }
-      .revenue-streams article { grid-template-columns: 94px 1fr; gap: 18px; padding: 20px 0; }
-      .revenue-streams strong { font-size: 20px; }
-      .revenue-streams h3 { font-size: 21px; }
-      .revenue-streams p { font-size: 16px; }
-      .network-path { margin-top: 34px; grid-template-columns: 1fr; }
-      .network-path article { min-height: 0; padding: 24px 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.18); }
-      .network-path h3 { margin: 14px 0 12px; font-size: 22px; }
-      .network-path p { font-size: 17px; }
-      .network-bottom { margin-top: 28px; flex-direction: column; gap: 18px; font-size: 18px; }
-      .retention-layout { margin-top: 32px; }
-      .retention-sides { grid-template-columns: 1fr; gap: 34px; }
-      .retention-side { padding-top: 20px; }
-      .retention-side h3 { font-size: 26px; }
-      .retention-side > p { font-size: 18px; }
-      .retention-benefits li { grid-template-columns: 1fr; gap: 7px; padding: 15px 0; font-size: 16px; }
-      .retention-benefits strong { font-size: 18px; }
-      .reward-rule { margin-top: 28px; padding: 24px; grid-template-columns: 1fr; gap: 13px; }
-      .reward-rule p, .reward-rule span { font-size: 16px; }
-      .offer-layout { margin-top: 34px; grid-template-columns: 1fr; gap: 38px; }
-      .offer-number strong { margin-top: 24px; font-size: clamp(90px, 27vw, 126px); }
-      .offer-number p { margin-top: 26px; font-size: 21px; }
-      .offer-terms article { grid-template-columns: 42px 1fr; gap: 14px; padding: 22px 0; }
-      .offer-terms h3 { font-size: 20px; }
-      .offer-terms p { font-size: 16px; }
-    }
-    @media (max-width: 640px) {
-      body { padding: 8px; }
-      .presentation { gap: 10px; }
-      .slide { min-height: calc(100dvh - 16px); padding: 24px 20px 26px; border-radius: 22px; }
-      .brand { font-size: 15px; }
-      .brand small, .label, .index { font-size: 9px; }
-      .title, .title.compact { margin-top: 20px; font-size: clamp(27px, 8vw, 36px); line-height: 1.1; }
-      .footer { margin-top: 28px; padding-top: 14px; font-size: 10px; }
-      .footer strong { font-size: 10px; }
-      .cover-copy { padding: 38px 0 30px; }
-      .cover-kicker { margin-bottom: 18px; font-size: 10px; }
-      .cover h1 { font-size: clamp(36px, 10.5vw, 48px); line-height: 1.02; }
-      .cover p { margin-top: 22px; font-size: clamp(16px, 4.7vw, 18px); line-height: 1.48; text-wrap: pretty; }
-      .architecture h3 { font-size: 20px; }
-      .architecture p { font-size: 16px; }
-      .problem-thesis { font-size: 19px; }
-      .problem-evidence blockquote { font-size: 18px; }
-      .curve { padding: 22px; }
-      .curve strong { font-size: 44px; }
-      .curve p { font-size: 16px; }
-      .portfolio-now { padding: 24px; }
-      .portfolio-now h3 { margin-top: 42px; font-size: 32px; }
-      .portfolio-now p { font-size: 17px; }
-      .portfolio-list h3 { font-size: 20px; }
-      .portfolio-list p, .agent p, .network-path p, .offer-terms p { font-size: 15px; }
-      .product-copy > p, .revenue-example p, .global-number p, .beachhead p, .offer-number p { font-size: 17px; }
-      .global-number strong, .beachhead strong { font-size: clamp(52px, 16vw, 68px); }
-      .revenue-example { padding: 24px; }
-      .revenue-example strong { font-size: clamp(48px, 15vw, 64px); }
-      .market-path, .network-bottom { font-size: 16px; }
-      .retention-side h3 { font-size: 22px; }
-      .retention-side > p { font-size: 16px; }
-      .reward-rule { padding: 20px; }
-      .offer-number strong { font-size: clamp(72px, 23vw, 96px); }
-    }
-    @media (max-width: 420px) {
-      body { padding-inline: 8px; }
-      .slide { padding-inline: 18px; }
-      .brand small { display: none; }
-      .revenue-streams article { grid-template-columns: 1fr; gap: 8px; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    @media print { body { padding: 0; background: #fff; } .deck-shell { width: 100%; } .presentation { gap: 0; } .slide { min-height: 0; page-break-after: always; box-shadow: none; border-radius: 0; } }
-  </style>
-</head>
-<body>
-  <main class="deck-shell" id="shell"><div class="presentation" id="presentation">
-    <section class="slide cover" id="slide-1" data-slide="1" aria-labelledby="title-1">
-      <div class="head"><div class="brand"><a href="https://silt-institute.com" target="_blank" rel="noreferrer"><span>SILT Institute</span></a><small>Flowst + Pebbles</small></div><span class="index">01</span></div>
-      <div class="cover-copy"><span class="cover-kicker">SILT Institute · Founding team conversations</span><h1 id="title-1">Help shape better ways to learn.</h1><p>SILT Institute is an emerging research-led organization exploring how learning science, technology, and AI can strengthen education and lifelong learning. Through Flowst, its technology arm, and Pebbles, its experiential arm, the aim is to prepare young people for life, work, and an AI-embedded future without handing teachers another workload to carry.</p></div>
-      <div class="footer"><span>SILT Institute · Learning for an AI-embedded world</span><strong>01 / 10</strong></div>
-    </section>
-    <section class="slide dark" id="slide-2" data-slide="2" aria-labelledby="title-2">
-      <div class="head"><span class="label">How we will build</span><span class="index">02</span></div>
-      <h2 class="title compact" id="title-2"><em>SILT Institute</em> needs a strong table around the mission.</h2>
-      <div class="architecture">
-        <article><small>Emerging institution</small><h3>SILT Institute</h3><p>Is being developed to connect research, experimentation, technology, and experiences while establishing clear responsibility for governance, safeguarding, intellectual property, and learner information.</p></article>
-        <article><small>People at the table</small><h3>Founding team</h3><p>Would work through decisions with me and take responsibility across research, technology, education, school relationships, operations, growth, and partnerships. These conversations do not imply confirmed appointments.</p></article>
-        <article><small>People we work with</small><h3>Agencies + institutions</h3><p>Could help SILT Research, SILT Labs, Flowst, or Pebbles when the work calls for knowledge, facilities, or skills that should not sit inside one organization.</p></article>
-        <article><small>People close to schools</small><h3>WeArePebbles Network</h3><p>Brings schools into the network, helps them get started, and remains the first person they can call in their local area.</p></article>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#edf5ff" />
+    <title>Founding Team Conversations | SILT</title>
+    <meta
+      name="description"
+      content="Exploratory founding-team conversations about shaping SILT  , Flowst technology, and Pebbles experiences."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #fff;
+        --canvas: #edf5ff;
+        --ink: #101722;
+        --muted: #566576;
+        --soft: #8090a2;
+        --line: rgba(16, 23, 34, 0.14);
+        --blue: #315f88;
+        --mint: #d9eee7;
+        --amber: #f2d599;
+        --warm: #fffaf0;
+        --dark: #101720;
+        --display: "Unbounded", system-ui, sans-serif;
+        --body: "Albert Sans", system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        width: 100%;
+        max-width: 100%;
+        scroll-behavior: smooth;
+        overflow-x: clip;
+      }
+      body {
+        width: 100%;
+        max-width: 100%;
+        min-height: 100dvh;
+        margin: 0;
+        padding: clamp(10px, 2vw, 28px) clamp(8px, 2vw, 28px)
+          clamp(32px, 5vw, 72px);
+        overflow-x: clip;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 12% 0%, #d8eaff, transparent 31rem),
+          var(--canvas);
+        font-family: var(--body);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      button,
+      a {
+        font: inherit;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 4px solid #2d7eea;
+        outline-offset: 4px;
+      }
+      .deck-shell,
+      .presentation {
+        width: 100%;
+        max-width: 1600px;
+      }
+      .deck-shell {
+        margin: 0 auto;
+      }
+      .presentation {
+        display: grid;
+        gap: clamp(14px, 2.5vw, 40px);
+      }
+      .slide {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: clamp(760px, 56.25vw, 900px);
+        overflow: hidden;
+        isolation: isolate;
+        padding: clamp(42px, 4.1vw, 66px) clamp(32px, 5.5vw, 88px)
+          clamp(48px, 4.5vw, 72px);
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        border-radius: clamp(24px, 2.6vw, 42px);
+        background: var(--paper);
+        box-shadow:
+          0 34px 90px rgba(45, 64, 101, 0.13),
+          inset 0 1px #fff;
+      }
+      .slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background: linear-gradient(
+          140deg,
+          rgba(232, 241, 251, 0.68),
+          transparent 46%
+        );
+      }
+      .slide.dark {
+        color: #fff;
+        background: var(--dark);
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+      .slide.dark::after {
+        background: radial-gradient(
+          circle at 82% 14%,
+          rgba(49, 95, 136, 0.55),
+          transparent 38rem
+        );
+      }
+      .slide.blue {
+        background: #eaf3fc;
+      }
+      .slide.warm {
+        background: var(--warm);
+      }
+      .head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        font: 600 24px/1 var(--display);
+      }
+      .brand small,
+      .label,
+      .index {
+        color: var(--blue);
+        font: 600 17px/1 var(--display);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .brand small {
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .dark .brand small,
+      .dark .label,
+      .dark .index {
+        color: #bdd9f2;
+      }
+      .title {
+        max-width: 1320px;
+        margin: clamp(24px, 2.5vw, 36px) 0 0;
+        font: 600 clamp(34px, 4.4vw, 66px)/1.08 var(--display);
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+      }
+      .title.compact {
+        font-size: clamp(32px, 3.8vw, 56px);
+      }
+      .title em {
+        color: var(--blue);
+        font-style: normal;
+      }
+      .dark .title em {
+        color: #bdd9f2;
+      }
+      .footer {
+        position: absolute;
+        left: 104px;
+        right: 104px;
+        bottom: 29px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px;
+        color: var(--soft);
+        font-size: 15px;
+      }
+      .footer strong {
+        flex: 0 0 auto;
+        color: var(--ink);
+        font: 600 15px/1 var(--display);
+      }
+      .dark .footer {
+        color: rgba(255, 255, 255, 0.48);
+      }
+      .dark .footer strong {
+        color: #fff;
+      }
+      .source {
+        max-width: 1500px;
+        line-height: 1.35;
+      }
+      .source a {
+        text-underline-offset: 3px;
+      }
+      .cover {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+      }
+      .cover::before {
+        content: "";
+        position: absolute;
+        width: 760px;
+        height: 760px;
+        right: -170px;
+        top: -220px;
+        z-index: -1;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          var(--mint),
+          #dcecff 54%,
+          transparent 73%
+        );
+      }
+      .cover-copy {
+        align-self: center;
+        max-width: 1450px;
+      }
+      .cover-kicker {
+        display: block;
+        margin-bottom: 34px;
+        color: var(--blue);
+        font: 600 20px/1 var(--display);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .cover h1 {
+        margin: 0;
+        font: 600 clamp(48px, 7vw, 112px)/0.98 var(--display);
+        letter-spacing: -0.065em;
+      }
+      .cover p {
+        max-width: 1050px;
+        margin: clamp(24px, 2.5vw, 36px) 0 0;
+        color: var(--muted);
+        font-size: clamp(18px, 2.1vw, 32px);
+        line-height: 1.38;
+        text-wrap: balance;
+      }
+      .cover p strong {
+        color: var(--ink);
+      }
+      .architecture {
+        margin-top: 56px;
+        display: grid;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .architecture article {
+        display: grid;
+        grid-template-columns: 250px 420px 1fr;
+        align-items: center;
+        min-height: 150px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .architecture small {
+        color: #9dc5e8;
+        font: 600 16px/1 var(--display);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .architecture h3 {
+        margin: 0;
+        font: 600 29px/1.15 var(--display);
+        letter-spacing: -0.025em;
+      }
+      .architecture p {
+        margin: 0;
+        max-width: 840px;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 23px;
+        line-height: 1.4;
+      }
+      .architecture article:first-child h3 {
+        color: var(--amber);
+      }
+      .problem-thesis {
+        margin: 48px 0 0;
+        max-width: 1580px;
+        font: 500 42px/1.25 var(--body);
+        letter-spacing: -0.025em;
+      }
+      .problem-thesis strong {
+        color: var(--blue);
+        font-weight: 700;
+      }
+      .problem-evidence {
+        margin-top: 62px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 84px;
+        align-items: end;
+      }
+      .problem-evidence blockquote {
+        margin: 0;
+        padding-left: 34px;
+        border-left: 8px solid var(--amber);
+        color: var(--muted);
+        font-size: 28px;
+        line-height: 1.45;
+      }
+      .curve {
+        min-height: 240px;
+        padding: 28px 36px;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.62);
+      }
+      .curve small {
+        color: var(--blue);
+        font: 600 15px/1 var(--display);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .curve strong {
+        display: block;
+        margin-top: 24px;
+        font: 600 68px/1 var(--display);
+        letter-spacing: -0.045em;
+      }
+      .curve p {
+        margin: 20px 0 0;
+        color: var(--muted);
+        font-size: 22px;
+        line-height: 1.35;
+      }
+      .portfolio {
+        margin-top: 58px;
+        display: grid;
+        grid-template-columns: 610px 1fr;
+        gap: 74px;
+      }
+      .portfolio-now {
+        position: relative;
+        min-height: 620px;
+        padding: 46px;
+        border-radius: 34px;
+        color: #fff;
+        background: var(--blue);
+        overflow: hidden;
+      }
+      .portfolio-now::after {
+        content: "NOW";
+        position: absolute;
+        right: -16px;
+        bottom: -30px;
+        color: rgba(255, 255, 255, 0.08);
+        font: 700 150px/1 var(--display);
+      }
+      .portfolio-now small {
+        color: #cce3f6;
+        font: 600 15px/1 var(--display);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .portfolio-now h3 {
+        margin: 100px 0 22px;
+        font: 600 60px/1 var(--display);
+        letter-spacing: -0.045em;
+      }
+      .portfolio-now p {
+        margin: 0;
+        max-width: 470px;
+        font-size: 25px;
+        line-height: 1.42;
+      }
+      .portfolio-later {
+        padding-top: 12px;
+      }
+      .portfolio-later > span {
+        color: var(--blue);
+        font: 600 16px/1 var(--display);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .pebbles-story {
+        margin-top: 34px;
+        padding: 46px;
+        border-radius: 34px;
+        background: rgba(255, 255, 255, 0.62);
+      }
+      .pebbles-story h3 {
+        max-width: 650px;
+        margin: 0;
+        font: 600 48px/1.05 var(--display);
+        letter-spacing: -0.045em;
+      }
+      .pebbles-story p {
+        max-width: 720px;
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: 23px;
+        line-height: 1.48;
+      }
+      .pebbles-story .pebbles-hints {
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        color: var(--ink);
+        font-size: 18px;
+      }
+      .portfolio-list {
+        margin-top: 34px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 70px;
+      }
+      .portfolio-list article {
+        padding: 27px 0;
+        border-top: 1px solid var(--line);
+      }
+      .portfolio-list b {
+        color: var(--blue);
+        font: 600 16px/1 var(--display);
+      }
+      .portfolio-list h3 {
+        margin: 10px 0 0;
+        font: 600 27px/1.15 var(--display);
+        letter-spacing: -0.025em;
+      }
+      .portfolio-list p {
+        margin: 11px 0 0;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.35;
+      }
+      .product-layout {
+        margin-top: 46px;
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 68px;
+        align-items: center;
+      }
+      .product-copy > p {
+        max-width: 720px;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.67);
+        font-size: 27px;
+        line-height: 1.45;
+      }
+      .evidence-chain {
+        margin-top: 44px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .evidence-chain span {
+        padding: 15px 20px;
+        border: 1px solid rgba(255, 255, 255, 0.19);
+        border-radius: 999px;
+        color: #d7e9f8;
+        font: 600 17px/1 var(--display);
+      }
+      .agents {
+        display: grid;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .agent {
+        display: grid;
+        grid-template-columns: 64px 150px 1fr;
+        gap: 22px;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .agent img {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .agent strong {
+        font: 600 20px/1.1 var(--display);
+      }
+      .agent p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 18px;
+        line-height: 1.3;
+      }
+      .opportunity {
+        margin-top: 70px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 80px;
+      }
+      .global-number {
+        padding-right: 70px;
+        border-right: 1px solid var(--line);
+      }
+      .global-number small,
+      .beachhead small {
+        color: var(--blue);
+        font: 600 16px/1 var(--display);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .global-number strong,
+      .beachhead strong {
+        display: block;
+        margin-top: 26px;
+        font: 600 112px/0.95 var(--display);
+        letter-spacing: -0.065em;
+      }
+      .global-number p,
+      .beachhead p {
+        max-width: 680px;
+        margin: 30px 0 0;
+        color: var(--muted);
+        font-size: 24px;
+        line-height: 1.4;
+      }
+      .beachhead strong {
+        font-size: 92px;
+        color: var(--blue);
+      }
+      .market-path {
+        margin-top: 48px;
+        padding-top: 30px;
+        border-top: 1px solid var(--line);
+        color: var(--ink);
+        font-size: 22px;
+        line-height: 1.4;
+      }
+      .market-path b {
+        font: 600 20px/1 var(--display);
+      }
+      .revenue {
+        margin-top: 56px;
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 78px;
+        align-items: stretch;
+      }
+      .revenue-example {
+        padding: 48px;
+        border-radius: 34px;
+        color: #fff;
+        background: var(--blue);
+      }
+      .revenue-example small {
+        color: #d0e6f8;
+        font: 600 15px/1 var(--display);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .revenue-example strong {
+        display: block;
+        margin-top: 56px;
+        font: 600 92px/0.95 var(--display);
+        letter-spacing: -0.055em;
+      }
+      .revenue-example p {
+        margin: 26px 0 0;
+        font-size: 25px;
+        line-height: 1.4;
+      }
+      .revenue-example span {
+        display: block;
+        margin-top: 46px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.28);
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 18px;
+        line-height: 1.4;
+      }
+      .revenue-streams {
+        display: grid;
+        border-top: 1px solid var(--line);
+      }
+      .revenue-streams article {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 28px;
+        padding: 21px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .revenue-streams strong {
+        color: var(--blue);
+        font: 600 29px/1 var(--display);
+      }
+      .revenue-streams h3 {
+        margin: 0;
+        font: 600 24px/1.15 var(--display);
+      }
+      .revenue-streams p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 19px;
+        line-height: 1.35;
+      }
+      .network-path {
+        margin-top: 56px;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .network-path article {
+        min-height: 390px;
+        padding: 36px 28px;
+        border-right: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .network-path article:last-child {
+        border-right: 0;
+      }
+      .network-path b {
+        color: #9dc5e8;
+        font: 600 16px/1 var(--display);
+      }
+      .network-path h3 {
+        margin: 95px 0 18px;
+        font: 600 24px/1.2 var(--display);
+        letter-spacing: -0.025em;
+      }
+      .network-path p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 18px;
+        line-height: 1.4;
+      }
+      .network-bottom {
+        margin-top: 36px;
+        display: flex;
+        justify-content: space-between;
+        gap: 48px;
+        color: rgba(255, 255, 255, 0.64);
+        font-size: 21px;
+        line-height: 1.4;
+      }
+      .network-bottom strong {
+        color: var(--amber);
+        font: 600 20px/1.3 var(--display);
+      }
+      .retention-layout {
+        margin-top: 42px;
+      }
+      .retention-sides {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 72px;
+      }
+      .retention-side {
+        padding: 24px 0 0;
+        border-top: 8px solid var(--amber);
+      }
+      .retention-side.network {
+        border-top-color: var(--blue);
+      }
+      .retention-side small {
+        color: var(--blue);
+        font: 600 15px/1 var(--display);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .retention-side h3 {
+        margin: 14px 0 0;
+        font: 600 31px/1.15 var(--display);
+        letter-spacing: -0.03em;
+      }
+      .retention-side > p {
+        max-width: 760px;
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 20px;
+        line-height: 1.4;
+      }
+      .retention-benefits {
+        margin: 20px 0 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--line);
+      }
+      .retention-benefits li {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        gap: 18px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.35;
+      }
+      .retention-benefits strong {
+        color: var(--blue);
+        font: 600 20px/1.2 var(--display);
+      }
+      .reward-rule {
+        margin-top: 24px;
+        padding: 22px 28px;
+        display: grid;
+        grid-template-columns: 220px 1.2fr 0.8fr;
+        gap: 28px;
+        align-items: center;
+        color: #fff;
+        background: var(--blue);
+      }
+      .reward-rule strong {
+        color: var(--amber);
+        font: 600 18px/1.2 var(--display);
+      }
+      .reward-rule p,
+      .reward-rule span {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.35;
+      }
+      .reward-rule span {
+        color: rgba(255, 255, 255, 0.72);
+      }
+      .offer-layout {
+        margin-top: 56px;
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 84px;
+      }
+      .offer-number small {
+        color: #bcd9f2;
+        font: 600 16px/1 var(--display);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .offer-number strong {
+        display: block;
+        margin-top: 30px;
+        color: var(--amber);
+        font: 600 142px/0.9 var(--display);
+        letter-spacing: -0.07em;
+      }
+      .offer-number p {
+        max-width: 690px;
+        margin: 34px 0 0;
+        color: rgba(255, 255, 255, 0.74);
+        font-size: 25px;
+        line-height: 1.42;
+      }
+      .offer-terms {
+        display: grid;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .offer-terms article {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 22px;
+        padding: 25px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .offer-terms b {
+        color: #9dc5e8;
+        font: 600 16px/1 var(--display);
+      }
+      .offer-terms h3 {
+        margin: 0;
+        font: 600 22px/1.2 var(--display);
+      }
+      .offer-terms p {
+        margin: 9px 0 0;
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 18px;
+        line-height: 1.35;
+      }
+      @media (max-width: 1280px) {
+        body {
+          padding: 12px;
+          background: var(--canvas);
+        }
+        .presentation {
+          gap: 14px;
+        }
+        .slide {
+          width: 100%;
+          height: auto;
+          min-height: calc(100dvh - 24px);
+          overflow: hidden;
+          padding: clamp(28px, 5vw, 52px) clamp(24px, 5vw, 48px) 32px;
+          border-radius: 26px;
+          box-shadow:
+            0 18px 46px rgba(45, 64, 101, 0.11),
+            inset 0 1px #fff;
+        }
+        .head {
+          gap: 14px;
+        }
+        .brand {
+          gap: 10px;
+          font-size: 17px;
+        }
+        .brand small {
+          font-size: 10px;
+        }
+        .brand small,
+        .label,
+        .index {
+          font-size: 11px;
+        }
+        .title,
+        .title.compact {
+          max-width: none;
+          margin-top: 24px;
+          font-size: clamp(32px, 4.5vw, 48px);
+          line-height: 1.08;
+          letter-spacing: -0.05em;
+          text-wrap: pretty;
+        }
+        .footer {
+          position: relative;
+          left: auto;
+          right: auto;
+          bottom: auto;
+          margin-top: 36px;
+          padding-top: 18px;
+          border-top: 1px solid var(--line);
+          font-size: 12px;
+        }
+        .dark .footer {
+          border-top-color: rgba(255, 255, 255, 0.16);
+        }
+        .footer strong {
+          font-size: 12px;
+        }
+        .cover {
+          display: flex;
+          flex-direction: column;
+        }
+        .cover::before {
+          width: 430px;
+          height: 430px;
+          right: -210px;
+          top: -170px;
+        }
+        .cover-copy {
+          margin: auto 0;
+          padding: 54px 0 48px;
+        }
+        .cover-kicker {
+          margin-bottom: 24px;
+          font-size: 12px;
+        }
+        .cover h1 {
+          max-width: 760px;
+          font-size: clamp(46px, 7vw, 72px);
+          line-height: 1;
+        }
+        .cover p {
+          max-width: 760px;
+          margin-top: 26px;
+          font-size: clamp(18px, 2.2vw, 22px);
+          line-height: 1.45;
+        }
+        .architecture {
+          margin-top: 32px;
+        }
+        .architecture article {
+          grid-template-columns: 1fr;
+          min-height: 0;
+          padding: 24px 0;
+        }
+        .architecture h3 {
+          margin-top: 10px;
+          font-size: 24px;
+        }
+        .architecture p {
+          margin-top: 12px;
+          font-size: 18px;
+        }
+        .problem-thesis {
+          margin-top: 28px;
+          font-size: 23px;
+          line-height: 1.4;
+        }
+        .problem-evidence {
+          margin-top: 34px;
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .problem-evidence blockquote {
+          padding-left: 20px;
+          border-left-width: 5px;
+          font-size: 21px;
+        }
+        .curve {
+          min-height: 0;
+          padding: 26px;
+          border-radius: 22px;
+        }
+        .curve strong {
+          margin-top: 20px;
+          font-size: 56px;
+        }
+        .curve p {
+          font-size: 19px;
+        }
+        .portfolio {
+          margin-top: 34px;
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .portfolio-now {
+          min-height: 0;
+          padding: 30px;
+          border-radius: 24px;
+        }
+        .portfolio-now::after {
+          font-size: 92px;
+        }
+        .portfolio-now h3 {
+          margin: 56px 0 18px;
+          font-size: 40px;
+        }
+        .portfolio-now p {
+          font-size: 20px;
+        }
+        .pebbles-story {
+          margin-top: 34px;
+          padding: 46px;
+          border-radius: 34px;
+          background: rgba(255, 255, 255, 0.62);
+        }
+        .pebbles-story h3 {
+          max-width: 650px;
+          margin: 0;
+          font: 600 48px/1.05 var(--display);
+          letter-spacing: -0.045em;
+        }
+        .pebbles-story p {
+          max-width: 720px;
+          margin: 24px 0 0;
+          color: var(--muted);
+          font-size: 23px;
+          line-height: 1.48;
+        }
+        .pebbles-story .pebbles-hints {
+          padding-top: 24px;
+          border-top: 1px solid var(--line);
+          color: var(--ink);
+          font-size: 18px;
+        }
+        .portfolio-list {
+          margin-top: 24px;
+          grid-template-columns: 1fr;
+        }
+        .portfolio-list article {
+          padding: 22px 0;
+        }
+        .portfolio-list h3 {
+          font-size: 24px;
+        }
+        .portfolio-list p {
+          font-size: 17px;
+        }
+        .product-layout {
+          margin-top: 32px;
+          grid-template-columns: 1fr;
+          gap: 34px;
+        }
+        .product-copy > p {
+          font-size: 21px;
+        }
+        .evidence-chain {
+          margin-top: 28px;
+          gap: 9px;
+        }
+        .evidence-chain span {
+          padding: 12px 14px;
+          font-size: 13px;
+        }
+        .agent {
+          grid-template-columns: 48px 1fr;
+          gap: 8px 14px;
+          padding: 18px 0;
+        }
+        .agent img {
+          width: 46px;
+          height: 46px;
+          grid-row: 1 / span 2;
+        }
+        .agent strong {
+          font-size: 18px;
+        }
+        .agent p {
+          grid-column: 2;
+          font-size: 16px;
+        }
+        .opportunity {
+          margin-top: 36px;
+          grid-template-columns: 1fr;
+          gap: 34px;
+        }
+        .global-number {
+          padding: 0 0 34px;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .global-number strong,
+        .beachhead strong {
+          margin-top: 20px;
+          font-size: clamp(64px, 18vw, 88px);
+        }
+        .global-number p,
+        .beachhead p {
+          margin-top: 24px;
+          font-size: 20px;
+        }
+        .market-path {
+          margin-top: 30px;
+          padding-top: 24px;
+          font-size: 18px;
+        }
+        .revenue {
+          margin-top: 34px;
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .revenue-example {
+          padding: 30px;
+          border-radius: 24px;
+        }
+        .revenue-example strong {
+          margin-top: 42px;
+          font-size: clamp(58px, 17vw, 82px);
+        }
+        .revenue-example p {
+          margin-top: 22px;
+          font-size: 21px;
+        }
+        .revenue-example span {
+          margin-top: 30px;
+          font-size: 16px;
+        }
+        .revenue-streams article {
+          grid-template-columns: 94px 1fr;
+          gap: 18px;
+          padding: 20px 0;
+        }
+        .revenue-streams strong {
+          font-size: 20px;
+        }
+        .revenue-streams h3 {
+          font-size: 21px;
+        }
+        .revenue-streams p {
+          font-size: 16px;
+        }
+        .network-path {
+          margin-top: 34px;
+          grid-template-columns: 1fr;
+        }
+        .network-path article {
+          min-height: 0;
+          padding: 24px 0;
+          border-right: 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .network-path h3 {
+          margin: 14px 0 12px;
+          font-size: 22px;
+        }
+        .network-path p {
+          font-size: 17px;
+        }
+        .network-bottom {
+          margin-top: 28px;
+          flex-direction: column;
+          gap: 18px;
+          font-size: 18px;
+        }
+        .retention-layout {
+          margin-top: 32px;
+        }
+        .retention-sides {
+          grid-template-columns: 1fr;
+          gap: 34px;
+        }
+        .retention-side {
+          padding-top: 20px;
+        }
+        .retention-side h3 {
+          font-size: 26px;
+        }
+        .retention-side > p {
+          font-size: 18px;
+        }
+        .retention-benefits li {
+          grid-template-columns: 1fr;
+          gap: 7px;
+          padding: 15px 0;
+          font-size: 16px;
+        }
+        .retention-benefits strong {
+          font-size: 18px;
+        }
+        .reward-rule {
+          margin-top: 28px;
+          padding: 24px;
+          grid-template-columns: 1fr;
+          gap: 13px;
+        }
+        .reward-rule p,
+        .reward-rule span {
+          font-size: 16px;
+        }
+        .offer-layout {
+          margin-top: 34px;
+          grid-template-columns: 1fr;
+          gap: 38px;
+        }
+        .offer-number strong {
+          margin-top: 24px;
+          font-size: clamp(90px, 27vw, 126px);
+        }
+        .offer-number p {
+          margin-top: 26px;
+          font-size: 21px;
+        }
+        .offer-terms article {
+          grid-template-columns: 42px 1fr;
+          gap: 14px;
+          padding: 22px 0;
+        }
+        .offer-terms h3 {
+          font-size: 20px;
+        }
+        .offer-terms p {
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 640px) {
+        body {
+          padding: 8px;
+        }
+        .presentation {
+          gap: 10px;
+        }
+        .slide {
+          min-height: calc(100dvh - 16px);
+          padding: 24px 20px 26px;
+          border-radius: 22px;
+        }
+        .brand {
+          font-size: 15px;
+        }
+        .brand small,
+        .label,
+        .index {
+          font-size: 9px;
+        }
+        .title,
+        .title.compact {
+          margin-top: 20px;
+          font-size: clamp(27px, 8vw, 36px);
+          line-height: 1.1;
+        }
+        .footer {
+          margin-top: 28px;
+          padding-top: 14px;
+          font-size: 10px;
+        }
+        .footer strong {
+          font-size: 10px;
+        }
+        .cover-copy {
+          padding: 38px 0 30px;
+        }
+        .cover-kicker {
+          margin-bottom: 18px;
+          font-size: 10px;
+        }
+        .cover h1 {
+          font-size: clamp(36px, 10.5vw, 48px);
+          line-height: 1.02;
+        }
+        .cover p {
+          margin-top: 22px;
+          font-size: clamp(16px, 4.7vw, 18px);
+          line-height: 1.48;
+          text-wrap: pretty;
+        }
+        .architecture h3 {
+          font-size: 20px;
+        }
+        .architecture p {
+          font-size: 16px;
+        }
+        .problem-thesis {
+          font-size: 19px;
+        }
+        .problem-evidence blockquote {
+          font-size: 18px;
+        }
+        .curve {
+          padding: 22px;
+        }
+        .curve strong {
+          font-size: 44px;
+        }
+        .curve p {
+          font-size: 16px;
+        }
+        .portfolio-now {
+          padding: 24px;
+        }
+        .portfolio-now h3 {
+          margin-top: 42px;
+          font-size: 32px;
+        }
+        .portfolio-now p {
+          font-size: 17px;
+        }
+        .portfolio-list h3 {
+          font-size: 20px;
+        }
+        .portfolio-list p,
+        .agent p,
+        .network-path p,
+        .offer-terms p {
+          font-size: 15px;
+        }
+        .product-copy > p,
+        .revenue-example p,
+        .global-number p,
+        .beachhead p,
+        .offer-number p {
+          font-size: 17px;
+        }
+        .global-number strong,
+        .beachhead strong {
+          font-size: clamp(52px, 16vw, 68px);
+        }
+        .revenue-example {
+          padding: 24px;
+        }
+        .revenue-example strong {
+          font-size: clamp(48px, 15vw, 64px);
+        }
+        .market-path,
+        .network-bottom {
+          font-size: 16px;
+        }
+        .retention-side h3 {
+          font-size: 22px;
+        }
+        .retention-side > p {
+          font-size: 16px;
+        }
+        .reward-rule {
+          padding: 20px;
+        }
+        .offer-number strong {
+          font-size: clamp(72px, 23vw, 96px);
+        }
+      }
+      @media (max-width: 420px) {
+        body {
+          padding-inline: 8px;
+        }
+        .slide {
+          padding-inline: 18px;
+        }
+        .brand small {
+          display: none;
+        }
+        .revenue-streams article {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      @media print {
+        body {
+          padding: 0;
+          background: #fff;
+        }
+        .deck-shell {
+          width: 100%;
+        }
+        .presentation {
+          gap: 0;
+        }
+        .slide {
+          min-height: 0;
+          page-break-after: always;
+          box-shadow: none;
+          border-radius: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck-shell" id="shell">
+      <div class="presentation" id="presentation">
+        <section
+          class="slide cover"
+          id="slide-1"
+          data-slide="1"
+          aria-labelledby="title-1"
+        >
+          <div class="head">
+            <div class="brand">
+              <a href="https://silt- .com" target="_blank" rel="noreferrer"
+                ><span>SILT </span></a
+              ><small>Flowst + Pebbles</small>
+            </div>
+            <span class="index">01</span>
+          </div>
+          <div class="cover-copy">
+            <span class="cover-kicker">SILT · Founding team conversations</span>
+            <h1 id="title-1">Help shape better ways to learn.</h1>
+            <p>
+              SILT is an emerging research-led organization exploring how
+              learning science, technology, and AI can strengthen education and
+              lifelong learning. Through Flowst, its technology arm, and
+              Pebbles, its experiential arm, the aim is to prepare young people
+              for life, work, and an AI-embedded future without handing teachers
+              another workload to carry.
+            </p>
+          </div>
+          <div class="footer">
+            <span>SILT · Learning for an AI-embedded world</span
+            ><strong>01 / 10</strong>
+          </div>
+        </section>
+        <section
+          class="slide dark"
+          id="slide-2"
+          data-slide="2"
+          aria-labelledby="title-2"
+        >
+          <div class="head">
+            <span class="label">How we will build</span
+            ><span class="index">02</span>
+          </div>
+          <h2 class="title compact" id="title-2">
+            <em>SILT </em> needs a strong table around the mission.
+          </h2>
+          <div class="architecture">
+            <article>
+              <small>Emerging institution</small>
+              <h3>SILT</h3>
+              <p>
+                Is being developed to connect research, experimentation,
+                technology, and experiences while establishing clear
+                responsibility for governance, safeguarding, intellectual
+                property, and learner information.
+              </p>
+            </article>
+            <article>
+              <small>People at the table</small>
+              <h3>Founding team</h3>
+              <p>
+                Would work through decisions with me and take responsibility
+                across research, technology, education, school relationships,
+                operations, growth, and partnerships. These conversations do not
+                imply confirmed appointments.
+              </p>
+            </article>
+            <article>
+              <small>People we work with</small>
+              <h3>Agencies + institutions</h3>
+              <p>
+                Could help SILT Research, SILT Labs, Flowst, or Pebbles when the
+                work calls for knowledge, facilities, or skills that should not
+                sit inside one organization.
+              </p>
+            </article>
+            <article>
+              <small>People close to schools</small>
+              <h3>WeArePebbles Network</h3>
+              <p>
+                Brings schools into the network, helps them get started, and
+                remains the first person they can call in their local area.
+              </p>
+            </article>
+          </div>
+          <div class="footer">
+            <span>SILT · Learning for an AI-embedded world</span
+            ><strong>02 / 10</strong>
+          </div>
+        </section>
+        <section
+          class="slide warm"
+          id="slide-3"
+          data-slide="3"
+          aria-labelledby="title-3"
+        >
+          <div class="head">
+            <span class="label">The problem</span><span class="index">03</span>
+          </div>
+          <h2 class="title" id="title-3">
+            Schools are preparing students for a world of work that is already
+            changing.
+          </h2>
+          <p class="problem-thesis">
+            Schools are struggle with digitization while AI is already clearing
+            out opportunities which students are being prepared for. They still
+            have to cover the curriculum because it gives them a foundation but
+            they are also entering a world where they may need to
+            <strong
+              >create their own opportunities, work independently, learn new
+              tools, use AI responsibly, and keep teaching themselves</strong
+            >
+            long after school.
+          </p>
+          <div class="problem-evidence">
+            <blockquote>
+              The gap is not another subject on the timetable. Students need
+              exposure to make choices, solve unfamiliar problems, build things,
+              work with people, and find their own way forward.
+            </blockquote>
+            <div class="curve">
+              <small>What is changing at work</small><strong>2030</strong>
+              <p>
+                Employers expect AI literacy, creative thinking, adaptability,
+                human agency, curiosity, and lifelong learning to matter more
+                While work is becoming borderless
+              </p>
+            </div>
+          </div>
+          <div class="footer">
+            <span>SILT · Learning for an AI-embedded world</span
+            ><strong>03 / 10</strong>
+          </div>
+        </section>
+        <section
+          class="slide blue"
+          id="slide-4"
+          data-slide="4"
+          aria-labelledby="title-4"
+        >
+          <div class="head">
+            <span class="label">The SILT model</span
+            ><span class="index">04</span>
+          </div>
+          <h2 class="title compact" id="title-4">
+            SILT turns research into technology and learning experiences
+            <em>without replacing the people schools already trust.</em>
+          </h2>
+          <div class="portfolio">
+            <article class="portfolio-now">
+              <small>SILT Research + SILT Labs</small>
+              <h3>Flowst · Technology</h3>
+              <p>
+                SILT studies learning and human-AI interaction, then turns
+                research questions into experiments and prototypes intended to
+                inform Flowst. Flowst is the &apos;s technology arm and current
+                platform priority.
+              </p>
+            </article>
+            <div class="portfolio-later">
+              <span>Pebbles · planned experiential learning arm</span>
+              <div class="pebbles-story">
+                <h3>Shape learning through experience.</h3>
+                <p>
+                  Pebbles explores how thoughtfully designed environments,
+                  activities, and encounters can help people learn with others,
+                  connect ideas to life, and discover what matters to them.
+                </p>
+                <p class="pebbles-hints">
+                  <strong>For example:</strong> a field experience, a creative
+                  learning space, or a hands-on encounter with place and
+                  community.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="footer">
+            <span>SILT · Learning for an AI-embedded world</span
+            ><strong>04 / 10</strong>
+          </div>
+        </section>
+        <section
+          class="slide dark"
+          id="slide-5"
+          data-slide="5"
+          aria-labelledby="title-5"
+        >
+          <div class="head">
+            <span class="label">Meet Flowst</span><span class="index">05</span>
+          </div>
+          <h2 class="title compact" id="title-5">
+            Flowst helps students learn how to learn.
+            <em>Teachers keep the direction.</em>
+          </h2>
+          <div class="product-layout">
+            <div class="product-copy">
+              <p>
+                A teacher or school starts with a learning objective. Flowst
+                stays within that direction and helps the student remember what
+                they learned, think it through, explain it in their own words,
+                try again, and use the idea somewhere new.
+              </p>
+              <div class="evidence-chain">
+                <span>Remember</span><span>Think it through</span
+                ><span>Say it clearly</span><span>Try again</span
+                ><span>Use it</span>
+              </div>
+            </div>
+            <div class="agents" aria-label="Flowst specialist agents">
+              <article class="agent">
+                <img src="/assets/mascots/miro/avatar.png" alt="Miro" /><strong
+                  >Miro</strong
+                >
+                <p>
+                  Keeps the learning path together and remembers where the
+                  student stopped.
+                </p>
+              </article>
+              <article class="agent">
+                <img
+                  src="/assets/mascots/kyla/kyla-avatar.png"
+                  alt="Kyla"
+                /><strong>Kyla</strong>
+                <p>
+                  Asks questions and explains difficult ideas in simpler
+                  language.
+                </p>
+              </article>
+              <article class="agent">
+                <img
+                  src="/assets/mascots/amina/avatar.png"
+                  alt="Amina"
+                /><strong>Amina</strong>
+                <p>
+                  Uses voice so students can remember ideas and explain them
+                  aloud.
+                </p>
+              </article>
+              <article class="agent">
+                <img src="/assets/mascots/neo/avatar.png" alt="Neo" /><strong
+                  >Neo</strong
+                >
+                <p>
+                  Gives students a canvas for thinking, making, and explaining
+                  visually.
+                </p>
+              </article>
+              <article class="agent">
+                <img src="/assets/mascots/kai/avatar.png" alt="Kai" /><strong
+                  >Kai</strong
+                >
+                <p>
+                  Looks at the learning evidence, finds the gaps, and helps
+                  decide what comes next.
+                </p>
+              </article>
+            </div>
+          </div>
+          <div class="footer">
+            <span>SILT · Learning for an AI-embedded world</span
+            ><strong>05 / 10</strong>
+          </div>
+        </section>
+        <section
+          class="slide"
+          id="slide-6"
+          data-slide="6"
+          aria-labelledby="title-6"
+        >
+          <div class="head">
+            <span class="label">Market opportunity</span
+            ><span class="index">06</span>
+          </div>
+          <h2 class="title compact" id="title-6">
+            We start with Nigerian schools.
+            <em>The need is much bigger than one market.</em>
+          </h2>
+          <div class="opportunity">
+            <article class="global-number">
+              <small>Global education spending</small><strong>$5.8T</strong>
+              <p>
+                Governments, households, and donors already spend at this scale
+                each year. SILT &apos;s first commercial focus is Flowst,
+                beginning with a specific problem and learning alongside
+                Nigerian schools.
+              </p>
+            </article>
+            <article class="beachhead">
+              <small>First market · Nigerian schools</small
+              ><strong>$12.6M</strong>
+              <p>
+                This is an internal estimate of the first school market we can
+                learn from, serve properly, and grow through local partners.
+              </p>
+              <div class="market-path">
+                <b>Illustrative Year 1 obtainable benchmark</b><br />50 schools
+                × 5,000 students · ≈ $1.0194M ARR
+              </div>
+            </article>
+          </div>
+          <div class="footer">
+            <span>SILT · Learning for an AI-embedded world</span
+            ><strong>06 / 10</strong>
+          </div>
+        </section>
+        <section
+          class="slide warm"
+          id="slide-7"
+          data-slide="7"
+          aria-labelledby="title-7"
+        >
+          <div class="head">
+            <span class="label">How we make money</span
+            ><span class="index">07</span>
+          </div>
+          <h2 class="title compact" id="title-7">
+            The planned SILT model could combine Flowst subscriptions
+            <em>with paid Pebbles experiences and programmes.</em>
+          </h2>
+          <div class="revenue">
+            <div class="revenue-example">
+              <small
+                >Illustrative working example with 50 subscribed learners</small
+              ><strong>$1,049 MRR</strong>
+              <p>50 learners × $13 monthly<br />+ $399 school subscription</p>
+              <span
+                >A school expecting 1,000 or 2,000 subscribed learners would
+                move into a different fee band. We agree the fee after the
+                school confirms a realistic subscriber commitment.</span
+              >
+            </div>
+            <div class="revenue-streams">
+              <article>
+                <strong>$13</strong>
+                <div>
+                  <h3>Learner subscription</h3>
+                  <p>
+                    The family pays for the student's continuing access to
+                    Flowst.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <strong>By band</strong>
+                <div>
+                  <h3>School subscription</h3>
+                  <p>
+                    The fee follows the school's committed subscriber band. $399
+                    is the working example for 50 subscribed learners, not a
+                    fixed fee for every school.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <strong>$39</strong>
+                <div>
+                  <h3>Network membership</h3>
+                  <p>
+                    Under the proposed model, an independent partner would keep
+                    an active membership for training, tools, and network
+                    support.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <strong>Later</strong>
+                <div>
+                  <h3>Experiences + programmes</h3>
+                  <p>
+                    Schools and institutions can also pay for sponsored
+                    experiences, events, and programmes.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="footer">
+            <span>SILT · Learning for an AI-embedded world</span
+            ><strong>07 / 10</strong>
+          </div>
+        </section>
+        <section
+          class="slide dark"
+          id="slide-8"
+          data-slide="8"
+          aria-labelledby="title-8"
+        >
+          <div class="head">
+            <span class="label">Distribution</span><span class="index">08</span>
+          </div>
+          <h2 class="title compact" id="title-8">
+            WeArePebbles partners stay close to
+            <em>the schools they bring into the network.</em>
+          </h2>
+          <div class="network-path">
+            <article>
+              <b>01</b>
+              <h3>Chooses a manageable portfolio</h3>
+              <p>
+                The partner can support up to five or six schools, provided they
+                can stay close to each one.
+              </p>
+            </article>
+            <article>
+              <b>02</b>
+              <h3>Starts the conversation</h3>
+              <p>
+                They speak with school owners and leaders they can reach and
+                explain what joining involves.
+              </p>
+            </article>
+            <article>
+              <b>03</b>
+              <h3>Helps the school begin</h3>
+              <p>
+                They would use the planned network playbook to support
+                onboarding and answer practical questions.
+              </p>
+            </article>
+            <article>
+              <b>04</b>
+              <h3>Remains the first call</h3>
+              <p>
+                The school has someone nearby who understands the relationship
+                and knows when to bring SILT or Flowst in.
+              </p>
+            </article>
+            <article>
+              <b>05</b>
+              <h3>Keeps the relationship active</h3>
+              <p>
+                They follow up, keep their own membership active, and help each
+                school continue using its benefits.
+              </p>
+            </article>
+          </div>
+          <div class="network-bottom">
+            <span
+              >Under the proposed model, SILT and Flowst would retain
+              responsibility for pricing, contracts, billing, product access,
+              safeguarding, and learner information.</span
+            ><strong
+              >The partner stays close.<br />SILT carries the institutional
+              responsibility.</strong
+            >
+          </div>
+          <div class="footer">
+            <span>SILT · Learning for an AI-embedded world</span
+            ><strong>08 / 10</strong>
+          </div>
+        </section>
+        <section
+          class="slide blue"
+          id="slide-9"
+          data-slide="9"
+          aria-labelledby="title-9"
+        >
+          <div class="head">
+            <span class="label">Retention and incentives</span
+            ><span class="index">09</span>
+          </div>
+          <h2 class="title compact" id="title-9">
+            Schools could earn after six months.
+            <em>Network members could earn monthly.</em>
+          </h2>
+          <div class="retention-layout">
+            <div class="retention-sides">
+              <article class="retention-side school">
+                <small>For the school</small>
+                <h3>Six continuous months before the 5% reward.</h3>
+                <p>
+                  The proposed reward would recognise a school that keeps the
+                  programme active long enough for students to build a real
+                  learning habit.
+                </p>
+                <ul class="retention-benefits">
+                  <li>
+                    <strong>Minimum</strong
+                    ><span
+                      >The school subscription and the participating student
+                      subscriptions must remain active for at least six
+                      continuous months.</span
+                    >
+                  </li>
+                  <li>
+                    <strong>At month 6</strong
+                    ><span
+                      >The school could receive 5% of qualifying revenue
+                      collected through that school during the six-month period,
+                      subject to financial and legal validation.</span
+                    >
+                  </li>
+                  <li>
+                    <strong>Purpose</strong
+                    ><span
+                      >The money goes back to the school so it can reinvest in
+                      school improvement and better student experiences.</span
+                    >
+                  </li>
+                </ul>
+              </article>
+              <article class="retention-side network">
+                <small>For the Network member</small>
+                <h3>5% from every active school, every month.</h3>
+                <p>
+                  Under the proposed model, members could earn more by
+                  supporting a manageable portfolio of schools well.
+                </p>
+                <ul class="retention-benefits">
+                  <li>
+                    <strong>Monthly</strong
+                    ><span
+                      >The member could receive 5% of total qualifying revenue
+                      collected from each registered school for that month,
+                      subject to final program terms.</span
+                    >
+                  </li>
+                  <li>
+                    <strong>Example</strong
+                    ><span
+                      >One school at $1,049 produces $52.45. At that same level,
+                      five schools produce $262.25 and six produce $314.70 for
+                      the member that month.</span
+                    >
+                  </li>
+                  <li>
+                    <strong>More</strong
+                    ><span
+                      >Merit-based annual out-of-country travel experiences,
+                      recognition events, and partner success stories remain
+                      additional incentives.</span
+                    >
+                  </li>
+                </ul>
+              </article>
+            </div>
+            <div class="reward-rule">
+              <strong>Active membership rule</strong>
+              <p>
+                The proposed $39 Network membership and all reward rates remain
+                illustrative and unvalidated. Eligibility, payment timing, tax,
+                safeguarding, and commercial terms would be finalized before
+                launch.
+              </p>
+              <span
+                >No reward, income, role, equity, or compensation is offered or
+                guaranteed by this conversation deck.</span
+              >
+            </div>
+          </div>
+          <div class="footer">
+            <span>SILT · Learning for an AI-embedded world</span
+            ><strong>09 / 10</strong>
+          </div>
+        </section>
+        <section
+          class="slide dark"
+          id="slide-10"
+          data-slide="10"
+          aria-labelledby="title-10"
+        >
+          <div class="head">
+            <div class="brand">
+              <span>SILT</span><small>founding conversations</small>
+            </div>
+            <span class="index">10</span>
+          </div>
+          <h2 class="title compact" id="title-10">
+            We are beginning founding-team conversations with people who may
+            <em>stay close to the work and shape decisions with me.</em>
+          </h2>
+          <div class="offer-layout">
+            <div class="offer-number">
+              <small>Illustrative founding equity pool</small
+              ><strong>10%</strong>
+              <p>
+                A future SILT entity may consider a 10% founding-team pool. This
+                is exploratory, not an offer or entitlement, and remains subject
+                to incorporation, the final cap table, governance approval,
+                legal and tax advice, vesting documents, and signed agreements.
+              </p>
+            </div>
+            <div>
+              <div class="offer-terms">
+                <article>
+                  <b>01</b>
+                  <div>
+                    <h3>We agree each person's share</h3>
+                    <p>
+                      The split depends on the work, responsibility, time, risk,
+                      and how long the person continues to contribute.
+                    </p>
+                  </div>
+                </article>
+                <article>
+                  <b>02</b>
+                  <div>
+                    <h3>Any agreed share would vest over time</h3>
+                    <p>
+                      A written agreement may use a four-year vesting schedule
+                      with a one-year cliff. No equity exists for a participant
+                      until the relevant entity, approvals, and signed documents
+                      are in place.
+                    </p>
+                  </div>
+                </article>
+                <article>
+                  <b>03</b>
+                  <div>
+                    <h3>A signed agreement would set the start date</h3>
+                    <p>
+                      Any recognition of work completed before funding would
+                      depend on the final structure and signed agreement.
+                    </p>
+                  </div>
+                </article>
+                <article>
+                  <b>04</b>
+                  <div>
+                    <h3>Compensation would depend on available resources</h3>
+                    <p>
+                      Any future pay discussion would depend on revenue,
+                      funding, available cash, work completed, and the confirmed
+                      scope of a role.
+                    </p>
+                  </div>
+                </article>
+                <article>
+                  <b>05</b>
+                  <div>
+                    <h3>We put the agreement in writing</h3>
+                    <p>
+                      Each person receives clear terms for the role, decisions,
+                      confidentiality, intellectual property, and equity.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="footer">
+            <span>SILT · Learning for an AI-embedded world</span
+            ><strong>10 / 10</strong>
+          </div>
+        </section>
       </div>
-      <div class="footer"><span>SILT Institute · Learning for an AI-embedded world</span><strong>02 / 10</strong></div>
-    </section>
-    <section class="slide warm" id="slide-3" data-slide="3" aria-labelledby="title-3">
-      <div class="head"><span class="label">The problem</span><span class="index">03</span></div>
-      <h2 class="title" id="title-3">Schools are preparing students for a world of work that is already changing.</h2>
-      <p class="problem-thesis"> Schools are struggle with digitization while AI is already clearing out opportunities which students are being prepared for. They still have to cover the curriculum because it gives them a foundation but they are also entering a world where they may need to <strong>create their own opportunities, work independently, learn new tools, use AI responsibly, and keep teaching themselves</strong> long after school.</p>
-      <div class="problem-evidence"><blockquote>The gap is not another subject on the timetable. Students need exposure to make choices, solve unfamiliar problems, build things, work with people, and find their own way forward.</blockquote><div class="curve"><small>What is changing at work</small><strong>2030</strong><p>Employers expect AI literacy, creative thinking, adaptability, human agency, curiosity, and lifelong learning to matter more While work is becoming borderless</p></div></div>
-      <div class="footer"><span>SILT Institute · Learning for an AI-embedded world</span><strong>03 / 10</strong></div>
-    </section>
-    <section class="slide blue" id="slide-4" data-slide="4" aria-labelledby="title-4">
-      <div class="head"><span class="label">The SILT model</span><span class="index">04</span></div>
-      <h2 class="title compact" id="title-4">SILT Institute turns research into technology and learning experiences <em>without replacing the people schools already trust.</em></h2>
-      <div class="portfolio">
-        <article class="portfolio-now"><small>SILT Research + SILT Labs</small><h3>Flowst · Technology</h3><p>SILT studies learning and human-AI interaction, then turns research questions into experiments and prototypes intended to inform Flowst. Flowst is the Institute&apos;s technology arm and current platform priority.</p></article>
-        <div class="portfolio-later"><span>Pebbles · planned experiential learning arm</span><div class="pebbles-story">
-          <h3>Shape learning through experience.</h3>
-          <p>Pebbles explores how thoughtfully designed environments, activities, and encounters can help people learn with others, connect ideas to life, and discover what matters to them.</p>
-          <p class="pebbles-hints"><strong>For example:</strong> a field experience, a creative learning space, or a hands-on encounter with place and community.</p>
-        </div></div>
-      </div>
-      <div class="footer"><span>SILT Institute · Learning for an AI-embedded world</span><strong>04 / 10</strong></div>
-    </section>
-    <section class="slide dark" id="slide-5" data-slide="5" aria-labelledby="title-5">
-      <div class="head"><span class="label">Meet Flowst</span><span class="index">05</span></div>
-      <h2 class="title compact" id="title-5">Flowst helps students learn how to learn. <em>Teachers keep the direction.</em></h2>
-      <div class="product-layout">
-        <div class="product-copy"><p>A teacher or school starts with a learning objective. Flowst stays within that direction and helps the student remember what they learned, think it through, explain it in their own words, try again, and use the idea somewhere new.</p><div class="evidence-chain"><span>Remember</span><span>Think it through</span><span>Say it clearly</span><span>Try again</span><span>Use it</span></div></div>
-        <div class="agents" aria-label="Flowst specialist agents">
-          <article class="agent"><img src="/assets/mascots/miro/avatar.png" alt="Miro"><strong>Miro</strong><p>Keeps the learning path together and remembers where the student stopped.</p></article>
-          <article class="agent"><img src="/assets/mascots/kyla/kyla-avatar.png" alt="Kyla"><strong>Kyla</strong><p>Asks questions and explains difficult ideas in simpler language.</p></article>
-          <article class="agent"><img src="/assets/mascots/amina/avatar.png" alt="Amina"><strong>Amina</strong><p>Uses voice so students can remember ideas and explain them aloud.</p></article>
-          <article class="agent"><img src="/assets/mascots/neo/avatar.png" alt="Neo"><strong>Neo</strong><p>Gives students a canvas for thinking, making, and explaining visually.</p></article>
-          <article class="agent"><img src="/assets/mascots/kai/avatar.png" alt="Kai"><strong>Kai</strong><p>Looks at the learning evidence, finds the gaps, and helps decide what comes next.</p></article>
-        </div>
-      </div>
-      <div class="footer"><span>SILT Institute · Learning for an AI-embedded world</span><strong>05 / 10</strong></div>
-    </section>
-    <section class="slide" id="slide-6" data-slide="6" aria-labelledby="title-6">
-      <div class="head"><span class="label">Market opportunity</span><span class="index">06</span></div>
-      <h2 class="title compact" id="title-6">We start with Nigerian schools. <em>The need is much bigger than one market.</em></h2>
-      <div class="opportunity">
-        <article class="global-number"><small>Global education spending</small><strong>$5.8T</strong><p>Governments, households, and donors already spend at this scale each year. SILT Institute&apos;s first commercial focus is Flowst, beginning with a specific problem and learning alongside Nigerian schools.</p></article>
-        <article class="beachhead"><small>First market · Nigerian schools</small><strong>$12.6M</strong><p>This is an internal estimate of the first school market we can learn from, serve properly, and grow through local partners.</p><div class="market-path"><b>Illustrative Year 1 obtainable benchmark</b><br>50 schools × 5,000 students · ≈ $1.0194M ARR</div></article>
-      </div>
-      <div class="footer"><span>SILT Institute · Learning for an AI-embedded world</span><strong>06 / 10</strong></div>
-    </section>
-    <section class="slide warm" id="slide-7" data-slide="7" aria-labelledby="title-7">
-      <div class="head"><span class="label">How we make money</span><span class="index">07</span></div>
-      <h2 class="title compact" id="title-7">The planned SILT model could combine Flowst subscriptions <em>with paid Pebbles experiences and programmes.</em></h2>
-      <div class="revenue">
-        <div class="revenue-example"><small>Illustrative working example with 50 subscribed learners</small><strong>$1,049 MRR</strong><p>50 learners × $13 monthly<br>+ $399 school subscription</p><span>A school expecting 1,000 or 2,000 subscribed learners would move into a different fee band. We agree the fee after the school confirms a realistic subscriber commitment.</span></div>
-        <div class="revenue-streams">
-          <article><strong>$13</strong><div><h3>Learner subscription</h3><p>The family pays for the student's continuing access to Flowst.</p></div></article>
-          <article><strong>By band</strong><div><h3>School subscription</h3><p>The fee follows the school's committed subscriber band. $399 is the working example for 50 subscribed learners, not a fixed fee for every school.</p></div></article>
-          <article><strong>$39</strong><div><h3>Network membership</h3><p>Under the proposed model, an independent partner would keep an active membership for training, tools, and network support.</p></div></article>
-          <article><strong>Later</strong><div><h3>Experiences + programmes</h3><p>Schools and institutions can also pay for sponsored experiences, events, and programmes.</p></div></article>
-        </div>
-      </div>
-      <div class="footer"><span>SILT Institute · Learning for an AI-embedded world</span><strong>07 / 10</strong></div>
-    </section>
-    <section class="slide dark" id="slide-8" data-slide="8" aria-labelledby="title-8">
-      <div class="head"><span class="label">Distribution</span><span class="index">08</span></div>
-      <h2 class="title compact" id="title-8">WeArePebbles partners stay close to <em>the schools they bring into the network.</em></h2>
-      <div class="network-path">
-        <article><b>01</b><h3>Chooses a manageable portfolio</h3><p>The partner can support up to five or six schools, provided they can stay close to each one.</p></article>
-        <article><b>02</b><h3>Starts the conversation</h3><p>They speak with school owners and leaders they can reach and explain what joining involves.</p></article>
-        <article><b>03</b><h3>Helps the school begin</h3><p>They would use the planned network playbook to support onboarding and answer practical questions.</p></article>
-        <article><b>04</b><h3>Remains the first call</h3><p>The school has someone nearby who understands the relationship and knows when to bring SILT or Flowst in.</p></article>
-        <article><b>05</b><h3>Keeps the relationship active</h3><p>They follow up, keep their own membership active, and help each school continue using its benefits.</p></article>
-      </div>
-      <div class="network-bottom"><span>Under the proposed model, SILT and Flowst would retain responsibility for pricing, contracts, billing, product access, safeguarding, and learner information.</span><strong>The partner stays close.<br>SILT carries the institutional responsibility.</strong></div>
-      <div class="footer"><span>SILT Institute · Learning for an AI-embedded world</span><strong>08 / 10</strong></div>
-    </section>
-    <section class="slide blue" id="slide-9" data-slide="9" aria-labelledby="title-9">
-      <div class="head"><span class="label">Retention and incentives</span><span class="index">09</span></div>
-      <h2 class="title compact" id="title-9">Schools could earn after six months. <em>Network members could earn monthly.</em></h2>
-      <div class="retention-layout">
-        <div class="retention-sides">
-          <article class="retention-side school"><small>For the school</small><h3>Six continuous months before the 5% reward.</h3><p>The proposed reward would recognise a school that keeps the programme active long enough for students to build a real learning habit.</p><ul class="retention-benefits"><li><strong>Minimum</strong><span>The school subscription and the participating student subscriptions must remain active for at least six continuous months.</span></li><li><strong>At month 6</strong><span>The school could receive 5% of qualifying revenue collected through that school during the six-month period, subject to financial and legal validation.</span></li><li><strong>Purpose</strong><span>The money goes back to the school so it can reinvest in school improvement and better student experiences.</span></li></ul></article>
-          <article class="retention-side network"><small>For the Network member</small><h3>5% from every active school, every month.</h3><p>Under the proposed model, members could earn more by supporting a manageable portfolio of schools well.</p><ul class="retention-benefits"><li><strong>Monthly</strong><span>The member could receive 5% of total qualifying revenue collected from each registered school for that month, subject to final program terms.</span></li><li><strong>Example</strong><span>One school at $1,049 produces $52.45. At that same level, five schools produce $262.25 and six produce $314.70 for the member that month.</span></li><li><strong>More</strong><span>Merit-based annual out-of-country travel experiences, recognition events, and partner success stories remain additional incentives.</span></li></ul></article>
-        </div>
-        <div class="reward-rule"><strong>Active membership rule</strong><p>The proposed $39 Network membership and all reward rates remain illustrative and unvalidated. Eligibility, payment timing, tax, safeguarding, and commercial terms would be finalized before launch.</p><span>No reward, income, role, equity, or compensation is offered or guaranteed by this conversation deck.</span></div>
-      </div>
-      <div class="footer"><span>SILT Institute · Learning for an AI-embedded world</span><strong>09 / 10</strong></div>
-    </section>
-    <section class="slide dark" id="slide-10" data-slide="10" aria-labelledby="title-10">
-      <div class="head"><div class="brand"><span>SILT Institute</span><small>founding conversations</small></div><span class="index">10</span></div>
-      <h2 class="title compact" id="title-10">We are beginning founding-team conversations with people who may <em>stay close to the work and shape decisions with me.</em></h2>
-      <div class="offer-layout">
-        <div class="offer-number"><small>Illustrative founding equity pool</small><strong>10%</strong><p>A future SILT entity may consider a 10% founding-team pool. This is exploratory, not an offer or entitlement, and remains subject to incorporation, the final cap table, governance approval, legal and tax advice, vesting documents, and signed agreements.</p></div>
-        <div><div class="offer-terms">
-          <article><b>01</b><div><h3>We agree each person's share</h3><p>The split depends on the work, responsibility, time, risk, and how long the person continues to contribute.</p></div></article>
-          <article><b>02</b><div><h3>Any agreed share would vest over time</h3><p>A written agreement may use a four-year vesting schedule with a one-year cliff. No equity exists for a participant until the relevant entity, approvals, and signed documents are in place.</p></div></article>
-          <article><b>03</b><div><h3>A signed agreement would set the start date</h3><p>Any recognition of work completed before funding would depend on the final structure and signed agreement.</p></div></article>
-          <article><b>04</b><div><h3>Compensation would depend on available resources</h3><p>Any future pay discussion would depend on revenue, funding, available cash, work completed, and the confirmed scope of a role.</p></div></article>
-          <article><b>05</b><div><h3>We put the agreement in writing</h3><p>Each person receives clear terms for the role, decisions, confidentiality, intellectual property, and equity.</p></div></article>
-        </div></div>
-      </div>
-      <div class="footer"><span>SILT Institute · Learning for an AI-embedded world</span><strong>10 / 10</strong></div>
-    </section>
-  </div></main>
-</body>
+    </main>
+  </body>
 </html>
