@@ -2297,7 +2297,7 @@
   animation: hero-agent-float 5.8s ease-in-out infinite;
 }
 
-.hero-scene-agent--miro {
+.hero-scene-agent--misu {
   left: 7%;
   top: 10%;
 }
@@ -2412,7 +2412,7 @@
     border-width: 4px;
   }
 
-  .hero-scene-agent--miro {
+  .hero-scene-agent--misu {
     left: 4%;
     top: 7%;
   }

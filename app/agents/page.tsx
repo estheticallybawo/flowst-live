@@ -6,11 +6,11 @@ import { AGENTS } from "@/lib/agents";
 
 export const metadata: Metadata = {
   title: "Flowst Agents | Six connected roles",
-  description: "Meet Miro, Kyla, Amina, Neo, Nyles, and Kai, the six agents shaping one connected Flowst learning experience.",
+  description: "Meet Misu, Kyla, Amina, Neo, Nyles, and Kai, the six agents shaping one connected Flowst learning experience.",
 };
 
 const collaborationSteps = [
-  { name: "Miro", action: "Prepare" },
+  { name: "Misu", action: "Prepare" },
   { name: "Kyla", action: "Clarify" },
   { name: "Amina", action: "Teach" },
   { name: "Neo", action: "Visualize" },
@@ -84,7 +84,7 @@ export default function AgentsPage() {
       <section className="agents-collaboration marketing-container" aria-labelledby="agents-collaboration-title">
         <Eyebrow>How they collaborate</Eyebrow>
         <h2 id="agents-collaboration-title">Context moves. Authority stays clear.</h2>
-        <p>Miro prepares the route. Kyla clarifies the core concept. Amina teaches through dialogue. Neo makes relationships visible. Nyles turns ideas into projects. Kai turns activity into useful evidence.</p>
+        <p>Misu prepares the route. Kyla clarifies the core concept. Amina teaches through dialogue. Neo makes relationships visible. Nyles turns ideas into projects. Kai turns activity into useful evidence.</p>
         <div className="agents-collaboration__path" aria-label="The connected agent sequence">
           {collaborationSteps.map((step, index) => (
             <span key={step.name}>

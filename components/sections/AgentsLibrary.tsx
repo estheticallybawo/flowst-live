@@ -7,7 +7,7 @@ import { AgentAvatar } from "../ui/AgentAvatar";
 import { Section, Eyebrow, SectionTitle } from "./Section";
 
 const GUIDE_COPY: Record<AgentId, string> = {
-  miro: "Miro prepares the grounded route and carries relevant context into the next experience.",
+  misu: "Misu prepares the grounded route and carries relevant context into the next experience.",
   kyla: "Kyla finds the clearest way into a difficult concept before practice continues.",
   neo: "Neo makes relationships visible through purposeful diagrams and interactive activities.",
   amina: "Amina teaches through grounded conversation, guided questions, text, and voice.",

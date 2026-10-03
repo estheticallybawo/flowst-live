@@ -44,7 +44,7 @@ const products = [
 ];
 
 const agents = [
-  { name: "Miro", role: "Prepares the path, saves learning experiences, guides learning path, Provides context handoff", image: "/assets/mascots/miro/avatar.png" },
+  { name: "Misu", role: "Prepares the path, saves learning experiences, guides learning path, Provides context handoff", image: "/assets/mascots/misu/avatar.png" },
   { name: "Kyla", role: "Builds clarity through text-based interaction using socratic-style questioning", image: "/assets/mascots/kyla/kyla-avatar.png" },
   { name: "Amina", role: "Teaches through voice conversation for Active recall and vocal reinforcements", image: "/assets/mascots/amina/avatar.png" },
   { name: "Neo", role: "Helps explore visual creativity on a digital canvas", image: "/assets/mascots/neo/avatar.png" },
@@ -127,7 +127,7 @@ export default function HomePage() {
         <div className="section-lead">
           <Eyebrow>Six connected agents</Eyebrow>
           <h2>One responsibility each.</h2>
-          <p>Miro, Kyla, Amina, Neo, Nyles, and Kai prepare, clarify, teach, visualize, build, and interpret without blurring their boundaries.</p>
+          <p>Misu, Kyla, Amina, Neo, Nyles, and Kai prepare, clarify, teach, visualize, build, and interpret without blurring their boundaries.</p>
           <LinkArrow href="/agents">Meet the agents</LinkArrow>
         </div>
         <div className="agent-sequence">

@@ -8,7 +8,7 @@ import type { AgentId } from "@/lib/agents";
  * Optional ambient accent `glow` behind the card.
  */
 const GLOWS: Record<AgentId, string> = {
-  miro: "var(--glow-miro)",
+  misu: "var(--glow-misu)",
   kyla: "var(--glow-kyla)",
   neo: "var(--glow-neo)",
   amina: "var(--glow-amina)",

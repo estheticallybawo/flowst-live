@@ -7,7 +7,7 @@ import type { AgentId } from "@/lib/agents";
  * 3D vinyl-toy renders; pass the image via `src`.
  */
 const SOFT: Record<AgentId, string> = {
-  miro: "var(--agent-miro-soft)",
+  misu: "var(--agent-misu-soft)",
   kyla: "var(--agent-kyla-soft)",
   neo: "var(--agent-neo-soft)",
   amina: "var(--agent-amina-soft)",
@@ -15,7 +15,7 @@ const SOFT: Record<AgentId, string> = {
   kai: "var(--agent-kai-soft)",
 };
 const GLOW: Record<AgentId, string> = {
-  miro: "var(--glow-miro)",
+  misu: "var(--glow-misu)",
   kyla: "var(--glow-kyla)",
   neo: "var(--glow-neo)",
   amina: "var(--glow-amina)",

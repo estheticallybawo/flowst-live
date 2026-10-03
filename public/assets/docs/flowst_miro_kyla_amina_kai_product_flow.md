@@ -1,9 +1,9 @@
-# Flowst Learning Mode ,  Miro → Kyla → Amina Product Flow
+# Flowst Learning Mode , Misu → Kyla → Amina Product Flow
 
 **Product:** Flowst AI  
 **Flow Name:** Learn it. See it. Own it.  
-**Agents:** Miro, Kyla, Amina  
-**Purpose:** Define the premium learning flow where Miro organizes the learning journey, Kyla teaches the theory, Amina turns the learner’s mental model into images, and Miro assesses progress.
+**Agents:** Misu, Kyla, Amina  
+**Purpose:** Define the premium learning flow where Misu organizes the learning journey, Kyla teaches the theory, Amina turns the learner’s mental model into images, and Misu assesses progress.
 
 ---
 
@@ -13,23 +13,23 @@ Flowst should not feel like a normal AI tutor that only answers questions.
 
 The core Flowst learning loop is:
 
-> **Learn it with Kyla. See it with Amina. Own it with Miro.**
+> **Learn it with Kyla. See it with Amina. Own it with Misu.**
 
 This gives Flowst a clear educational structure:
 
-1. **Miro** organizes the learning goal only on premium.
+1. **Misu** organizes the learning goal only on premium.
 2. **Kyla** teaches the concept with the goal to help the user communicate clearly free but limited usage, Pro plan unlock more usage.
 3. **Amina** turns concepts into personalized mental models then into a visual images only avaliable on with Premium plan.
-4. **Miro** evaluates what the user understood, remembered, and should review next.
+4. **Misu** evaluates what the user understood, remembered, and should review next.
 
 ---
 
 ## 2. Agent Roles
 
-| Agent | Role | Main Output |
-|---|---|---|
-| Miro | Planner, memory, study guide, assessment | Study path, questions, score, next step |
-| Kyla | Theory and concept clarity | vocalization, clear vocal explanations | communicative and can be used to improve speaking and vocal communication
+| Agent | Role                                       | Main Output                                                      |
+| ----- | ------------------------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Misu  | Planner, memory, study guide, assessment   | Study path, questions, score, next step                          |
+| Kyla  | Theory and concept clarity                 | vocalization, clear vocal explanations                           | communicative and can be used to improve speaking and vocal communication |
 | Amina | Visual interpretation and image refinement | Generated image, visual memory anchor, Mental model, concept map |
 
 ---
@@ -37,21 +37,21 @@ This gives Flowst a clear educational structure:
 ## 3. Full Premium Flow
 
 ```txt
-User starts with Miro
+User starts with Misu
 ↓
-Miro asks for learning goal
+Misu asks for learning goal
 ↓
 User enters goal or uploads document
 ↓
-Miro extracts context and creates study questions
+Misu extracts context and creates study questions
 ↓
-Miro sends user to Kyla
+Misu sends user to Kyla
 ↓
 Kyla teaches theory and helps user create a mental model
 ↓
-Miro receives Kyla output
+Misu receives Kyla output
 ↓
-Miro sends the mental model to Amina
+Misu sends the mental model to Amina
 ↓
 Amina generates and refines concept images
 ↓
@@ -59,20 +59,20 @@ User compares image with their mental model
 ↓
 Amina helps user refine the visual
 ↓
-Miro assesses understanding, visual clarity, and recall readiness
+Misu assesses understanding, visual clarity, and recall readiness
 ↓
-Miro stores progress and weak points
+Misu stores progress and weak points
 ↓
-Miro shows reward summary and next step
+Misu shows reward summary and next step
 ```
 
 ---
 
-## 4. Miro’s Role
+## 4. Misu’s Role
 
-Miro starts the premium experience.
+Misu starts the premium experience.
 
-Miro can:
+Misu can:
 
 - collect the user’s learning goal
 - ask clarifying questions
@@ -86,7 +86,7 @@ Miro can:
 - store weak points and progress
 - generate a reward summary
 
-Miro is the agent that keeps the full learning journey connected.
+Misu is the agent that keeps the full learning journey connected.
 
 ---
 
@@ -100,7 +100,6 @@ Kyla helps the user:
 - break the concept into parts
 - see how the parts connect
 - practice explaining the concept in words
-
 
 ### Kyla Output
 
@@ -149,9 +148,9 @@ Amina should produce:
 
 ---
 
-## 7. Miro’s Assessment
+## 7. Misu’s Assessment
 
-After Kyla and Amina, Miro checks:
+After Kyla and Amina, Misu checks:
 
 - theory understanding
 - visual understanding
@@ -163,14 +162,14 @@ After Kyla and Amina, Miro checks:
 
 ### Suggested Score Breakdown
 
-| Score Area | Meaning |
-|---|---|
-| Theory Clarity | How well the user understands the concept |
-| Vcal Clarity | How well the user Explains the concept |
-| Mental Model Strength | How well the user connected the ideas |
-| Visual Mapping | How well the image matches the concept |
-| Recall Readiness | How ready the user is to remember later |
-| Expression Clarity | How clearly the user can explain it |
+| Score Area            | Meaning                                   |
+| --------------------- | ----------------------------------------- |
+| Theory Clarity        | How well the user understands the concept |
+| Vcal Clarity          | How well the user Explains the concept    |
+| Mental Model Strength | How well the user connected the ideas     |
+| Visual Mapping        | How well the image matches the concept    |
+| Recall Readiness      | How ready the user is to remember later   |
+| Expression Clarity    | How clearly the user can explain it       |
 
 ---
 
@@ -180,13 +179,13 @@ After Kyla and Amina, Miro checks:
 
 > I want to Communicate better.
 
-
 ### Kyla free version Plan
+
 - suggests a few area of interests they are to start with which are most comfortable for them
 - sugests time based session
-- Session starts conversational style 
+- Session starts conversational style
 - Kyla accesses them with area for improvements, sugguests they return to try session again
-- Kyla then suggests Miro for well cordinated plan for a goal based mission with rewards.
+- Kyla then suggests Misu for well cordinated plan for a goal based mission with rewards.
 
 ## 9. Example Flow: Premium Flow
 
@@ -194,9 +193,9 @@ After Kyla and Amina, Miro checks:
 
 > User picks a goal.
 
-### Miro
+### Misu
 
-Miro creates a study path:
+Misu creates a study path:
 
 example
 
@@ -208,7 +207,7 @@ example
 
 ### Kyla
 
-Kyla teaches the theory using  mental model and encourages vocalization:
+Kyla teaches the theory using mental model and encourages vocalization:
 
 > Think of a REST API like a restaurant ordering system. The client makes a request, the server receives it, and a response comes back, now tell me how you would describe it in your terms with things you've encoutered in the real world.
 
@@ -227,19 +226,18 @@ Amina asks:
 
 > Does this image match how you now see REST APIs? Tell me how you picture Rest APIs and i generate an image for it?
 
-### Miro
+### Misu
 
-Miro assesses and scores:
+Misu assesses and scores:
 
 - Theory Clarity: 78%
 - Mental Model Strength: 81%
 - Visual Mapping: 74%
 - Recall Readiness: 66%
 
-Miro recommends:
+Misu recommends:
 
 > You've learnt REST APIs, share your progress then come back tomorrow to learn what Endpoints are.
-
 
 ---
 

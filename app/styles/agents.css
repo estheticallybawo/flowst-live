@@ -2,14 +2,14 @@
 :root {
   --agent-kyla: #2631fcd3;
   --agent-neo: #86ccc0;
-  --agent-miro: #b3adf5de;
+  --agent-misu: #b3adf5de;
   --agent-amina: #f5c58ee5;
   --agent-nyles: #a8754f;
   --agent-kai: #d0a6f1de;
 
   --agent-kyla-soft: rgba(143, 148, 247, 0.18);
   --agent-neo-soft: rgba(134, 204, 201, 0.2);
-  --agent-miro-soft: rgba(182, 121, 223, 0.18);
+  --agent-misu-soft: rgba(182, 121, 223, 0.18);
   --agent-amina-soft: rgba(252, 197, 148, 0.18);
   --agent-nyles-soft: rgba(218, 177, 137, 0.2);
   --agent-kai-soft: rgba(233, 180, 245, 0.18);
@@ -41,9 +41,9 @@
 
 .agent-card,
 .agent-profile {
-  --agent-accent: var(--agent-miro);
-  --agent-soft: var(--agent-miro-soft);
-  --agent-glow: var(--glow-miro);
+  --agent-accent: var(--agent-misu);
+  --agent-soft: var(--agent-misu-soft);
+  --agent-glow: var(--glow-misu);
 }
 
 [data-agent="kyla"] {
@@ -58,10 +58,10 @@
   --agent-glow: var(--glow-neo);
 }
 
-[data-agent="miro"] {
-  --agent-accent: var(--agent-miro);
-  --agent-soft: var(--agent-miro-soft);
-  --agent-glow: var(--glow-miro);
+[data-agent="misu"] {
+  --agent-accent: var(--agent-misu);
+  --agent-soft: var(--agent-misu-soft);
+  --agent-glow: var(--glow-misu);
 }
 
 [data-agent="amina"] {

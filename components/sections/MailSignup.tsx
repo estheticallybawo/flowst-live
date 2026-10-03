@@ -38,7 +38,7 @@ export function MailSignup() {
       <GlassCard
         variant="solid"
         padding="clamp(2rem, 5vw, 3.5rem)"
-        glow="miro"
+        glow="misu"
         style={{ textAlign: "center" }}
       >
         <Pill color="lavender" glass>

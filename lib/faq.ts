@@ -23,7 +23,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
     { question: "Does Nyles build the product for the learner?", answer: "No. Nyles guides planning, documentation, testing, and improvement while learners do the building. Appropriate adults, teachers, mentors, or specialists approve tools and materials and supervise physical risk." },
   ]},
   { title: "Agents and Adaptation", items: [
-    { question: "Who are the Flowst agents?", answer: "Miro prepares context, Kyla builds clarity, Amina teaches through conversation, Neo creates visual interactions, Nyles guides projects from idea to iteration, and Kai interprets learning evidence." },
+    { question: "Who are the Flowst agents?", answer: "Misu prepares context, Kyla builds clarity, Amina teaches through conversation, Neo creates visual interactions, Nyles guides projects from idea to iteration, and Kai interprets learning evidence." },
     { question: "Does Flowst assign learning styles?", answer: "No. Flowst adapts from observable evidence and avoids fixed labels about how a person learns." },
   ]},
   { title: "Privacy and Data", items: [

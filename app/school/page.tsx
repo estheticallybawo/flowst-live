@@ -20,7 +20,7 @@ const chapters = [
     copy: "Each part of the workflow is designed to give teachers leverage without giving away control.",
     steps: [
       { title: "Start with your curriculum", copy: "Upload trusted material and define the learning objectives students need to reach." },
-      { title: "Prepare without starting from scratch", copy: "Miro organizes grounded context and drafts the lesson structure around those objectives." },
+      { title: "Prepare without starting from scratch", copy: "Misu organizes grounded context and drafts the lesson structure around those objectives." },
       { title: "Review before students see it", copy: "Teachers approve the lesson, visuals, activities, and academic boundaries." },
       { title: "Teach with classroom assistance", copy: "Amina supports explanations while Neo creates diagrams and interactive ways into the idea." },
       { title: "Continue beyond the lesson", copy: "Send objective-linked practice that carries the classroom context forward." },

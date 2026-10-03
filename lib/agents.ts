@@ -1,4 +1,4 @@
-export type AgentId = "miro" | "kyla" | "amina" | "neo" | "nyles" | "kai";
+export type AgentId = "misu" | "kyla" | "amina" | "neo" | "nyles" | "kai";
 
 export type FeatureStatus = "Live" | "Coming soon" | "Beta" | "Deprecated";
 export type ContextLabel = "Prepares the experience" | "Builds clarity" | "Teaches through conversation" | "Makes learning visual" | "Builds projects with you" | "Finds learning evidence";
@@ -28,17 +28,17 @@ export interface AgentProfile {
 
 export const AGENTS: readonly AgentProfile[] = [
   {
-    id: "miro",
-    name: "Miro",
+    id: "misu",
+    name: "Misu",
     role: "Learning Planner",
     world: "Preparation and continuity",
     status: "Live",
     contextLabel: "Prepares the experience",
-    summary: "Miro turns trusted material, objectives, recent evidence, and available time into a focused learning path.",
+    summary: "Misu turns trusted material, objectives, recent evidence, and available time into a focused learning path.",
     promise: "Prepare the right context and keep each learning session focused.",
     personality: ["Calm", "Structured", "Observant", "Strategic"],
     bestFor: ["Grounding experiences in trusted material", "Keeping objectives visible", "Connecting one session to the next", "Coordinating the other agents without taking human authority"],
-    flowName: "Miro's role",
+    flowName: "Misu's role",
     flow: [
       { title: "Ground", description: "Begin with teacher-approved or learner-chosen material." },
       { title: "Plan", description: "Shape a focused route around objectives, evidence, and time." },
@@ -47,9 +47,9 @@ export const AGENTS: readonly AgentProfile[] = [
     ],
     model: { name: "Flowst orchestration layer" },
     goals: ["Make sessions purposeful", "Protect academic context", "Reduce setup work", "Keep the product system connected"],
-    teachingNotes: ["Miro proposes structure; teachers retain authority in Flowst School.", "Miro does not independently define school curriculum or objectives."],
+    teachingNotes: ["Misu proposes structure; teachers retain authority in Flowst School.", "Misu does not independently define school curriculum or objectives."],
     tags: ["Context", "Objectives", "Continuity"],
-    assets: { avatar: "/assets/mascots/miro/avatar.png", portrait: "/assets/mascots/miro/portrait.png" },
+    assets: { avatar: "/assets/mascots/misu/avatar.png", portrait: "/assets/mascots/misu/portrait.png" },
   },
   {
     id: "kyla",

@@ -8,7 +8,7 @@ import type { AgentId } from "@/lib/agents";
 type TagAccent = AgentId | "neutral";
 
 const ACCENTS: Record<TagAccent, [string, string]> = {
-  miro: ["var(--agent-miro-soft)", "var(--agent-miro)"],
+  misu: ["var(--agent-misu-soft)", "var(--agent-misu)"],
   kyla: ["var(--agent-kyla-soft)", "var(--agent-kyla)"],
   neo: ["var(--agent-neo-soft)", "var(--agent-neo)"],
   amina: ["var(--agent-amina-soft)", "var(--agent-amina)"],
