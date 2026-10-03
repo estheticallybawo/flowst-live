@@ -200,7 +200,7 @@ test("slides ten through twelve present retention, founder insights, and SILT in
   const founder = slide(12);
   assert.match(founder, /Founder \+ Team/);
   assert.match(founder, /Esther Bawo Tsotso/);
-  assert.match(founder, /Founder of the emerging SILT Institute · Creator of Flowst and Pebbles/);
+  assert.match(founder, /Founder of SILT · Creator of Flowst and Pebbles/);
   assert.match(founder, /The founder brings the pattern\. A roundtable is forming around the mission/);
   assert.match(founder, /Roundtable team · in formation/);
   assert.match(founder, /Built as a roundtable, not a hierarchy/);

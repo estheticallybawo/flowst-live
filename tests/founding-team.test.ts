@@ -6,7 +6,7 @@ const deck = readFileSync("public/pebbles/index.html", "utf8").replace(/\s+/g, "
 
 test("founding-team conversations use the SILT Institute hierarchy", () => {
   assert.match(deck, /Founding Team Conversations \| SILT Institute/);
-  assert.match(deck, /SILT Institute is an emerging research-led organization/);
+  assert.match(deck, /SILT Institute is a research-led interdisciplinary team/);
   assert.match(deck, /Flowst, its technology arm, and Pebbles, its experiential arm/);
   assert.match(deck, /SILT Research \+ SILT Labs/);
   assert.match(deck, /Flowst · Technology/);

@@ -5,7 +5,7 @@ import { ClosingStatement, Eyebrow } from "@/components/marketing/Primitives";
 export const metadata: Metadata = {
   title: "About Flowst and SILT",
   description:
-    "The emerging SILT, the research layer behind Flowst technology and Pebbles experiences.",
+    "SILT, the research layer behind Flowst technology and Pebbles experiences.",
 };
 
 const beliefs = [

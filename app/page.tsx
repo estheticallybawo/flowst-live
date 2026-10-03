@@ -119,7 +119,7 @@ export default function HomePage() {
         <div className="section-lead">
           <Eyebrow>About Flowst</Eyebrow>
           <h2>Why we’re unique. Why Flowst. Why now.</h2>
-          <p>Flowst connects School, Home, Canvas, and Projects through adaptive learning experiences grounded in evidence, strengthened by specialized agents, and shaped by human authority. It is the debut technology of the emerging <a href="https://silt-institute.com" target="_blank" rel="noreferrer">SILT INSTITUTE</a>, a research-led organization dedicated to improving how people learn.</p>
+          <p>Flowst connects School, Home, Canvas, and Projects through adaptive learning experiences grounded in evidence, strengthened by specialized agents, and shaped by human authority. It is the debut technology of <a href="https://silt-institute.com" target="_blank" rel="noreferrer">SILT</a>, a research-led interdisciplinary team dedicated to improving how people learn.</p>
           <LinkArrow href="/about#silt-institute">Explore Flowst and SILT</LinkArrow>
         </div>
       </section>

@@ -5,7 +5,7 @@ import { Eyebrow } from "@/components/marketing/Primitives";
 
 export const metadata: Metadata = {
   title: "Partner with the SILT ecosystem | Flowst and Pebbles",
-  description: "Partner with the emerging SILT INSTITUTE  across Flowst technology, Pebbles experiences, research, and existing learning infrastructure.",
+  description: "Partner with SILT across Flowst technology, Pebbles experiences, research, and existing learning infrastructure.",
 };
 
 const partnerPaths = [
