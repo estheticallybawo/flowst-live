@@ -15,6 +15,7 @@ import {
 } from "@phosphor-icons/react";
 import { useNotify } from "@/components/NotifyProvider";
 import { NAVIGATION_GROUPS, PRIMARY_LINKS } from "@/lib/navigation";
+import { UPCOMING_PRODUCTS } from "@/lib/products";
 
 const GROUP_ICONS = [SquaresFour, Compass, Brain, Lifebuoy] as const;
 
@@ -116,15 +117,16 @@ export function Header() {
         <div id="site-navigation" className={`site-navigation${mobileOpen ? " is-open" : ""}`}>
           <div className="site-nav__groups">
             {NAVIGATION_GROUPS.map((group, index) => {
-              const active = group.items.some((item) => isActive(pathname, item.href));
+              const active = group.items.some((item) => isActive(pathname, item.href))
+                || (group.label === "Use Cases" && UPCOMING_PRODUCTS.some((product) => isActive(pathname, product.href)));
               const open = openMenu === group.label;
               const GroupIcon = GROUP_ICONS[index];
               return (
                 <div
                   className="nav-group"
                   key={group.label}
-                  onMouseEnter={() => setOpenMenu(group.label)}
-                  onMouseLeave={() => setOpenMenu(null)}
+                  onMouseEnter={() => { if (!mobileOpen) setOpenMenu(group.label); }}
+                  onMouseLeave={() => { if (!mobileOpen) setOpenMenu(null); }}
                 >
                   <button
                     type="button"
@@ -132,7 +134,7 @@ export function Header() {
                     aria-expanded={open}
                     aria-controls={`menu-${group.label.toLowerCase()}`}
                     onClick={() => setOpenMenu(open ? null : group.label)}
-                    onFocus={() => setOpenMenu(group.label)}
+                    onFocus={() => setNavVisible(true)}
                   >
                     <span className="nav-item__label">
                       <GroupIcon className="nav-item__icon" size={17} weight="regular" aria-hidden="true" />
@@ -156,6 +158,18 @@ export function Header() {
                         <span>{item.description}</span>
                       </Link>
                     ))}
+                    {group.label === "Use Cases" ? UPCOMING_PRODUCTS.map((product) => (
+                      <Link
+                        href={product.href}
+                        className={`nav-dropdown__upcoming${isActive(pathname, product.href) ? " is-active" : ""}`}
+                        aria-current={isActive(pathname, product.href) ? "page" : undefined}
+                        key={product.name}
+                        onClick={closeAll}
+                      >
+                        <strong>{product.name}</strong>
+                        <span>{product.status}</span>
+                      </Link>
+                    )) : null}
                   </div>
                 </div>
               );

@@ -81,6 +81,7 @@ export function Footer() {
       <div className="site-footer__bottom">
         <span>© {year} Flowst by <a href="https://silt-institute.com" target="_blank" rel="noreferrer">SILT</a>. All rights reserved.</span>
         <div className="site-footer__legal">
+          <Link href="/sitemap">Sitemap</Link>
           {LEGAL_LINKS.map((item) => (
             <Link href={item.href} key={item.href}>
               {item.label}
