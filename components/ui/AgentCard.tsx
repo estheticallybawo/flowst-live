@@ -11,7 +11,7 @@ const AGENT_PILL_COLORS: Record<AgentId, PillColor> = {
   neo: "blue",
   nyles: "amber",
   amina: "orange",
-  kai: "mint",
+  kai: "gray",
 };
 
 function AgentPill({ agentId, children }: { agentId: AgentId; children: React.ReactNode }) {

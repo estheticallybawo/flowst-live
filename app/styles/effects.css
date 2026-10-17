@@ -30,7 +30,7 @@
   --glow-misu: 0 14px 42px rgba(182, 121, 223, 0.14);
   --glow-amina: 0 14px 42px rgba(192, 103, 28, 0.14);
   --glow-nyles: 0 14px 42px rgba(168, 117, 79, 0.16);
-  --glow-kai: 0 14px 42px rgba(132, 87, 164, 0.14);
+  --glow-kai: 0 14px 42px rgba(80, 80, 80, 0.14);
 
   /* Motion */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */
