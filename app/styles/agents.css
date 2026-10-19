@@ -2,14 +2,14 @@
 :root {
   --agent-kyla: #2631fcd3;
   --agent-neo: #86ccc0;
-  --agent-misu: #b3adf5de;
+  --agent-misu: #7a3f70;
   --agent-amina: #f5c58ee5;
   --agent-nyles: #a8754f;
   --agent-kai: #707070;
 
   --agent-kyla-soft: rgba(143, 148, 247, 0.18);
   --agent-neo-soft: rgba(134, 204, 201, 0.2);
-  --agent-misu-soft: rgba(182, 121, 223, 0.18);
+  --agent-misu-soft: rgba(122, 63, 112, 0.18);
   --agent-amina-soft: rgba(252, 197, 148, 0.18);
   --agent-nyles-soft: rgba(218, 177, 137, 0.2);
   --agent-kai-soft: rgba(112, 112, 112, 0.18);

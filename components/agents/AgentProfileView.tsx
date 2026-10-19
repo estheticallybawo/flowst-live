@@ -5,7 +5,7 @@ import { Arrow } from "../Icons";
 import { Pill } from "../ui/Pill";
 
 const AGENT_PILL_COLORS: Record<AgentId, PillColor> = {
-  misu: "lavender",
+  misu: "plum",
   kyla: "blue",
   neo: "blue",
   nyles: "amber",
