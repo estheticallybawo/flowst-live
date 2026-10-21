@@ -12,6 +12,8 @@ const FILLS: Record<PillColor, string> = {
   blue: "#c9dbffd0",
   orange: "#f3dec3c4",
   lavender: "#e0ddfac9",
+  plum: "#f0a5df",
+  gray: "#e5e5e5",
 };
 
 interface PillProps {

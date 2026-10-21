@@ -176,4 +176,4 @@ export const AGENTS: readonly AgentProfile[] = [
 export function isAgentId(value: string): value is AgentId { return AGENTS.some((agent) => agent.id === value); }
 export function getAgentById(id: string): AgentProfile | undefined { return AGENTS.find((agent) => agent.id === id); }
 export function getAgentStaticParams(): Array<{ id: AgentId }> { return AGENTS.map(({ id }) => ({ id })); }
-export type PillColor = "amber" | "mint" | "sage" | "blue" | "orange" | "lavender";
+export type PillColor = "amber" | "mint" | "sage" | "blue" | "orange" | "lavender" | "plum" | "gray";
