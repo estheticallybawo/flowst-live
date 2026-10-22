@@ -146,18 +146,21 @@ export function Header() {
                     id={`menu-${group.label.toLowerCase()}`}
                     className={`nav-dropdown${open ? " is-open" : ""}`}
                   >
-                    {group.items.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className={isActive(pathname, item.href) ? "is-active" : undefined}
-                        aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                        onClick={closeAll}
-                      >
-                        <strong>{item.label}</strong>
-                        <span>{item.description}</span>
-                      </Link>
-                    ))}
+                    {group.items.map((item) => {
+                      const ItemLink = item.href.includes("#") ? "a" : Link;
+                      return (
+                        <ItemLink
+                          key={item.href}
+                          href={item.href}
+                          className={isActive(pathname, item.href) ? "is-active" : undefined}
+                          aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                          onClick={closeAll}
+                        >
+                          <strong>{item.label}</strong>
+                          <span>{item.description}</span>
+                        </ItemLink>
+                      );
+                    })}
                     {group.label === "Use Cases" ? UPCOMING_PRODUCTS.map((product) => (
                       <Link
                         href={product.href}

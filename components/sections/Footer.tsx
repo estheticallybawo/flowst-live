@@ -4,18 +4,22 @@ import {
   LinkedinLogo,
   WhatsappLogo,
   XLogo,
+  YoutubeLogo,
 } from "@phosphor-icons/react/dist/ssr";
 import { NotifyButton } from "@/components/marketing/Actions";
 import { LEGAL_LINKS } from "@/lib/navigation";
+import { STUDIOS_CHANNEL } from "@/lib/studios";
 
 const FOOTER_LINKS = [
   { label: "Use Cases", href: "/#use-cases" },
   { label: "Intelligence", href: "/#intelligence" },
+  { label: "Flowst Studios", href: "/#flowst-studios" },
   { label: "About Us", href: "/#about-flowst" },
   { label: "Support", href: "/#support" },
 ] as const;
 
 const SOCIAL_LINKS = [
+  { label: "YouTube", href: STUDIOS_CHANNEL.url, Icon: YoutubeLogo },
   { label: "Instagram", href: "https://www.instagram.com/use_flowst/", Icon: InstagramLogo },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/useflowst/", Icon: LinkedinLogo },
   { label: "X", href: "https://x.com/useflowst", Icon: XLogo },
@@ -67,9 +71,9 @@ export function Footer() {
 
       <nav className="site-footer__directory" aria-label="Footer navigation">
         {FOOTER_LINKS.map((item) => (
-          <Link href={item.href} key={item.href}>
+          <a href={item.href} key={item.href}>
             {item.label}
-          </Link>
+          </a>
         ))}
       </nav>
         <hr className="site-footer__line"/>

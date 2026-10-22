@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { STUDIOS_CHANNEL } from "../lib/studios.ts";
 
 const footer = readFileSync("components/sections/Footer.tsx", "utf8");
 const homepage = readFileSync("app/page.tsx", "utf8");
@@ -17,7 +18,7 @@ test("footer presents the contact lead and launch-list action", () => {
   assert.match(footer, /label="Get Notified"/);
 });
 
-test("footer uses four direct links to stable homepage sections", () => {
+test("footer links to the homepage sections and Flowst Studios", () => {
   const links = [
     ["Use Cases", "use-cases"],
     ["Intelligence", "intelligence"],
@@ -30,11 +31,13 @@ test("footer uses four direct links to stable homepage sections", () => {
     assert.match(homepage, new RegExp('id="' + id + '"'));
   }
 
+  assert.match(footer, /label: "Flowst Studios", href: "\/#flowst-studios"/);
+
   assert.match(footer, /aria-label="Footer navigation"/);
   assert.doesNotMatch(footer, /<details|<summary|site-footer__nav-items/);
 });
 
-test("footer exposes four labeled social links and the SILT legal finish", () => {
+test("footer exposes five labeled social links and the SILT legal finish", () => {
   for (const link of [
     "https://www.instagram.com/use_flowst/",
     "https://www.linkedin.com/company/useflowst/",
@@ -43,6 +46,9 @@ test("footer exposes four labeled social links and the SILT legal finish", () =>
   ]) {
     assert.match(footer, new RegExp(link.replaceAll("/", "\\/")));
   }
+
+  assert.equal(STUDIOS_CHANNEL.url, "https://www.youtube.com/@useflowst");
+  assert.match(footer, /label: "YouTube", href: STUDIOS_CHANNEL\.url, Icon: YoutubeLogo/);
 
   assert.match(footer, /target="_blank"/);
   assert.match(footer, /rel="noreferrer"/);
@@ -58,18 +64,20 @@ test("footer keeps its chosen dark composition responsive", () => {
   assert.match(styles, /\.site-footer \{[\s\S]*background: #0e131b/);
   assert.match(styles, /\.site-footer::before \{[\s\S]*radial-gradient/);
   assert.match(styles, /\.site-footer__top \{[\s\S]*grid-template-columns: minmax\(0, 1\.4fr\) minmax\(220px, \.6fr\)/);
-  assert.match(styles, /\.site-footer__directory \{[\s\S]*grid-template-columns: repeat\(4/);
+  assert.match(styles, /\.site-footer__directory \{[\s\S]*grid-template-columns: repeat\(5/);
   assert.match(styles, /\.site-footer__wordmark \{[\s\S]*grid-template-columns: minmax\(0, 1fr\) auto/);
   assert.match(styles, /\.site-footer__contact-stack \{[\s\S]*width: fit-content/);
-  assert.match(styles, /\.site-footer__socials \{[\s\S]*grid-template-columns: repeat\(4/);
+  assert.match(styles, /\.site-footer__socials \{[\s\S]*grid-template-columns: repeat\(5/);
   assert.match(footer, /InstagramLogo/);
   assert.match(footer, /WhatsappLogo/);
   assert.match(styles, /@media \(max-width: 980px\)[\s\S]*\.site-footer__directory/);
   assert.match(styles, /@media \(max-width: 760px\)[\s\S]*\.site-footer__top \{[\s\S]*grid-template-columns: 1fr/);
   assert.match(styles, /@media \(max-width: 620px\)[\s\S]*\.site-footer__directory \{[\s\S]*grid-template-columns: repeat\(2/);
+  assert.match(styles, /@media \(max-width: 620px\)[\s\S]*\.site-footer__directory a:last-child \{[\s\S]*grid-column: 1 \/ -1/);
   assert.match(styles, /@media \(max-width: 620px\)[\s\S]*\.site-footer__wordmark \{[\s\S]*grid-template-columns: 1fr/);
   assert.match(styles, /@media \(max-width: 400px\)[\s\S]*\.site-footer__cta \{[\s\S]*grid-template-columns: 1fr/);
   assert.match(styles, /@media \(max-width: 400px\)[\s\S]*\.site-footer__socials \{[\s\S]*grid-template-columns: repeat\(2/);
+  assert.match(styles, /@media \(max-width: 400px\)[\s\S]*\.site-footer__socials a:last-child \{[\s\S]*grid-column: 1 \/ -1/);
   assert.doesNotMatch(styles, /@media \(max-width: 400px\)[\s\S]*\.site-footer__socials span \{[\s\S]*clip: rect/);
   assert.match(styles, /overflow-wrap: anywhere/);
   assert.doesNotMatch(styles, /\.site-footer__directory \{[^}]*border-(?:top|bottom)/s);

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteShell } from "@/components/marketing/SiteShell";
 import { ClosingStatement, Eyebrow, LinkArrow, PageHero } from "@/components/marketing/Primitives";
 import { UpcomingProducts } from "@/components/marketing/UpcomingProducts";
+import { StudiosShowcase } from "@/components/studios/StudiosShowcase";
 
 export const metadata: Metadata = {
   title: "Flowst | Learning experiences that adapt",
@@ -143,6 +144,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <StudiosShowcase />
 
       <section className="narrative-block marketing-container">
         <div className="section-lead">

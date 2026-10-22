@@ -1,0 +1,51 @@
+import { ArrowUpRight, YoutubeLogo } from "@phosphor-icons/react/dist/ssr";
+import { Eyebrow } from "@/components/marketing/Primitives";
+import { FEATURED_STUDIO_VIDEO, STUDIOS_CHANNEL } from "@/lib/studios";
+import { YouTubePlayer } from "./YouTubePlayer";
+
+export function StudiosShowcase() {
+  return (
+    <section
+      id="flowst-studios"
+      className="studios-showcase marketing-container"
+      aria-labelledby="studios-title"
+    >
+      <div className="studios-showcase__intro">
+        <Eyebrow>Flowst Studios</Eyebrow>
+        <h2 id="studios-title">Where the agents come alive.</h2>
+        <p>Our AI learning agents teach, explore ideas, and share knowledge through storytelling. A new way to get curious, together.</p>
+        <div className="studios-showcase__actions">
+          <a className="studios-follow" href={STUDIOS_CHANNEL.subscribeUrl} target="_blank" rel="noopener noreferrer">
+            <YoutubeLogo size={21} weight="fill" aria-hidden="true" />
+            Subscribe on YouTube
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <div className="studios-showcase__film">
+        <div className="studios-showcase__screen">
+          <YouTubePlayer video={FEATURED_STUDIO_VIDEO} playlistId={STUDIOS_CHANNEL.uploadsPlaylistId} />
+        </div>
+        <div className="studios-showcase__caption">
+          <div>
+            <p>The introduction</p>
+            <h3>Meet the Flowst agents.</h3>
+          </div>
+          <a href={FEATURED_STUDIO_VIDEO.watchUrl} target="_blank" rel="noopener noreferrer">
+            Watch on YouTube<ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <aside className="studios-channel" aria-label="Flowst Studios YouTube channel">
+        <div className="studios-channel__identity">
+          <span className="studios-channel__mark"><YoutubeLogo size={30} weight="fill" aria-hidden="true" /></span>
+          <div><strong>{STUDIOS_CHANNEL.name}</strong><span>{STUDIOS_CHANNEL.handle}</span></div>
+        </div>
+        <p>Start with the introduction. Keep exploring with the channel playlist, and follow the agents into new stories.</p>
+        <a className="link-arrow" href={STUDIOS_CHANNEL.url} target="_blank" rel="noopener noreferrer">Explore the channel<span aria-hidden="true">↗</span></a>
+      </aside>
+    </section>
+  );
+}
