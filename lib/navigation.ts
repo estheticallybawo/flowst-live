@@ -24,6 +24,7 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
     items: [
       { label: "How Flowst adapts", href: "/how-flowst-adapts", description: "See how evidence shapes the next experience." },
       { label: "Blog", href: "/blog", description: "Ideas about learning, teaching, and thoughtful AI." },
+      { label: "Flowst Studios", href: "/#flowst-studios", description: "Watch the agents teach, explore ideas, and tell stories." },
       { label: "Product Updates", href: "/updates", description: "Follow what is changing across Flowst." },
     ],
   },
