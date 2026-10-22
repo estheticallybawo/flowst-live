@@ -15,7 +15,6 @@ const groups = [
     label: "Start here",
     items: [
       { label: "Home", href: "/" },
-      { label: "Current learning demo", href: "/demo-access" },
     ],
   },
   ...NAVIGATION_GROUPS.map((group) => ({

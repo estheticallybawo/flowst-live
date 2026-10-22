@@ -8,13 +8,13 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   return <p className={`marketing-eyebrow ${eyebrowToneClass(label)}`}>{children}</p>;
 }
 
-export function PageHero({ eyebrow, title, intro, children, source, demo = false, className }: { eyebrow: string; title: ReactNode; intro: string; children?: ReactNode; source?: string; demo?: boolean; className?: string; }) {
+export function PageHero({ eyebrow, title, intro, children, source, className }: { eyebrow: string; title: ReactNode; intro: string; children?: ReactNode; source?: string; className?: string; }) {
   return <section className={`page-hero marketing-container${className ? ` ${className}` : ""}`}>
     <div className="page-hero__copy">
       <Eyebrow>{eyebrow}</Eyebrow>
       <h1>{title}</h1>
       <p>{intro}</p>
-      {source ? <MarketingActions source={source} demo={demo} /> : null}
+      {source ? <MarketingActions source={source} /> : null}
     </div>
     {children ? <div className="page-hero__visual">{children}</div> : null}
   </section>;

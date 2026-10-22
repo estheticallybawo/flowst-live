@@ -19,6 +19,6 @@ test("homepage previews exactly three FAQ questions and avoids school sales copy
   assert.doesNotMatch(source,/Book a school demonstration/i);
   assert.doesNotMatch(source,/school pilot/i);
 });
-test("homepage links to the agents, adaptation, FAQ, and current demo", () => {
-  for (const href of ["/agents","/how-flowst-adapts","/support/faq","/demo-access"]) assert.match(source,new RegExp(href.replaceAll("/","\\/")));
+test("homepage links to the agents, adaptation, and FAQ", () => {
+  for (const href of ["/agents","/how-flowst-adapts","/support/faq"]) assert.match(source,new RegExp(href.replaceAll("/","\\/")));
 });

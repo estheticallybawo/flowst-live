@@ -68,7 +68,6 @@ export default function HomePage() {
         title={<>Learning experiences <span className="home-hero__accent">that adapt.</span></>}
         intro="Personalized, immersive learning for the classroom, the home, visual expression, and purposeful physical or digital projects."
         source="useflowst.com/home"
-        demo
         className="home-page-hero"
       >
         <div className="hero-learning-scene" aria-label="Six Flowst agents shaping one connected learning experience">
@@ -176,9 +175,6 @@ export default function HomePage() {
         title="Flowst"
         copy="Join a growing community of learners using a specialized team of agents for personalized, immersive, and adaptive learning guidance, to understand more, retain more, and become more confident."
         source="useflowst.com/home-closing"
-        secondaryHref="/demo-access"
-        secondaryLabel="Try the current learning demo"
-        secondaryFirst
       />
     </SiteShell>
   );

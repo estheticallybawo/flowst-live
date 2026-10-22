@@ -3,11 +3,12 @@ export interface FaqCategory { title: string; items: readonly FaqItem[]; }
 export const FAQ_CATEGORIES: readonly FaqCategory[] = [
   { title: "Getting Started", items: [
     { question: "What is Flowst?", answer: "Flowst is a connected set of personalized, immersive, adaptive learning experiences across School, Home, Canvas, and Projects." },
-    { question: "Can I use Flowst today?", answer: "The current guided-learning demo is available now. The expanded School, Home, Canvas, and Projects experiences are being developed." },
+    { question: "Can I use Flowst today?", answer: "Flowst School, Home, Canvas, and Projects are being developed. Join the launch list to get notified as they become available." },
   ]},
   { title: "School", items: [
     { question: "Does Flowst replace teachers?", answer: "No. Teachers define objectives, review what students receive, and make instructional decisions in Flowst School." },
     { question: "Can a school use its own curriculum?", answer: "That is the intended model: trusted curriculum and teacher-defined objectives ground each experience." },
+    { question: "How can a school request a demonstration?", answer: "Use the Flowst School page or choose the school demonstration reason on the Contact page." },
   ]},
   { title: "Home", items: [
     { question: "How does Flowst Home continue my learning?", answer: "It uses evidence from the previous session to help you recall, explain, apply, and take a useful next step." },
@@ -29,9 +30,5 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
   { title: "Privacy and Data", items: [
     { question: "Are Canvas creations public?", answer: "Academic learning evidence is private, and Canvas creations are private by default. Creative work is shared only through an intentional, consent-aware experience." },
     { question: "Is the Privacy page final legal advice?", answer: "No. The published draft must receive legal review before the expanded product is deployed." },
-  ]},
-  { title: "Demo Access", items: [
-    { question: "What does the current demo show?", answer: "It shows Flowst's earlier guided-learning agent flow. It does not yet represent the complete School, Home, Canvas, and Projects vision." },
-    { question: "How can a school request a demonstration?", answer: "Use the Flowst School page or choose the school demonstration reason on the Contact page." },
   ]},
 ];

@@ -2,7 +2,6 @@
 
 import { useNotify } from "@/components/NotifyProvider";
 import { Button } from "@/components/ui/Button";
-import { DEMO_GATE_URL } from "@/lib/site";
 
 export function NotifyButton({ source, label = "Get Notified" }: { source: string; label?: string }) {
   const { notify } = useNotify();
@@ -12,14 +11,12 @@ export function NotifyButton({ source, label = "Get Notified" }: { source: strin
 export function MarketingActions({
   source,
   primaryLabel,
-  demo = false,
   secondaryHref,
   secondaryLabel,
   secondaryFirst = false,
 }: {
   source: string;
   primaryLabel?: string;
-  demo?: boolean;
   secondaryHref?: string;
   secondaryLabel?: string;
   secondaryFirst?: boolean;
@@ -32,7 +29,6 @@ export function MarketingActions({
     <div className="marketing-actions">
       {secondaryFirst ? secondaryAction : null}
       <NotifyButton source={source} label={primaryLabel} />
-      {demo ? <Button variant="ghost" href={DEMO_GATE_URL}>Try the current learning demo</Button> : null}
       {!secondaryFirst ? secondaryAction : null}
     </div>
   );
