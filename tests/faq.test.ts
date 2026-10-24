@@ -17,8 +17,8 @@ test("FAQ states teacher, privacy, adaptation, and launch availability", () => {
 test("FAQ explains the shared launch journey and protects private learner feedback", () => {
   const startingCopy = FAQ_CATEGORIES.find((category) => category.title === "Getting Started")?.items.map((item) => item.answer).join(" ") ?? "";
   const privacyCopy = FAQ_CATEGORIES.find((category) => category.title === "Privacy and Data")?.items.map((item) => item.answer).join(" ") ?? "";
-  assert.match(startingCopy,/teenage learners/);
-  assert.match(startingCopy,/learners, parents, and educators/);
+  assert.match(startingCopy,/dedicated learning platform and community for young people/);
+  assert.match(startingCopy,/Parents can support learning beyond class and explore their own interests within the community/);
   assert.match(startingCopy,/Teachers use evidence from students' work to assess understanding/);
   assert.match(startingCopy,/Flowst is preparing for launch/);
   assert.match(startingCopy,/initial release[^.]*learning community[^.]*shared[^.]*understanding(?:-and-| and )feedback/);

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Flowst is being built with teenagers in mind: AI-guided understanding, insight for teachers, and a community where learners, parents, and educators explore together.",
+    "Flowst gives young people a dedicated space to explore their curiosity, build understanding, and find supportive communities, with educators and parents alongside them.",
   applicationName: "Flowst",
   keywords: [
     "adaptive learning",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     siteName: "Flowst",
     title: "Flowst | Learning experiences that adapt",
     description:
-      "Flowst is being built with teenagers in mind: AI-guided understanding, insight for teachers, and a community where learners, parents, and educators explore together.",
+      "Flowst gives young people a dedicated space to explore their curiosity, build understanding, and find supportive communities, with educators and parents alongside them.",
     images: [
       {
         url: "/assets/brand/flowsthero.png",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Flowst | Learning experiences that adapt",
     description:
-      "Flowst is being built with teenagers in mind: AI-guided understanding, insight for teachers, and a community where learners, parents, and educators explore together.",
+      "Flowst gives young people a dedicated space to explore their curiosity, build understanding, and find supportive communities, with educators and parents alongside them.",
     images: ["/assets/brand/flowsthero.png"],
   },
   icons: { icon: "/favicon.ico" },

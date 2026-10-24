@@ -12,8 +12,8 @@ export function StudiosShowcase() {
     >
       <div className="studios-showcase__intro">
         <Eyebrow>Flowst Studios</Eyebrow>
-        <h2 id="studios-title">Where the agents come alive.</h2>
-        <p>On YouTube, the guides become characters with stories to tell and ideas to explore. Their personalities and worlds bring a playful side to learning, giving curiosity somewhere to go after school.</p>
+        <h2 id="studios-title">Curiosity doesn’t keep school hours.</h2>
+        <p>A story, a surprising question, or a character you want to spend time with can open up a new interest. Through the characters and worlds of Flowst Studios, learning has somewhere playful to continue after the school day.</p>
         <div className="studios-showcase__actions">
           <a className="studios-follow" href={STUDIOS_CHANNEL.subscribeUrl} target="_blank" rel="noopener noreferrer">
             <YoutubeLogo size={21} weight="fill" aria-hidden="true" />
