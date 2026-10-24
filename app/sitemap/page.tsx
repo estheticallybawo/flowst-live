@@ -41,7 +41,7 @@ export default function SitemapPage() {
               {group.items.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href}>
-                    <div>{item.label}{"status" in item && typeof item.status === "string" ? <><br /><small>{item.status}</small></> : null}</div>
+                    <div>{item.label}</div>
                     <span aria-hidden="true">↗</span>
                   </Link>
                 </li>

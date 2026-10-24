@@ -13,12 +13,6 @@ export interface FeatureDefinition {
   releasePhase: "initial" | "progressive" | "upcoming";
 }
 
-export const RELEASE_LABELS = {
-  initial: "At launch",
-  progressive: "Introduced progressively",
-  upcoming: "Coming soon",
-} as const;
-
 export const FEATURES: readonly FeatureDefinition[] = [
   {
     id: "understanding-feedback",

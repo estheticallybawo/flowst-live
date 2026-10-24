@@ -7,6 +7,7 @@ import {
   PageHero,
 } from "@/components/marketing/Primitives";
 import { StudiosShowcase } from "@/components/studios/StudiosShowcase";
+import { BetaButton } from "@/components/marketing/Actions";
 
 export const metadata: Metadata = {
   title: "Flowst | Learning experiences that adapt",
@@ -244,6 +245,10 @@ export default function HomePage() {
             Community begins with what people choose to share; private
             academic feedback stays private.
           </p>
+          <p>Educators, AI policymakers, parents, school owners, learners, and others are welcome to help shape Flowst. Register your interest in testing and sharing feedback from your perspective.</p>
+          <div className="marketing-actions">
+            <BetaButton source="useflowst.com/home-community-beta" />
+          </div>
         </div>
       </section>
 

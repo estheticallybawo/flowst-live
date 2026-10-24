@@ -5,7 +5,7 @@ import { ClosingStatement } from "@/components/marketing/Primitives";
 
 export const metadata: Metadata = {
   title: "Flowst Projects | Learn by making with Nyles",
-  description: "A coming-soon project-building experience where young people co-build physical or digital products with Nyles.",
+  description: "A project-building experience where young people co-build physical or digital products with Nyles.",
 };
 
 const chapters = [
@@ -34,7 +34,7 @@ const chapters = [
   },
   {
     id: "projects-nyles",
-    eyebrow: "Nyles · Co-Build Agent · Coming soon",
+    eyebrow: "Nyles · Co-Build Agent",
     title: "Guidance for the next useful step.",
     copy: "Nyles is being built to help learners understand a challenge, organize their ideas, plan the work, choose suitable tools or materials, document progress, test what they make, and decide what to improve next. His role follows a clear rhythm: Imagine, Plan, Build, Improve.",
     points: ["Break ambitious projects into achievable stages", "Keep research, plans, decisions, and revisions connected", "Ask questions and offer guidance without taking over the work"],
@@ -63,7 +63,7 @@ export default function ProjectsPage() {
         productName="Flowst Projects"
         title="Learn by making."
         accent="Turn ideas into products."
-        intro="A coming-soon project-building experience where young people take on purposeful challenges and co-build physical or digital products with Nyles."
+        intro="A project-building experience where young people take on purposeful challenges and co-build physical or digital products with Nyles."
         image="/assets/products/flowst-projects.png"
         imageAlt="Young people building a physical prototype and digital product with guidance from Nyles"
         imageLabel="Co-Build Projects with Nyles"

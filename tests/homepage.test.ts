@@ -20,8 +20,12 @@ test("homepage explains its audience, inspiration, goals, and worldview", () => 
   assert.match(source,/Who is Flowst for\?/);
   assert.match(copySource,/Parents and educators belong here as learners, too/);
   const studios = readFileSync("components/studios/StudiosShowcase.tsx", "utf8");
-  assert.match(studios,/characters and worlds of Flowst Studios/);
-  assert.match(studios,/playful to continue after the school day/);
+  assert.match(studios,/Where curiosity comes alive/);
+  assert.match(studios,/educational storytelling on YouTube/);
+  assert.match(studios,/ask better questions, think more deeply, and build understanding/);
+  assert.match(studios,/Welcome to Flowst Nexus/);
+  assert.match(studios,/questioning what AI produces/);
+  assert.doesNotMatch(studios,/keep school hours|character you want to spend time with|playful to continue after the school day/);
 });
 
 test("homepage leaves the feature catalogue in navigation and explains people and purpose", () => {

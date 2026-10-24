@@ -1,10 +1,9 @@
-import { FEATURES, RELEASE_LABELS, type FeatureId } from "./features.ts";
+import { FEATURES, type FeatureId } from "./features.ts";
 
 export interface NavigationItem {
   label: string;
   href: string;
   description: string;
-  status?: string;
 }
 
 export interface NavigationGroup {
@@ -28,7 +27,6 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
       label: feature.name,
       href: feature.overviewHref ?? feature.href,
       description: FEATURE_NAV_DESCRIPTIONS[feature.id],
-      status: RELEASE_LABELS[feature.releasePhase],
     })),
   },
   {

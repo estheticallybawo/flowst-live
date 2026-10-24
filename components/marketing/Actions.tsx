@@ -8,6 +8,11 @@ export function NotifyButton({ source, label = "Join the launch list" }: { sourc
   return <Button variant="accent" onClick={() => notify(source)}>{label}</Button>;
 }
 
+export function BetaButton({ source }: { source: string }) {
+  const { beta } = useNotify();
+  return <Button variant="ghost" onClick={() => beta(source)}>Join our beta team</Button>;
+}
+
 export function MarketingActions({
   source,
   primaryLabel,

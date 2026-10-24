@@ -155,7 +155,6 @@ export function Header() {
                           onClick={closeAll}
                         >
                           <strong>{item.label}</strong>
-                          {item.status ? <span className="nav-feature-status">{item.status}</span> : null}
                           <span>{item.description}</span>
                         </ItemLink>
                       );
