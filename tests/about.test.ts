@@ -19,7 +19,7 @@ test("About page presents SILT and retains the founder story and experiential ar
   assert.match(source, /id="founder"/);
   assert.match(source, /Esther Bawo Tsotso/);
   assert.match(source, /Built by a former teacher/);
-  assert.match(source, /personalized feedback layer/);
+  assert.match(source, /help young\s+people explain their thinking, give teachers useful evidence of\s+understanding/);
   assert.match(source, /id="silt-institute"/);
   assert.match(source, /SILT Research/);
   assert.match(source, /SILT Labs/);

@@ -5,7 +5,7 @@ import { ClosingStatement, Eyebrow } from "@/components/marketing/Primitives";
 export const metadata: Metadata = {
   title: "About Flowst and SILT",
   description:
-    "SILT, the research layer behind Flowst technology and Pebbles experiences.",
+    "Why SILT is building Flowst with teenagers in mind: clearer understanding, useful evidence for teachers, and a community for continued learning and exploration.",
 };
 
 const beliefs = [
@@ -35,7 +35,7 @@ const beliefs = [
   },
   {
     title: "Learning should continue when the setting changes.",
-    copy: "School can set direction, Home can continue the thread, Canvas can make understanding visual and expressive, and Projects can turn knowledge into something learners build. Each experience has its own boundaries, but a learner should not have to start from zero every time the setting changes.",
+    copy: "Learning can continue beyond a lesson through questions, conversation, creative work, and playful exploration. Flowst is being built to connect that learning with a community where learners, parents, and educators can explore ideas alongside one another, with more agent-guided features introduced over time.",
   },
 ] as const;
 
@@ -85,11 +85,12 @@ export default function AboutPage() {
           What makes Flowst <strong>different</strong>
         </h1>
         <p>
-          Flowst is being built by the SILT around the need for a more
-          supportive approach to learning, on the thesis of how Technology can
-          help add a personalized feedback layer tailored to each student's
-          learning style and cognitive strength at scale without additional
-          workload on the Educator.
+          SILT is building Flowst with teenagers in mind. Finishing a lesson or
+          getting an answer right doesn’t always show how each learner is
+          thinking. We want to help young people explain their understanding and
+          teachers interpret that evidence, with a community where learners,
+          parents, and educators can ask questions, explore ideas, and keep
+          learning alongside one another.
         </p>
         <nav
           className="about-hero__pagination"
@@ -253,10 +254,10 @@ export default function AboutPage() {
             <p>
               <strong>Built by a former teacher</strong>
               <span>
-                Past classroom experience shapes Flowst's thesis on how
-                Technology can help add a personalized feedback layer tailored
-                to each student's learning style and cognitive strength at scale
-                without additional workload on the Educator.
+                Past classroom experience shapes Flowst's goals: help young
+                people explain their thinking, give teachers useful evidence of
+                understanding, and make continued learning part of a supportive
+                community.
               </span>
             </p>
           </div>

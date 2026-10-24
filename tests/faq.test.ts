@@ -13,3 +13,15 @@ test("FAQ states teacher, privacy, adaptation, and launch availability", () => {
   assert.match(copy,/physical or digital products with Nyles/i);
   assert.match(copy,/supervise physical risk/i);
 });
+
+test("FAQ explains the shared launch journey and protects private learner feedback", () => {
+  const startingCopy = FAQ_CATEGORIES.find((category) => category.title === "Getting Started")?.items.map((item) => item.answer).join(" ") ?? "";
+  const privacyCopy = FAQ_CATEGORIES.find((category) => category.title === "Privacy and Data")?.items.map((item) => item.answer).join(" ") ?? "";
+  assert.match(startingCopy,/teenage learners/);
+  assert.match(startingCopy,/learners, parents, and educators/);
+  assert.match(startingCopy,/Teachers use evidence from students' work to assess understanding/);
+  assert.match(startingCopy,/Flowst is preparing for launch/);
+  assert.match(startingCopy,/initial release[^.]*learning community[^.]*shared[^.]*understanding(?:-and-| and )feedback/);
+  assert.match(startingCopy,/Individual agent workspaces will be introduced progressively within Flowst/);
+  assert.match(privacyCopy,/does not give parents or other members automatic access to a learner's private academic feedback/);
+});

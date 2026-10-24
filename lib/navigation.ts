@@ -1,7 +1,10 @@
+import { FEATURES, RELEASE_LABELS, type FeatureId } from "./features.ts";
+
 export interface NavigationItem {
   label: string;
   href: string;
   description: string;
+  status?: string;
 }
 
 export interface NavigationGroup {
@@ -9,19 +12,30 @@ export interface NavigationGroup {
   items: readonly NavigationItem[];
 }
 
+const FEATURE_NAV_DESCRIPTIONS: Record<FeatureId, string> = {
+  "understanding-feedback": "Express, assess, and revisit understanding with connected guides.",
+  community: "Share selected progress, ask questions, and encourage others.",
+  "agent-workspaces": "Dedicated spaces for individual guides within Flowst.",
+  canvas: "Visual exploration and creative expression with Neo.",
+  projects: "Physical and digital project building with Nyles.",
+  airs: "Spoken practice with Misu, Amina, and Kai.",
+};
+
 export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
   {
-    label: "Use Cases",
-    items: [
-      { label: "Flowst School", href: "/school", description: "Teacher-governed adaptive classroom experiences." },
-      { label: "Flowst Home", href: "/home-learning", description: "Personal learning that continues with you." },
-      { label: "Flowst Canvas", href: "/games", description: "Artistic expression and visual learning with Neo." },
-      { label: "Flowst Projects", href: "/projects", description: "Challenge-led physical and digital product building with Nyles." },
-    ],
+    label: "Features",
+    items: FEATURES.map((feature) => ({
+      label: feature.name,
+      href: feature.overviewHref ?? feature.href,
+      description: FEATURE_NAV_DESCRIPTIONS[feature.id],
+      status: RELEASE_LABELS[feature.releasePhase],
+    })),
   },
   {
     label: "Explore",
     items: [
+      { label: "At school", href: "/school", description: "Teacher-led classroom learning within Flowst." },
+      { label: "At home", href: "/home-learning", description: "Continue learning beyond the classroom." },
       { label: "How Flowst adapts", href: "/how-flowst-adapts", description: "See how evidence shapes the next experience." },
       { label: "Blog", href: "/blog", description: "Ideas about learning, teaching, and thoughtful AI." },
       { label: "Flowst Studios", href: "/#flowst-studios", description: "Watch the agents teach, explore ideas, and tell stories." },

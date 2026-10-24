@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteShell } from "@/components/marketing/SiteShell";
-import { UpcomingProducts } from "@/components/marketing/UpcomingProducts";
 import { LEGAL_LINKS, NAVIGATION_GROUPS, PRIMARY_LINKS } from "@/lib/navigation";
 
 export const metadata: Metadata = {
@@ -41,11 +40,13 @@ export default function SitemapPage() {
             <ul>
               {group.items.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href}>{item.label}<span aria-hidden="true">↗</span></Link>
+                  <Link href={item.href}>
+                    <div>{item.label}{"status" in item && typeof item.status === "string" ? <><br /><small>{item.status}</small></> : null}</div>
+                    <span aria-hidden="true">↗</span>
+                  </Link>
                 </li>
               ))}
             </ul>
-            {group.label === "Use Cases" ? <UpcomingProducts /> : null}
           </section>
         ))}
       </nav>

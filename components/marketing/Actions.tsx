@@ -3,7 +3,7 @@
 import { useNotify } from "@/components/NotifyProvider";
 import { Button } from "@/components/ui/Button";
 
-export function NotifyButton({ source, label = "Get Notified" }: { source: string; label?: string }) {
+export function NotifyButton({ source, label = "Join the launch list" }: { source: string; label?: string }) {
   const { notify } = useNotify();
   return <Button variant="accent" onClick={() => notify(source)}>{label}</Button>;
 }

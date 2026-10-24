@@ -2,8 +2,8 @@ export interface FaqItem { question: string; answer: string; }
 export interface FaqCategory { title: string; items: readonly FaqItem[]; }
 export const FAQ_CATEGORIES: readonly FaqCategory[] = [
   { title: "Getting Started", items: [
-    { question: "What is Flowst?", answer: "Flowst is a connected set of personalized, immersive, adaptive learning experiences across School, Home, Canvas, and Projects." },
-    { question: "Can I use Flowst today?", answer: "Flowst School, Home, Canvas, and Projects are being developed. Join the launch list to get notified as they become available." },
+    { question: "What is Flowst?", answer: "Flowst is being built with teenage learners in mind: a learning community for learners, parents, and educators, with specialized AI guides that help young people express and assess their understanding. Teachers use evidence from students' work to assess understanding and decide where support is needed. School, Home, Canvas, and Projects are connected parts of Flowst." },
+    { question: "Can I use Flowst today?", answer: "Flowst is preparing for launch. The initial release will bring together the learning community and a shared learning flow for understanding and feedback. Individual agent workspaces will be introduced progressively within Flowst. Join the launch list to get notified when it is ready." },
   ]},
   { title: "School", items: [
     { question: "Does Flowst replace teachers?", answer: "No. Teachers define objectives, review what students receive, and make instructional decisions in Flowst School." },
@@ -28,7 +28,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
     { question: "Does Flowst assign learning styles?", answer: "No. Flowst adapts from observable evidence and avoids fixed labels about how a person learns." },
   ]},
   { title: "Privacy and Data", items: [
-    { question: "Are Canvas creations public?", answer: "Academic learning evidence is private, and Canvas creations are private by default. Creative work is shared only through an intentional, consent-aware experience." },
+    { question: "Are Canvas creations public?", answer: "Academic learning evidence is private, and Canvas creations are private by default. Joining the community does not give parents or other members automatic access to a learner's private academic feedback. Creative work is shared only through an intentional, consent-aware experience." },
     { question: "Is the Privacy page final legal advice?", answer: "No. The published draft must receive legal review before the expanded product is deployed." },
   ]},
 ];
