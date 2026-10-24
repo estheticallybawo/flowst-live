@@ -11,7 +11,7 @@ import { LEGAL_LINKS } from "@/lib/navigation";
 import { STUDIOS_CHANNEL } from "@/lib/studios";
 
 const FOOTER_LINKS = [
-  { label: "Use Cases", href: "/#use-cases" },
+  { label: "Features", href: "/#use-cases" },
   { label: "Intelligence", href: "/#intelligence" },
   { label: "Flowst Studios", href: "/#flowst-studios" },
   { label: "About Us", href: "/#about-flowst" },
@@ -39,7 +39,7 @@ export function Footer() {
             <span>Flowst</span>
           </Link>
           <p className="site-footer__kicker">
-            Preparing the next generation of learners for an AI-embedded Future.
+            Helping students learn thoughtfully in a world shaped by AI.
           </p>
           <div className="site-footer__contact-stack">
             <a className="site-footer__email" href="mailto:info@useflowst.com">
@@ -63,9 +63,9 @@ export function Footer() {
         </div>
 
         <div className="site-footer__cta">
-          <h2>Stay update</h2>
+          <h2>Stay updated</h2>
           <p>Be the first to know when we launch</p>
-          <NotifyButton source="useflowst.com/footer" label="Get Notified" />
+          <NotifyButton source="useflowst.com/footer" label="Join the launch list" />
         </div>
       </div>
 

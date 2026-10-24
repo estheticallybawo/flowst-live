@@ -24,7 +24,6 @@ const routes = [
   "/support/request-feature",
   "/privacy",
   "/terms",
-  "/demo-access",
   "/sitemap",
 ];
 export default function sitemap(): MetadataRoute.Sitemap {

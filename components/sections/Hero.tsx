@@ -78,20 +78,6 @@ export function Hero() {
             Flowst</h1>
           <div style={{ marginTop: "2.5rem", display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "center" }}>
             <Button
-              href="https://useflowst.com/demo-access"
-              rel="noreferrer"
-              style={{
-                width: "220px",
-                minWidth: "220px",
-                boxSizing: "border-box",
-                padding: "1rem 1.95rem",
-                borderRadius: "999px",
-                fontWeight: 700,
-              }}
-            >
-              Try demo
-            </Button>
-            <Button
               variant="ghost"
               onClick={() => notify("useflowst.com/hero-notify")}
               style={{

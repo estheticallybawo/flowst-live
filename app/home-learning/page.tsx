@@ -57,7 +57,7 @@ export default function HomeLearningPage() {
         <div className="home-demo__copy">
           <p>Flowst Home in practice</p>
           <h2 id="home-demo-title">See a learning session unfold.</h2>
-          <span>Watch the guided-learning demo, then explore the current experience for yourself.</span>
+          <span>Watch a guided-learning session with the Flowst agents.</span>
 
           <a href="https://youtu.be/YH18H2XXa6Q?si=QRbFy2oQaqVheEbd" target="_blank" rel="noreferrer">Open on YouTube</a>
         </div>
@@ -73,7 +73,7 @@ export default function HomeLearningPage() {
         </div>
       </section>
 
-      <ClosingStatement title="Make the next learning session feel connected." copy="Try the current guided-learning demo or get notified as Flowst Home expands." source="useflowst.com/home-learning-closing" secondaryHref="/demo-access" secondaryLabel="Try the current learning demo" />
+      <ClosingStatement title="Make the next learning session feel connected." copy="Get notified as Flowst Home expands." source="useflowst.com/home-learning-closing" />
     </SiteShell>
   );
 }

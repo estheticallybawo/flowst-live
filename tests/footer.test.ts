@@ -9,18 +9,18 @@ const navigation = readFileSync("lib/navigation.ts", "utf8");
 const styles = readFileSync("app/styles/marketing.css", "utf8");
 
 test("footer presents the contact lead and launch-list action", () => {
-  assert.match(footer, /Preparing the next generation of learners for an AI-embedded Future\./);
+  assert.match(footer, /Helping students learn thoughtfully in a world shaped by AI\./);
   assert.match(footer, /href="mailto:info@useflowst\.com"/);
   assert.match(footer, />\s*info@useflowst\.com\s*</);
-  assert.match(footer, /<h2>Stay update<\/h2>/);
+  assert.match(footer, /<h2>Stay updated<\/h2>/);
   assert.match(footer, /Be the first to know when we launch/);
   assert.match(footer, /source="useflowst\.com\/footer"/);
-  assert.match(footer, /label="Get Notified"/);
+  assert.match(footer, /label="Join the launch list"/);
 });
 
 test("footer links to the homepage sections and Flowst Studios", () => {
   const links = [
-    ["Use Cases", "use-cases"],
+    ["Features", "use-cases"],
     ["Intelligence", "intelligence"],
     ["About Us", "about-flowst"],
     ["Support", "support"],

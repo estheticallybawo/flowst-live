@@ -6,7 +6,7 @@ import { FAQ_CATEGORIES } from "@/lib/faq";
 
 export const metadata: Metadata = {
   title: "Flowst FAQ | Help and answers",
-  description: "Answers about Flowst School, Home, Canvas, agents, adaptation, privacy, and demo access.",
+  description: "Answers about Flowst School, Home, Canvas, Projects, agents, adaptation, and privacy.",
 };
 
 const categoryId = (title: string) => title.toLowerCase().replaceAll(" ", "-");
@@ -18,7 +18,7 @@ export default function FaqPage() {
       <div className="faq-hero__copy">
 
         <h1>Answers for the questions that matter first.</h1>
-        <p>Start with how Flowst works in schools, then explore the wider learning experience, privacy boundaries, and what you can try today.</p>
+        <p>Start with how Flowst works in schools, then explore the wider learning experience, privacy boundaries, and how to stay updated.</p>
       </div>
       <div className="faq-hero__overview" aria-label="FAQ overview">
         <p>Inside this guide</p>
