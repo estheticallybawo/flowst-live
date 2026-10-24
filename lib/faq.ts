@@ -2,7 +2,7 @@ export interface FaqItem { question: string; answer: string; }
 export interface FaqCategory { title: string; items: readonly FaqItem[]; }
 export const FAQ_CATEGORIES: readonly FaqCategory[] = [
   { title: "Getting Started", items: [
-    { question: "What is Flowst?", answer: "Flowst is being built with teenage learners in mind: a learning community for learners, parents, and educators, with specialized AI guides that help young people express and assess their understanding. Teachers use evidence from students' work to assess understanding and decide where support is needed. School, Home, Canvas, and Projects are connected parts of Flowst." },
+    { question: "What is Flowst?", answer: "Flowst is a dedicated learning platform and community for young people to explore their curiosity, build understanding, and learn with others. AI guidance, educators, and parents support that journey. Teachers use evidence from students' work to assess understanding and decide where support is needed. Parents can support learning beyond class and explore their own interests within the community." },
     { question: "Can I use Flowst today?", answer: "Flowst is preparing for launch. The initial release will bring together the learning community and a shared learning flow for understanding and feedback. Individual agent workspaces will be introduced progressively within Flowst. Join the launch list to get notified when it is ready." },
   ]},
   { title: "School", items: [

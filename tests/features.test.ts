@@ -41,6 +41,6 @@ test("feature destinations resolve to existing pages or homepage anchors", () =>
     assert.ok(existsSync(page), feature.href);
     if (anchor) assert.ok(readFileSync(page, "utf8").includes(`id="${anchor}"`), feature.href);
   }
-  assert.match(homepage,/<h3>Learning together<\/h3>/);
-  assert.match(homepage,/<div id="agent-workspaces"/);
+  assert.match(homepage,/<section id="community"/);
+  assert.match(readFileSync("app/agents/page.tsx", "utf8"),/id="agent-workspaces"/);
 });

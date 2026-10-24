@@ -24,6 +24,7 @@ export default function AgentsPage() {
       <section className="agents-hero marketing-container">
         <h1>Six agents. One <strong>connected</strong> learning experience.</h1>
         <p>Each agent has a specific job and uses only the context needed for that job. People remain in control of the learning experience.</p>
+        <p id="agent-workspaces">Dedicated spaces for working with individual guides will be introduced progressively within Flowst. These profiles explain the guides’ roles; Canvas, Projects, and Airs are coming soon.</p>
         <nav className="agents-hero__pagination" aria-label="Jump to a Flowst agent">
           {AGENTS.map((agent, index) => (
             <a href={`#agent-${agent.id}`} key={agent.id} aria-label={`Meet ${agent.name}, ${agent.role}`}>

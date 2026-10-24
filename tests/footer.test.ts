@@ -20,7 +20,6 @@ test("footer presents the contact lead and launch-list action", () => {
 
 test("footer links to the homepage sections and Flowst Studios", () => {
   const links = [
-    ["Features", "use-cases"],
     ["Intelligence", "intelligence"],
     ["About Us", "about-flowst"],
     ["Support", "support"],
@@ -32,6 +31,7 @@ test("footer links to the homepage sections and Flowst Studios", () => {
   }
 
   assert.match(footer, /label: "Flowst Studios", href: "\/#flowst-studios"/);
+  assert.match(footer, /label: "Features", href: "\/sitemap#sitemap-features"/);
 
   assert.match(footer, /aria-label="Footer navigation"/);
   assert.doesNotMatch(footer, /<details|<summary|site-footer__nav-items/);

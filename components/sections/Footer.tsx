@@ -11,7 +11,7 @@ import { LEGAL_LINKS } from "@/lib/navigation";
 import { STUDIOS_CHANNEL } from "@/lib/studios";
 
 const FOOTER_LINKS = [
-  { label: "Features", href: "/#use-cases" },
+  { label: "Features", href: "/sitemap#sitemap-features" },
   { label: "Intelligence", href: "/#intelligence" },
   { label: "Flowst Studios", href: "/#flowst-studios" },
   { label: "About Us", href: "/#about-flowst" },

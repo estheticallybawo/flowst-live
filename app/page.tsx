@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteShell } from "@/components/marketing/SiteShell";
 import {
   ClosingStatement,
@@ -8,16 +7,11 @@ import {
   PageHero,
 } from "@/components/marketing/Primitives";
 import { StudiosShowcase } from "@/components/studios/StudiosShowcase";
-import {
-  getFeatureById,
-  RELEASE_LABELS,
-  type FeatureDefinition,
-} from "@/lib/features";
 
 export const metadata: Metadata = {
   title: "Flowst | Learning experiences that adapt",
   description:
-    "Built with teenagers in mind, Flowst connects a learning community and AI guides to make understanding visible and keep curiosity growing beyond the classroom.",
+    "Flowst gives young people a dedicated space to explore their curiosity, build understanding, and find supportive communities, with educators and parents alongside them.",
 };
 
 const agents = [
@@ -53,76 +47,46 @@ const agents = [
   },
 ];
 
+const audiences = [
+  {
+    label: "For young people",
+    title: "Follow a question further.",
+    copy: "Discover an interest, ask questions, and make sense of what you understand. Find other learners who want to explore with you, wherever your curiosity leads.",
+  },
+  {
+    label: "For educators",
+    title: "See the thinking behind an answer.",
+    copy: "Give learners room to explain, reflect, and try again. What they express helps you see where understanding is growing, where questions remain, and where support can help.",
+  },
+  {
+    label: "For parents",
+    title: "Stay part of the learning journey.",
+    copy: "Support the interests that grow beyond school. Share questions, offer encouragement, and discover new ideas alongside young people. There is room for your own curiosity, too.",
+  },
+];
+
+const differences = [
+  "Recall and explanation: describe an idea in your own words and notice what is missing.",
+  "Application and reasoning: try an idea in a new situation and explain the choices you make.",
+  "Growing independence: reflect on attempts, recognise the support you need, and choose what to revisit.",
+];
+
 const faqs = [
   [
     "What is Flowst?",
-    "Flowst is a learning community with specialized AI features, built with teenagers in mind and room for parents, educators, and other learners. Community and shared learning feedback come first, with individual agent workspaces introduced progressively within the same product.",
+    "Flowst is a dedicated learning platform and community for young people to explore their curiosity, build understanding, and learn with others. AI guidance, educators, and parents support that journey, in and beyond the classroom.",
   ],
   [
     "Does Flowst replace teachers?",
     "No. In Flowst School, teachers define objectives, review experiences, and retain authority over instructional decisions.",
   ],
   [
-    "How does Flowst personalize learning?",
-    "Flowst responds to observable evidence such as recall, explanation, application, and support needed, not fixed learning-style labels.",
+    "Who is Flowst for?",
+    "Young people who want room to follow their interests and find others to learn with. Educators who want to understand how learners are thinking. Parents who want to support learning beyond school. Parents and educators are also learners, with their own questions and interests to explore.",
   ],
 ];
 
-function FeatureRows({ features }: { features: readonly FeatureDefinition[] }) {
-  return (
-    <div className="product-index__list">
-      {features.map((feature, index) => (
-        <article
-          id={
-            feature.id === "understanding-feedback"
-              ? "how-learning-works"
-              : feature.id
-          }
-          className={`product-index__item${feature.releasePhase === "initial" ? " feature-index__item--initial" : ""}`}
-          key={feature.id}
-        >
-          <span className="product-index__number">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <div>
-            <span
-              className={`feature-release${feature.releasePhase === "initial" ? " feature-release--initial" : ""}`}
-            >
-              {RELEASE_LABELS[feature.releasePhase]}
-            </span>
-            <h4>{feature.name}</h4>
-            <p>{feature.summary}</p>
-            {feature.agentIds.length > 0 ? (
-              <div
-                className="product-index__meta"
-                aria-label="Participating guides"
-              >
-                {feature.agentIds.map((id) => (
-                  <span key={id}>
-                    {
-                      agents.find((agent) => agent.name.toLowerCase() === id)
-                        ?.name
-                    }
-                  </span>
-                ))}
-              </div>
-            ) : null}
-          </div>
-          <LinkArrow href={feature.href}>
-            {feature.id === "understanding-feedback"
-              ? "See how learning works"
-              : feature.id === "community"
-                ? "Read the FAQ"
-                : "Explore feature"}
-          </LinkArrow>
-        </article>
-      ))}
-    </div>
-  );
-}
-
 export default function HomePage() {
-  const workspaces = getFeatureById("agent-workspaces");
   return (
     <SiteShell>
       <PageHero
@@ -133,7 +97,7 @@ export default function HomePage() {
             <span className="home-hero__accent">that adapt.</span>
           </>
         }
-        intro="Flowst brings learners, teachers, and parents together. Its AI guides help students express what they understand, give teachers new ways to assess their thinking, and keep curiosity moving beyond the classroom."
+        intro="Flowst is a dedicated learning platform and community for young people. It gives curiosity somewhere to grow, with room to explore ideas, understand their own thinking, and learn alongside supportive peers, educators, and parents."
         source="useflowst.com/home"
         className="home-page-hero"
       >
@@ -173,51 +137,30 @@ export default function HomePage() {
 
       <section
         id="use-cases"
-        className="product-index feature-index marketing-container"
-        aria-labelledby="product-index-title"
+        className="product-index marketing-container"
+        aria-labelledby="audience-title"
       >
         <div className="section-lead">
-          <Eyebrow>Connected features</Eyebrow>
-          <h2 id="product-index-title">One Flowst. More ways to learn.</h2>
+          <Eyebrow>Who Flowst is for</Eyebrow>
+          <h2 id="audience-title">For curious young people.</h2>
           <p>
-            A question in class can become a conversation, a drawing, or
-            something you build. Flowst brings these experiences into one
-            learning community, with features that work together as your
-            interests grow.
+            With peers, educators, and parents learning alongside them. A
+            dedicated space to explore an interest, work through a question,
+            and find people who care about what you are discovering.
           </p>
         </div>
-        <div className="feature-index__group">
-          <h3>Learning together</h3>
-          <p className="feature-note">
-            Guides work together to support understanding. People bring their
-            questions, ideas, and encouragement.
-          </p>
-          <FeatureRows
-            features={[
-              getFeatureById("understanding-feedback"),
-              getFeatureById("community"),
-              getFeatureById("airs"),
-            ]}
-          />
+        <div className="product-index__list">
+          {audiences.map((audience, index) => (
+            <article className="product-index__item" key={audience.label}>
+              <span className="product-index__number">{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <Eyebrow>{audience.label}</Eyebrow>
+                <h3>{audience.title}</h3>
+                <p>{audience.copy}</p>
+              </div>
+            </article>
+          ))}
         </div>
-        <div id="agent-workspaces" className="feature-index__group">
-          <div className="feature-index__group-lead">
-            <h3>Agent workspaces</h3>
-            <span className="feature-release">
-              {RELEASE_LABELS[workspaces.releasePhase]}
-            </span>
-          </div>
-          <p className="feature-note">{workspaces.summary}</p>
-          <FeatureRows
-            features={[getFeatureById("canvas"), getFeatureById("projects")]}
-          />
-        </div>
-        <p className="feature-note">
-          At school, teachers choose objectives, approve materials, and decide
-          what comes next. At home, learners can continue exploring with
-          support. <Link href="/school">Explore School</Link> or{" "}
-          <Link href="/home-learning">learning at home</Link>.
-        </p>
       </section>
       <section
         id="about-flowst"
@@ -227,17 +170,21 @@ export default function HomePage() {
           <Eyebrow>About Flowst</Eyebrow>
           <h2>Why we’re building Flowst.</h2>
           <p>
-            A lesson can reach a whole class. Seeing how each student
-            understands it takes time, attention, and room for them to explain.
-            We’re building Flowst to make more of that thinking visible, so
-            teachers can respond and learners can recognise what they know and
-            what needs another try.
+            Our inspiration starts with the teenage years: growing interests,
+            a search for belonging, and the desire to make more choices for
+            yourself. Young people deserve a dedicated learning space that
+            grows with them, with room to explore, build supportive
+            communities, and recognise their developing ability to learn.
           </p>
           <p>
-            Teenage years bring new interests and questions. Learning should
-            have room for both. Flowst connects community, AI guidance, creative
-            work, and stories so young people can keep exploring, with parents
-            and educators learning alongside them. It is the debut technology of{" "}
+            AI opens more possibilities to explore. Our goal is to give young
+            people safe, guided ways to try them, question the responses they
+            receive, and strengthen their own judgment. In classroom learning,
+            educators set objectives, approve materials, and decide what comes
+            next.
+          </p>
+          <p>
+            Flowst is the debut technology of{" "}
             <a
               href="https://silt-institute.com"
               target="_blank"
@@ -257,52 +204,45 @@ export default function HomePage() {
         id="intelligence"
         className="narrative-block marketing-container"
       >
+        <span id="how-learning-works" aria-hidden="true" />
+        <span id="agent-workspaces" aria-hidden="true" />
         <div className="section-lead">
-          <Eyebrow>Six connected agents</Eyebrow>
-          <h2>Different guides. One connected learning journey.</h2>
+          <Eyebrow>Why Flowst is different</Eyebrow>
+          <h2>Learning that makes growth visible.</h2>
           <p>
-            One question might need a clearer explanation. Another might lead to
-            a conversation, a drawing, or a project. Misu, Kyla, Amina, Neo,
-            Nyles, and Kai each bring a different kind of guidance, giving
-            learners more ways to follow an idea.
+            We want progress to be visible in what a learner can do. Their
+            explanations, attempts, and use of guidance can help them reflect
+            on their understanding and help educators decide where support is
+            needed. Over time, the aim is to build stronger recall, reasoning,
+            application, and independence, without giving learners fixed labels.
           </p>
-          <LinkArrow href="/agents">Meet the agents</LinkArrow>
+          <LinkArrow href="/how-flowst-adapts">Read our approach to learning</LinkArrow>
         </div>
-        <div className="agent-sequence">
-          {agents.map((agent) => (
-            <Link href={`/agents/${agent.name.toLowerCase()}`} key={agent.name}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={agent.image} alt="" />
-              <span>{agent.role}</span>
-              <strong>{agent.name}</strong>
-            </Link>
+        <div className="evidence-lines">
+          {differences.map((difference, index) => (
+            <p key={difference}><span>{String(index + 1).padStart(2, "0")}</span>{difference}</p>
           ))}
         </div>
       </section>
 
       <StudiosShowcase />
 
-      <section className="narrative-block marketing-container">
+      <section id="community" className="narrative-block marketing-container">
         <div className="section-lead">
-          <Eyebrow>Evidence-based adaptation</Eyebrow>
-          <h2>Your thinking shapes the next step.</h2>
+          <Eyebrow>Learning together</Eyebrow>
+          <h2>Curiosity needs company.</h2>
           <p>
-            Recall an idea, explain it in your own words, then try it somewhere
-            new. Flowst’s guides respond to your attempts with questions,
-            explanations, and increasingly specific hints, giving you room to
-            notice uncertainty, try again, and build your own understanding.
-          </p>
-          <LinkArrow href="/how-flowst-adapts">See how Flowst adapts</LinkArrow>
-        </div>
-        <div className="evidence-lines">
-          <p>
-            <span>01</span>Recall over rereading
+            A lesson can start at school, a question can begin on the journey
+            home, and a story can open an unexpected interest. We want a world
+            where learning continues anywhere, feels fun to return to, and
+            brings people together around what they are exploring.
           </p>
           <p>
-            <span>02</span>Reasoning over guessing
-          </p>
-          <p>
-            <span>03</span>Useful feedback over a single score
+            We’re building a space where young people can find others who care
+            about their questions, encourage one another, and build communities
+            around their discoveries. Parents and educators belong here as learners, too.
+            Community begins with what people choose to share; private
+            academic feedback stays private.
           </p>
         </div>
       </section>

@@ -15,7 +15,7 @@ test("Features describes each feature once with its release status and overview 
   const items = NAVIGATION_GROUPS[0].items;
   assert.equal(new Set(items.map((item) => item.label)).size, 6);
   assert.equal(new Set(items.map((item) => item.href)).size, 6);
-  assert.deepEqual(items.map((item) => item.href),["/#how-learning-works","/#community","/#agent-workspaces","/games","/projects","/airs"]);
+  assert.deepEqual(items.map((item) => item.href),["/how-flowst-adapts","/#community","/agents#agent-workspaces","/games","/projects","/airs"]);
   for (const feature of FEATURES) {
     const item = items.find((entry) => entry.label === feature.name);
     assert.ok(item, feature.name);
