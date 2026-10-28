@@ -1,0 +1,171 @@
+/* Flowst corporate partnerships: architectural imagery, generous space, clear purpose. */
+.partnership-page {
+  --partnership-blue: #0879ba;
+  --partnership-ink-blue: #164c70;
+  --partnership-body: #424d5a;
+  padding-bottom: clamp(4rem, 7vw, 7rem);
+  background: #f7faff;
+}
+.partnership-page, .partnership-page *, .partnership-page *::before, .partnership-page *::after { box-sizing: border-box; }
+.partnership-page .marketing-container { width: calc(100% - clamp(2.5rem, 7vw, 8rem)); max-width: 1280px; margin-inline: auto; }
+.partnership-page h1, .partnership-page h2, .partnership-page h3 { font-weight: 500; letter-spacing: -.025em; text-wrap: balance; }
+.partnership-page p { text-wrap: pretty; }
+.partnership-page section[id] { scroll-margin-top: 7rem; }
+
+.partnership-page .partnership-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+  min-height: 0;
+  padding-block: clamp(3rem, 5vw, 5rem);
+  text-align: left;
+}
+.partnership-hero__copy { min-width: 0; animation: partnership-enter 650ms cubic-bezier(.23, 1, .32, 1) both; }
+.partnership-page .partnership-kicker { display: flex; align-items: center; gap: .6rem; margin: 0 0 1.6rem; color: #30566f; font: 500 .95rem/1.4 var(--font-body); }
+.partnership-kicker > span { width: 6px; height: 6px; border-radius: 50%; background: var(--partnership-blue); }
+.partnership-page .partnership-hero h1 { max-width: 680px; margin: 0; font-size: clamp(2.5rem, 4.2vw, 4rem); line-height: 1.18; letter-spacing: -.03em; }
+.partnership-hero h1 > span { display: block; color: var(--partnership-blue); }
+.partnership-page .partnership-hero__copy > .partnership-hero__intro { max-width: 48ch; margin: 1.65rem 0 0; color: var(--partnership-body); font-size: clamp(1.08rem, 1.35vw, 1.2rem); line-height: 1.7; }
+.partnership-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 2rem; }
+.partnership-button { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.35rem; min-height: 52px; max-width: 100%; padding: 7px 7px 7px 1.3rem; border-radius: 999px; background: #24282d; color: #fff; font: 600 .98rem/1.3 var(--font-body); text-decoration: none; transition: background 160ms ease, transform 160ms cubic-bezier(.23, 1, .32, 1); }
+.partnership-button__icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #24282d; }
+.partnership-button svg { width: 19px; height: 19px; transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
+.partnership-button:active { transform: scale(.98); }
+.partnership-button:focus-visible:active { transform: none; }
+.partnership-button:focus-visible { outline-color: var(--partnership-blue); transition: none; }
+.partnership-text-link { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; color: #233d50; font-weight: 600; text-decoration: none; }
+.partnership-text-link svg { width: 20px; height: 20px; transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
+.partnership-hero__art { min-width: 0; margin: 0; position: relative; animation: partnership-art-enter 900ms cubic-bezier(.23, 1, .32, 1) both; }
+.partnership-hero__art img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.partnership-hero__art figcaption { margin-top: .9rem; text-align: right; color: #526274; font-size: .83rem; }
+
+.partnership-partner-band { padding-bottom: clamp(4.5rem, 7vw, 7rem); }
+.partnership-partner-band__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; padding: 2.25rem 3rem; background: #fff; border-radius: 16px; }
+.partnership-page .partnership-partner-band__context h2 { font: 500 clamp(1.3rem, 2vw, 1.65rem)/1.35 var(--font-heading); }
+.partnership-partner-band__context p { max-width: 36ch; margin-top: .7rem; color: var(--partnership-body); line-height: 1.6; }
+.partnership-partner-band__logos { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2rem; }
+.partnership-partner-mark { display: inline-flex; align-items: center; gap: 1.6rem; min-width: 0; padding: .25rem; color: var(--color-foreground); text-decoration: none; }
+.partnership-partner-mark img { display: block; flex: 0 0 auto; width: 112px; height: 112px; object-fit: contain; border-radius: 2px; }
+.partnership-partner-mark__label { display: grid; gap: .3rem; }
+.partnership-partner-mark__label small { color: #526274; font-size: .87rem; }
+.partnership-partner-mark__label strong { font: 500 1.4rem/1.4 var(--font-heading); }
+.partnership-partner-mark__website { margin-top: .4rem; color: #365971; font-size: .9rem; }
+
+.partnership-purpose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 7vw, 7rem); padding-bottom: clamp(4.5rem, 7vw, 7rem); }
+.partnership-purpose section { min-width: 0; }
+.partnership-page .partnership-purpose h2 { max-width: 570px; font-size: clamp(1.7rem, 2.5vw, 2.25rem); line-height: 1.3; text-wrap: initial; }
+.partnership-purpose__label { display: block; margin-bottom: 1.2rem; color: #30566f; font: 600 .95rem/1.4 var(--font-body); letter-spacing: 0; }
+.partnership-purpose p { max-width: 57ch; margin-top: 1.25rem; color: var(--partnership-body); font-size: 1.05rem; line-height: 1.75; }
+
+.partnership-page .partnership-foundation { padding: 0; }
+.partnership-foundation__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); padding: clamp(2rem, 4.5vw, 4.5rem); border-radius: 16px; background: var(--partnership-ink-blue); color: #fff; }
+.partnership-page .partnership-foundation h2 { max-width: 540px; color: #fff; font-size: clamp(1.9rem, 3vw, 2.7rem); line-height: 1.25; }
+.partnership-foundation__copy > p { max-width: 49ch; margin-top: 1.5rem; color: #e4eff7; font-size: 1.05rem; line-height: 1.75; }
+.partnership-foundation__practice dl { margin: 0; }
+.partnership-foundation__practice dl > div { padding: 1.4rem 0; border-bottom: 1px solid #ffffff30; }
+.partnership-foundation__practice dl > div:first-child { padding-top: .2rem; }
+.partnership-foundation__practice dt { font-size: 1.2rem; font-weight: 600; }
+.partnership-foundation__practice dd { max-width: 44ch; margin: .5rem 0 0; color: #e4eff7; font-size: 1rem; line-height: 1.65; }
+.partnership-foundation__note { max-width: 46ch; margin-top: 1.3rem; color: #cddfeb; font-size: .9rem; line-height: 1.65; }
+
+.partnership-opportunities { padding-block: clamp(5rem, 8vw, 8rem); }
+.partnership-section-heading { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.partnership-page h2 { font-size: clamp(1.8rem, 2.8vw, 2.65rem); line-height: 1.25; }
+.partnership-section-heading > p { max-width: 52ch; color: var(--partnership-body); font-size: 1.08rem; line-height: 1.75; }
+.partnership-opportunities__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 6vw, 6rem); margin-top: 3.25rem; }
+.partnership-opportunity { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.partnership-opportunity__symbol { display: block; color: var(--partnership-blue); }
+.partnership-opportunity__symbol svg { display: block; width: 44px; height: 44px; }
+.partnership-page h3 { font-size: clamp(1.1rem, 1.5vw, 1.28rem); line-height: 1.4; letter-spacing: -.015em; }
+.partnership-opportunity p { max-width: 53ch; margin-top: .9rem; color: var(--partnership-body); font-size: 1.04rem; line-height: 1.75; }
+
+.partnership-process { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(3rem, 8vw, 8rem); align-items: start; padding-block: clamp(4rem, 6vw, 6rem); border-block: 1px solid #d7e3ee; }
+.partnership-process__intro > p { max-width: 42ch; margin-top: 1.4rem; color: var(--partnership-body); font-size: 1.06rem; line-height: 1.75; }
+.partnership-process__intro .partnership-text-link { margin-top: 1.5rem; }
+.partnership-process__steps { margin: 0; padding: 0; list-style: none; }
+.partnership-process__steps li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 1rem; padding-block: 1.65rem; }
+.partnership-process__steps li:first-child { padding-top: .1rem; }
+.partnership-process__steps li:last-child { padding-bottom: 0; }
+.partnership-process__number { padding-top: .15rem; color: #386b8b; font-size: .92rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.partnership-process__steps p { max-width: 52ch; margin-top: .65rem; color: var(--partnership-body); line-height: 1.7; }
+
+.partnership-questions { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(3rem, 8vw, 8rem); padding-block: clamp(5rem, 8vw, 8rem); }
+.partnership-questions > div:first-child > p { margin-top: 1.1rem; color: var(--partnership-body); font-size: 1.05rem; }
+.partnership-questions__list { min-width: 0; }
+.partnership-questions details { border-bottom: 1px solid #d7e3ee; }
+.partnership-questions details:first-child { border-top: 1px solid #d7e3ee; }
+.partnership-questions summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 76px; padding: 1.2rem .2rem; font-size: 1.12rem; font-weight: 600; line-height: 1.45; list-style: none; cursor: pointer; }
+.partnership-questions summary::-webkit-details-marker { display: none; }
+.partnership-questions summary:focus-visible { outline: 3px solid var(--partnership-blue); outline-offset: 4px; border-radius: 4px; }
+.partnership-questions__toggle { position: relative; flex: 0 0 20px; width: 20px; height: 20px; }
+.partnership-questions__toggle::before, .partnership-questions__toggle::after { content: ""; position: absolute; top: 9px; left: 3px; width: 14px; height: 1.5px; background: #30566f; }
+.partnership-questions__toggle::after { transform: rotate(90deg); }
+.partnership-questions details[open] .partnership-questions__toggle::after { transform: rotate(0); }
+.partnership-questions details p { max-width: 65ch; margin: 0 2rem 1.5rem .2rem; color: var(--partnership-body); font-size: 1.04rem; line-height: 1.75; }
+
+.partnership-invitation { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem; padding: clamp(2rem, 5vw, 4.5rem); border-radius: 16px; background: #e5f0fa; }
+.partnership-invitation h2 { max-width: 680px; }
+.partnership-invitation p { max-width: 51ch; margin-top: 1.3rem; color: var(--partnership-body); font-size: 1.06rem; line-height: 1.75; }
+.partnership-invitation > .partnership-button { justify-self: end; }
+
+@keyframes partnership-enter { from { opacity: .65; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes partnership-art-enter { from { opacity: .7; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .partnership-button:hover { background: #3d4650; }
+  .partnership-button:hover svg { transform: translate(1px, -1px); }
+  .partnership-text-link:hover { text-decoration: underline; text-underline-offset: .3em; }
+  .partnership-text-link:hover svg { transform: translateX(3px); }
+  .partnership-partner-mark:hover .partnership-partner-mark__website { text-decoration: underline; text-underline-offset: .3em; }
+}
+@media (max-width: 1100px) {
+  .partnership-hero__actions { align-items: flex-start; gap: .8rem 1.25rem; }
+  .partnership-page .partnership-hero h1 { font-size: clamp(2.5rem, 4.4vw, 3.4rem); }
+  .partnership-invitation { grid-template-columns: minmax(0, 1fr) minmax(0, .7fr); gap: 2rem; }
+  .partnership-invitation > .partnership-button { justify-self: end; }
+}
+@media (max-width: 767px) {
+  .partnership-page .marketing-container { width: calc(100% - 2.5rem); }
+  .partnership-page .partnership-hero { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 3.25rem 3rem; }
+  .partnership-page .partnership-hero h1 { max-width: 660px; font-size: clamp(2.3rem, 6.8vw, 3.6rem); }
+  .partnership-page .partnership-hero__copy > .partnership-hero__intro { max-width: 54ch; font-size: 1.09rem; }
+  .partnership-hero__art { max-width: 560px; width: 100%; justify-self: center; }
+  .partnership-hero__art figcaption { text-align: center; }
+  .partnership-partner-band { padding-bottom: 3.5rem; }
+  .partnership-partner-band__inner { grid-template-columns: 1fr; gap: 1.8rem; padding: 1.75rem; }
+  .partnership-partner-band__logos { justify-content: flex-start; }
+  .partnership-partner-mark img { width: 96px; height: 96px; }
+  .partnership-foundation__inner, .partnership-section-heading, .partnership-opportunities__grid, .partnership-process, .partnership-questions, .partnership-invitation { grid-template-columns: 1fr; }
+  .partnership-purpose { grid-template-columns: 1fr; gap: 2.5rem; padding-bottom: 3.5rem; }
+  .partnership-foundation__inner { padding: 2rem 1.75rem; gap: 2.25rem; }
+  .partnership-page .partnership-foundation h2 { font-size: clamp(1.85rem, 5.7vw, 2.5rem); }
+  .partnership-foundation__copy > p { font-size: 1.03rem; }
+  .partnership-section-heading { gap: 1.5rem; }
+  .partnership-opportunities, .partnership-questions { padding-block: 4rem; }
+  .partnership-opportunities__grid { margin-top: 2.5rem; gap: 2.25rem; }
+  .partnership-opportunity { gap: 1rem; }
+  .partnership-process { padding-block: 3rem; gap: 2.25rem; }
+  .partnership-questions { gap: 2rem; }
+  .partnership-questions summary { font-size: 1.05rem; }
+  .partnership-invitation { padding: 2rem 1.75rem; gap: 1.75rem; }
+  .partnership-invitation > .partnership-button { justify-self: start; }
+}
+@media (max-width: 400px) {
+  .partnership-page .marketing-container { width: calc(100% - 2rem); }
+  .partnership-page .partnership-hero h1 { font-size: clamp(2.05rem, 9.25vw, 2.3rem); }
+  .partnership-hero__actions { flex-direction: column; align-items: flex-start; }
+  .partnership-hero__actions .partnership-text-link { margin-top: .2rem; }
+  .partnership-partner-band__inner { padding: 1.5rem; }
+  .partnership-partner-mark { gap: 1.1rem; }
+  .partnership-partner-mark img { width: 80px; height: 80px; }
+  .partnership-partner-mark__website { font-size: .85rem; }
+  .partnership-foundation__inner, .partnership-invitation { padding: 1.75rem 1.4rem; }
+  .partnership-opportunity { grid-template-columns: 36px minmax(0, 1fr); }
+  .partnership-opportunity__symbol svg { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partnership-hero__copy, .partnership-hero__art { animation: none; }
+  .partnership-page a, .partnership-page svg { transition: none; }
+  .partnership-button:active, .partnership-button:hover svg, .partnership-text-link:hover svg { transform: none; }
+}

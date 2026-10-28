@@ -51,7 +51,7 @@ export function SupportForm({ kind, defaultReason = "" }: { kind: FormKind; defa
         <Field label="Supporting detail (optional)" name="supportingDetail" wide><textarea id="supportingDetail" name="supportingDetail" maxLength={2000} /></Field>
       </> : <>
         <Field label="Reason" name="reason">
-          <select id="reason" name="reason" required defaultValue={defaultReason}><option value="" disabled>Choose a reason</option><option>General question</option><option>Partnership inquiry</option><option>School demonstration</option><option>Flowst Canvas partnership</option><option>Press or collaboration</option><option>Privacy or data</option><option>Something else</option></select>
+          <select id="reason" name="reason" required defaultValue={defaultReason}><option value="" disabled>Choose a reason</option><option>General question</option><option value="Partnership inquiry">Corporate partnership</option><option>School demonstration</option><option>Press or collaboration</option><option>Privacy or data</option><option>Something else</option></select>
         </Field>
         <Field label="Organization (optional)" name="organization"><input id="organization" name="organization" maxLength={150} autoComplete="organization" /></Field>
         <Field label="Message" name="message" wide><textarea id="message" name="message" required maxLength={3000} /></Field>
