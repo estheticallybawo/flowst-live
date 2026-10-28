@@ -13,7 +13,7 @@ import {
   SquaresFour,
   X,
 } from "@phosphor-icons/react";
-import { useNotify } from "@/components/NotifyProvider";
+import { FLOWST_APP_URL } from "@/lib/app";
 import { NAVIGATION_GROUPS, PRIMARY_LINKS } from "@/lib/navigation";
 
 const GROUP_ICONS = [SquaresFour, Compass, Brain, Lifebuoy] as const;
@@ -24,11 +24,11 @@ function isActive(pathname: string, href: string) {
 
 export function Header() {
   const pathname = usePathname();
-  const { notify } = useNotify();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
   const headerRef = useRef<HTMLElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let previousPosition = window.scrollY;
@@ -72,8 +72,15 @@ export function Header() {
     };
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        const groupTrigger = headerRef.current?.querySelector<HTMLButtonElement>('.nav-group__trigger[aria-expanded="true"]');
+        const focusWithinHeader = headerRef.current?.contains(document.activeElement);
         setOpenMenu(null);
-        setMobileOpen(false);
+        if (groupTrigger) {
+          if (focusWithinHeader) groupTrigger.focus();
+        } else {
+          setMobileOpen(false);
+          if (focusWithinHeader) mobileToggleRef.current?.focus();
+        }
       }
     };
     window.addEventListener("pointerdown", close);
@@ -90,7 +97,13 @@ export function Header() {
   };
 
   return (
-    <header ref={headerRef} className={`site-header${navVisible || openMenu || mobileOpen ? "" : " is-hidden"}`}>
+    <header
+      ref={headerRef}
+      className={`site-header${navVisible || openMenu || mobileOpen ? "" : " is-hidden"}`}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeAll();
+      }}
+    >
       <nav className="site-nav" aria-label="Main navigation">
         <Link href="/" className="site-logo" aria-label="Flowst home" onClick={closeAll}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -99,6 +112,7 @@ export function Header() {
         </Link>
 
         <button
+          ref={mobileToggleRef}
           className="mobile-menu-toggle"
           type="button"
           aria-expanded={mobileOpen}
@@ -178,16 +192,14 @@ export function Header() {
               </Link>
             ))}
           </div>
-          <button
-            type="button"
+          <a
+            href={FLOWST_APP_URL}
             className="nav-notify"
-            onClick={() => {
-              closeAll();
-              notify("useflowst.com/navigation");
-            }}
+            data-source="useflowst.com/navigation"
+            onClick={closeAll}
           >
-            Join the launch list
-          </button>
+            Get started
+          </a>
         </div>
       </nav>
     </header>

@@ -77,6 +77,7 @@ export default function ProjectsPage() {
         copy="Flowst Projects and Nyles are still being developed. Follow the work and hear when project-building opportunities become available."
         source="useflowst.com/projects"
         primaryLabel="Get project updates"
+        primaryAction="updates"
         secondaryHref="/agents/nyles"
         secondaryLabel="Meet Nyles"
       />

@@ -2,6 +2,13 @@
 
 import { useNotify } from "@/components/NotifyProvider";
 import { Button } from "@/components/ui/Button";
+import { FLOWST_APP_URL } from "@/lib/app";
+
+export type MarketingPrimaryAction = "app" | "updates";
+
+export function GetStartedButton({ source, label = "Get started" }: { source: string; label?: string }) {
+  return <Button variant="accent" href={FLOWST_APP_URL} data-source={source}>{label}</Button>;
+}
 
 export function NotifyButton({ source, label = "Join the launch list" }: { source: string; label?: string }) {
   const { notify } = useNotify();
@@ -16,12 +23,14 @@ export function BetaButton({ source }: { source: string }) {
 export function MarketingActions({
   source,
   primaryLabel,
+  primaryAction = "app",
   secondaryHref,
   secondaryLabel,
   secondaryFirst = false,
 }: {
   source: string;
   primaryLabel?: string;
+  primaryAction?: MarketingPrimaryAction;
   secondaryHref?: string;
   secondaryLabel?: string;
   secondaryFirst?: boolean;
@@ -33,7 +42,9 @@ export function MarketingActions({
   return (
     <div className="marketing-actions">
       {secondaryFirst ? secondaryAction : null}
-      <NotifyButton source={source} label={primaryLabel} />
+      {primaryAction === "updates"
+        ? <NotifyButton source={source} label={primaryLabel} />
+        : <GetStartedButton source={source} label={primaryLabel} />}
       {!secondaryFirst ? secondaryAction : null}
     </div>
   );
