@@ -13,8 +13,7 @@ export const metadata: Metadata = {
 export default function ArticlesIndexPage() {
   return (
     <SiteShell>
-      <header className="articles-header marketing-container">
-        <Eyebrow>The Flowst Experience · Writing</Eyebrow>
+      <header className="articles-header marketing-container">  
         <h1>Articles &amp; <strong>Perspectives</strong></h1>
         <p>
           Inside thoughts from building Flowst: questioning assumptions about artificial intelligence,

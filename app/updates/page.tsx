@@ -18,9 +18,6 @@ export default function UpdatesPage() {
       />
       <section className="marketing-container">
         <div className="empty-state">
-          <p className="marketing-eyebrow marketing-eyebrow--mint">
-            Release notes are coming
-          </p>
           <h2>We will publish updates when the work ships.</h2>
           <p>
             The product system is still in development. We will publish dated

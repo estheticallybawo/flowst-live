@@ -72,13 +72,11 @@ export default function PartnershipsPage() {
         <div className="partnership-purpose marketing-container">
           <section aria-labelledby="partnership-problem-title">
             <h2 id="partnership-problem-title"><span className="partnership-purpose__label">The problem</span>{" "}Learning is more than consuming content.</h2>
-            <p>For generations, learning has often meant receiving the same content in the same way, with limited room for how each person learns.</p>
-            <p>Finishing content alone doesn’t show what a learner understands, how their capabilities are developing, or the support they need next.</p>
+            <p>For generations, learning meant receiving the same content the same way. But finishing content doesn’t show what a learner understands or what support they need next.</p>
           </section>
           <section aria-labelledby="partnership-mission-title">
             <h2 id="partnership-mission-title"><span className="partnership-purpose__label">Our mission</span>{" "}Make growth visible.</h2>
-            <p>We don’t just build software; we build tools that provide measurable feedback for learners and educators alike.</p>
-            <p>Our goal is to show learners how their capabilities improve over time, while giving educators the insight and tools to respond to each learner’s needs.</p>
+            <p>We build tools that provide actionable feedback for learners and educators alike—making capability growth visible over time.</p>
           </section>
         </div>
 

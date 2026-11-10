@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteShell } from "@/components/marketing/SiteShell";
 import {
   ClosingStatement,
@@ -8,11 +9,12 @@ import {
 } from "@/components/marketing/Primitives";
 import { StudiosShowcase } from "@/components/studios/StudiosShowcase";
 import { BetaButton } from "@/components/marketing/Actions";
+import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Flowst | Learning experiences that adapt",
   description:
-    "Flowst gives young people a dedicated space to explore their curiosity, build understanding, and find supportive communities, with educators and parents alongside them.",
+    "Flowst gives young people a dedicated space to explore their curiosity, build understanding, around the communities necessary for their development",
 };
 
 const agents = [
@@ -52,38 +54,39 @@ const audiences = [
   {
     label: "For young people",
     title: "Follow a question further.",
-    copy: "Discover an interest, ask questions, and make sense of what you understand. Find other learners who want to explore with you, wherever your curiosity leads.",
+    copy: "Follow questions wherever they lead, and find people who want to explore with you.",
   },
   {
     label: "For educators",
-    title: "See the thinking behind an answer.",
-    copy: "Give learners room to explain, reflect, and try again. What they express helps you see where understanding is growing, where questions remain, and where support can help.",
+    title: "See how students think.",
+    copy: "See the reasoning behind an answer—while keeping full authority over learning.",
   },
   {
     label: "For parents",
-    title: "Stay part of the learning journey.",
-    copy: "Support the interests that grow beyond school. Share questions, offer encouragement, and discover new ideas alongside young people. There is room for your own curiosity, too.",
+    title: "Stay in the loop.",
+    copy: "Stay close to what sparks their interest beyond the school day.",
   },
 ];
 
 const differences = [
-  "Recall and explanation: describe an idea in your own words and notice what is missing.",
-  "Application and reasoning: try an idea in a new situation and explain the choices you make.",
-  "Growing independence: reflect on attempts, recognise the support you need, and choose what to revisit.",
+  "Recall and explanation: Describe ideas in your own words to uncover what is missing.",
+  "Application and reasoning: Put concepts to the test in new situations and defend your choices.",
+  "Growing independence: Learn to recognize needed support and direct your next steps.",
 ];
+
 
 const faqs = [
   [
     "What is Flowst?",
-    "Flowst is a dedicated learning platform and community for young people to explore their curiosity, build understanding, and learn with others. AI guidance, educators, and parents support that journey, in and beyond the classroom.",
+    "A dedicated learning platform and community for young people to explore their curiosity, build understanding, and learn with others.",
   ],
   [
-    "Does Flowst replace teachers?",
-    "No. In Flowst School, teachers define objectives, review experiences, and retain authority over instructional decisions.",
+    "How does Flowst support teachers?",
+    "Teachers define objectives, review experiences, and retain authority over instructional decisions while using our agents to help enhance classroom activities",
   ],
   [
     "Who is Flowst for?",
-    "Young people who want room to follow their interests and find others to learn with. Educators who want to understand how learners are thinking. Parents who want to support learning beyond school. Parents and educators are also learners, with their own questions and interests to explore.",
+    "Young people following their interests, educators seeking insight into student thinking, and parents supporting learning beyond school. Parents and educators belong here as learners, too.",
   ],
 ];
 
@@ -98,7 +101,7 @@ export default function HomePage() {
             <span className="home-hero__accent">that adapt.</span>
           </>
         }
-        intro="Flowst is a dedicated learning platform and community for young people. It gives curiosity somewhere to grow, with room to explore ideas, understand their own thinking, and learn alongside supportive peers, educators, and parents."
+        intro="Flowst gives young people a dedicated space to explore their curiosity, build understanding, around the communities necessary for their development"
         source="useflowst.com/home"
         className="home-page-hero"
       >
@@ -145,9 +148,7 @@ export default function HomePage() {
           <Eyebrow>Who Flowst is for</Eyebrow>
           <h2 id="audience-title">For curious minds.</h2>
           <p>
-            With peers, educators, and parents learning alongside them. A
-            dedicated space to explore an interest, work through a question,
-            and find people who care about what you are discovering.
+            Built for questions that don’t fit on a test—and the people who ask them.
           </p>
         </div>
         <div className="product-index__list">
@@ -171,27 +172,13 @@ export default function HomePage() {
           <Eyebrow>About Flowst</Eyebrow>
           <h2>Why we’re building Flowst.</h2>
           <p>
-            Our inspiration starts with the teenage years: growing interests,
-            a search for belonging, and the desire to make more choices for
-            yourself. Young people deserve a dedicated learning space that
-            grows with them, with room to explore, build supportive
-            communities, and recognise their developing ability to learn.
+            Flowst gives young people safe ways to strengthen their judgment, explore their curiosity, and build understanding with others.
           </p>
-          <p>
-            AI opens more possibilities to explore. Our goal is to give young
-            people safe, guided ways to try them, question the responses they
-            receive, and strengthen their own judgment. In classroom learning,
-            educators set objectives, approve materials, and decide what comes
-            next.
-          </p>
-          <p>
-            Flowst is created by The Flowst Experience, with a clear mission:
-            to raise the ceiling on what’s possible with AI + Human collaboration
-            for the next generation—sparking their curiosity, expanding their exposure
-            across disciplines, and giving them the imagination to co-create with AI.
-          </p>
-          <LinkArrow href="/about#the-flowst-experience">
-            Explore The Flowst Experience
+        </div>
+
+        <div className="about-invite-actions">
+          <LinkArrow href="/about">
+            Explore the full story and beliefs
           </LinkArrow>
         </div>
       </section>
@@ -205,11 +192,7 @@ export default function HomePage() {
           <Eyebrow>Why Flowst is different</Eyebrow>
           <h2>Learning that makes growth visible.</h2>
           <p>
-            We want progress to be visible in what a learner can do. Their
-            explanations, attempts, and use of guidance can help them reflect
-            on their understanding and help educators decide where support is
-            needed. Over time, the aim is to build stronger recall, reasoning,
-            application, and independence, without giving learners fixed labels.
+            Progress shouldn’t be a mystery or a score in a box. We want progress to be visible in what a learner can do.
           </p>
           <LinkArrow href="/how-flowst-adapts">Read our approach to learning</LinkArrow>
         </div>
@@ -224,24 +207,14 @@ export default function HomePage() {
 
       <section id="community" className="narrative-block marketing-container">
         <div className="section-lead">
-          <Eyebrow>Learning together</Eyebrow>
+  
           <h2>Curiosity needs company.</h2>
           <p>
-            A lesson can start at school, a question can begin on the journey
-            home, and a story can open an unexpected interest. We want a world
-            where learning continues anywhere, feels fun to return to, and
-            brings people together around what they are exploring.
+           For young people to safely explore the depths of their intellectual curiosity they need the support of the people necessary for their development and discoveries. Flowst is that community where educators, and parents help shapes the next generation of builders, thinkers, and creators.
           </p>
-          <p>
-            We’re building a space where young people can find others who care
-            about their questions, encourage one another, and build communities
-            around their discoveries. Parents and educators belong here as learners, too.
-            Community begins with what people choose to share; private
-            academic feedback stays private.
-          </p>
-          <p>Educators, AI policymakers, parents, school owners, learners, and others are welcome to help shape Flowst. Register your interest in testing and sharing feedback from your perspective.</p>
           <div className="marketing-actions">
             <BetaButton source="useflowst.com/home-community-beta" />
+            <Button href="/partnerships">Partner with Flowst</Button>
           </div>
         </div>
       </section>
@@ -267,8 +240,10 @@ export default function HomePage() {
 
       <ClosingStatement
         title="Flowst"
-        copy="A new interest. A question after class. Something you want to make. We’re building a community where young people, parents, and educators can follow those threads and keep learning together."
+        copy="A new interest. A question after class. Something you want to build. Step in and explore."
         source="useflowst.com/home-closing"
+        secondaryHref="/partnerships"
+        secondaryLabel="Partner with Flowst"
       />
     </SiteShell>
   );

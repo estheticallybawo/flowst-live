@@ -13,14 +13,14 @@ const chapters = [
     id: "active-learning",
     eyebrow: "Active learning",
     title: "Understanding becomes visible through action.",
-    copy: "Rereading can feel fluent without showing what will remain. Flowst makes space for active recall, self-explanation, guided reasoning, and application in unfamiliar situations.",
+    copy: "Rereading feels fluent, but action reveals what actually sticks. Flowst makes space for recall, self-explanation, and reasoning in new situations.",
     points: ["Retrieve before reviewing", "Explain in your own words", "Reason through a new example"],
   },
   {
     id: "personalized-feedback",
     eyebrow: "Personalized feedback",
     title: "Feedback that makes the next step clear.",
-    copy: "Flowst turns observable evidence from a learner's answers, explanations, revisions, and choices into timely, specific feedback. It shows what is secure, identifies what remains unclear, and explains what to try next, without reducing the learner to a score or label.",
+    copy: "Flowst turns observable answers, explanations, and revisions into timely feedback. It shows what is secure, clarifies what remains unclear, and highlights what to try next—without reducing learners to a score or label.",
     points: ["Reinforce demonstrated understanding", "Name the specific gap or misconception", "Suggest what to revisit, explain differently, or try next"],
   },
   {
@@ -39,14 +39,14 @@ const chapters = [
     id: "neuroinclusive-participation",
     eyebrow: "Neuroinclusive participation",
     title: "Adapt the doorway, not the learner's identity.",
-    copy: "Flexible pace, text, voice, visual interaction, reduced distraction, and clear feedback offer more ways to participate. These options remain choices, not diagnostic labels.",
+    copy: "Flexible pace, text, voice, visual interaction, and reduced distraction offer more ways to participate—as natural choices, never diagnostic labels.",
     points: ["Multiple ways to respond", "Clear and adjustable pacing", "Accessible, lower-pressure interaction"],
   },
   {
     id: "continuity",
     eyebrow: "Continuity",
     title: "Feedback should improve the next experience.",
-    copy: "Evidence and feedback can carry forward so the next session starts with relevant context. Flowst keeps this continuity bounded by purpose, privacy, and the authority appropriate to School, Home, or Canvas.",
+    copy: "Evidence and feedback carry forward so each session builds on real momentum—bounded by purpose, privacy, and teacher governance.",
     points: ["Use only the context the next experience needs", "Keep academic evidence private", "Preserve human authority for consequential choices"],
   },
 ] satisfies readonly ProductEditorialChapter[];

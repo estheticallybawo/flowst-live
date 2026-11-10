@@ -22,8 +22,27 @@
   text-align: left;
 }
 .partnership-hero__copy { min-width: 0; animation: partnership-enter 650ms cubic-bezier(.23, 1, .32, 1) both; }
-.partnership-page .partnership-kicker { display: flex; align-items: center; gap: .6rem; margin: 0 0 1.6rem; color: #30566f; font: 500 .95rem/1.4 var(--font-body); }
-.partnership-kicker > span { width: 6px; height: 6px; border-radius: 50%; background: var(--partnership-blue); }
+.partnership-page .partnership-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: max-content;
+  letter-spacing: .075em;
+  min-height: 22px;
+  padding: .2rem .5rem;
+  font-size: .64rem;
+  font-weight: 650;
+  box-sizing: border-box;
+  border: 1px solid rgba(49, 108, 166, 0.14);
+  border-radius: 999px;
+  background: #dcecff;
+  color: #285f91;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0 0 1.6rem;
+}
+.partnership-kicker > span { width: 5px; height: 5px; border-radius: 50%; background: var(--partnership-blue); }
 .partnership-page .partnership-hero h1 { max-width: 680px; margin: 0; font-size: clamp(2.5rem, 4.2vw, 4rem); line-height: 1.18; letter-spacing: -.03em; }
 .partnership-hero h1 > span { display: block; color: var(--partnership-blue); }
 .partnership-page .partnership-hero__copy > .partnership-hero__intro { max-width: 48ch; margin: 1.65rem 0 0; color: var(--partnership-body); font-size: clamp(1.08rem, 1.35vw, 1.2rem); line-height: 1.7; }
@@ -55,7 +74,25 @@
 .partnership-purpose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 7vw, 7rem); padding-bottom: clamp(4.5rem, 7vw, 7rem); }
 .partnership-purpose section { min-width: 0; }
 .partnership-page .partnership-purpose h2 { max-width: 570px; font-size: clamp(1.7rem, 2.5vw, 2.25rem); line-height: 1.3; text-wrap: initial; }
-.partnership-purpose__label { display: block; margin-bottom: 1.2rem; color: #30566f; font: 600 .95rem/1.4 var(--font-body); letter-spacing: 0; }
+.partnership-purpose__label {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  letter-spacing: .075em;
+  min-height: 22px;
+  padding: .2rem .5rem;
+  font-size: .64rem;
+  font-weight: 650;
+  box-sizing: border-box;
+  border: 1px solid rgba(49, 108, 166, 0.14);
+  border-radius: 999px;
+  background: #dcecff;
+  color: #285f91;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 0.85rem;
+}
 .partnership-purpose p { max-width: 57ch; margin-top: 1.25rem; color: var(--partnership-body); font-size: 1.05rem; line-height: 1.75; }
 
 .partnership-page .partnership-foundation { padding: 0; }
