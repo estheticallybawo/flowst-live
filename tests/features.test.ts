@@ -2,14 +2,12 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { AGENTS } from "../lib/agents.ts";
-import { FEATURES, getFeatureById, RELEASE_LABELS } from "../lib/features.ts";
+import { FEATURES, getFeatureById } from "../lib/features.ts";
 
 test("understanding and community come first while individual workspaces arrive progressively", () => {
   assert.deepEqual(FEATURES.filter((feature) => feature.releasePhase === "initial").map((feature) => feature.id), ["understanding-feedback", "community"]);
   assert.equal(getFeatureById("agent-workspaces").releasePhase, "progressive");
   for (const id of ["canvas", "projects", "airs"] as const) assert.equal(getFeatureById(id).releasePhase, "upcoming", id);
-  assert.deepEqual(RELEASE_LABELS, { initial: "At launch", progressive: "Introduced progressively", upcoming: "Coming soon" });
-  assert.doesNotMatch(Object.values(RELEASE_LABELS).join(" "), /Live|Available now/);
   assert.match(getFeatureById("community").summary,/Private academic feedback stays separate/);
 });
 

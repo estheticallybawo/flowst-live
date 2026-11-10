@@ -42,16 +42,20 @@ test("the product editorial system includes numbered navigation and a sticky cha
   assert.match(styles, /\.product-editorial__rail\s*\{[\s\S]*position:\s*sticky/);
   assert.match(styles, /@media \(max-width: 620px\)[\s\S]*\.product-editorial__chapter/);
 });
-test("Flowst Projects is a standalone coming-soon Nyles use case", () => {
+test("Flowst Projects describes project building with Nyles without release labels", () => {
   const source = readFileSync("app/projects/page.tsx", "utf8");
   assert.match(source, /Flowst Projects/);
   assert.match(source, /junior and senior secondary learners/);
   assert.match(source, /physical product, digital product/);
-  assert.match(source, /Nyles · Co-Build Agent · Coming soon/);
+  assert.match(source, /eyebrow: "Nyles · Co-Build Agent"/);
+  assert.doesNotMatch(source, /coming.?soon/i);
   assert.match(source, /Imagine, Plan, Build, Improve/);
   assert.match(source, /does not operate equipment/);
   assert.match(source, /Get project updates/);
   assert.doesNotMatch(source, /Try Nyles/);
+  const airs = readFileSync("app/airs/page.tsx", "utf8");
+  assert.match(airs, /eyebrow="Flowst Airs"/);
+  assert.doesNotMatch(airs, /coming.?soon|product-launch-status/i);
 });
 
 test("Nyles project chapters do not leak into School, Home, or Canvas", () => {

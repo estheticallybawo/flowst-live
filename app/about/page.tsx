@@ -3,9 +3,9 @@ import { SiteShell } from "@/components/marketing/SiteShell";
 import { ClosingStatement, Eyebrow } from "@/components/marketing/Primitives";
 
 export const metadata: Metadata = {
-  title: "About Flowst and SILT",
+  title: "About Flowst & The Flowst Experience",
   description:
-    "Why SILT is building Flowst with teenagers in mind: clearer understanding, useful evidence for teachers, and a community for continued learning and exploration.",
+    "Our mission is to raise the ceiling on what’s possible with AI + Human collaboration for the next generation: inspiring curiosity, wide exposure, and cross-disciplinary co-creation.",
 };
 
 const beliefs = [
@@ -42,23 +42,23 @@ const beliefs = [
 const functions = [
   {
     number: "01",
-    title: "SILT Research",
-    copy: "Produces evidence and insight by studying learning science, human-AI interaction, project-based learning, assessment, personalization, and learning infrastructure.",
+    title: "Broad Exposure",
+    copy: "Opening windows into diverse industries—from fashion and space exploration to agriculture, healthcare, and entertainment—so learners see what is already possible.",
   },
   {
     number: "02",
-    title: "SILT Labs",
-    copy: "Turns research questions into experiments and prototypes that can inform Flowst and Pebbles over time.",
+    title: "Cross-Disciplinary Thinking",
+    copy: "Helping learners connect ideas across boundaries, cultivating the versatile curiosity of modern generalists who can imagine novel solutions.",
   },
   {
     number: "03",
-    title: "Flowst",
-    copy: "Builds AI-supported learning systems, teacher tools, learning agents, assessment, and personalization across School, Home, Canvas, and Projects,beginning with personalized feedback at scale.",
+    title: "Flowst Platform",
+    copy: "Our AI-native multi-agent learning platform across School, Home, Canvas, and Projects, where learners move from passive consumption to deep understanding.",
   },
   {
     number: "04",
-    title: "Pebbles",
-    copy: "Creates real-world learning networks and experiences through planned and emerging initiatives such as Pebbles Network, Studios, Club, Experiences, Farms, and WeArePebbles.",
+    title: "Experiential Co-Creation",
+    copy: "Real-world project-based learning and creative challenges that give young people the confidence to build, question, and co-create with AI.",
   },
 ] as const;
 
@@ -68,12 +68,12 @@ const principles = [
     copy: "AI extends human capability; people retain oversight and authority over consequential decisions.",
   },
   {
-    title: "Infrastructure partnerships",
-    copy: "SILT works through existing education, community, and sector infrastructure.",
+    title: "Curiosity before career decisions",
+    copy: "Before young people can meaningfully co-create with AI, they need opportunities to discover what they care about and what they are capable of.",
   },
   {
     title: "Built from the Global South",
-    copy: "Built in Nigeria with Africa in mind while developing approaches relevant across the Global South.",
+    copy: "Built in Nigeria with Africa in mind while developing approaches relevant across the Global South and the world.",
   },
 ] as const;
 
@@ -81,16 +81,16 @@ export default function AboutPage() {
   return (
     <SiteShell>
       <section className="about-hero marketing-container">
+        <Eyebrow>The Flowst Experience</Eyebrow>
         <h1>
-          What makes Flowst <strong>different</strong>
+          Our <strong>Mission</strong>
         </h1>
         <p>
-          SILT is building Flowst with teenagers in mind. Finishing a lesson or
-          getting an answer right doesn’t always show how each learner is
-          thinking. We want to help young people explain their understanding and
-          teachers interpret that evidence, with a community where learners,
-          parents, and educators can ask questions, explore ideas, and keep
-          learning alongside one another.
+          To raise the ceiling on what’s possible with AI + Human collaboration for
+          the next generation. We are building experiences that inspire curiosity
+          in the first place—expanding young people&apos;s exposure across diverse
+          industries, helping them connect ideas across disciplines, and empowering them
+          to imagine, build, and co-create what’s next.
         </p>
         <nav
           className="about-hero__pagination"
@@ -110,40 +110,35 @@ export default function AboutPage() {
 
       <section
         className="about-institute marketing-container"
-        id="silt-institute"
-        aria-labelledby="silt-institute-title"
+        id="the-flowst-experience"
+        aria-labelledby="the-flowst-experience-title"
       >
         <div className="about-institute__lead">
-          <Eyebrow> About SILT</Eyebrow>
-          <h2 id="silt-institute-title">
-            Research in Education for an AI-embedded world.
+          <Eyebrow>About The Flowst Experience</Eyebrow>
+          <h2 id="the-flowst-experience-title">
+            “Jacks of all trades, can be a master of one.”
           </h2>
           <p>
-            <a
-              href="https://silt-institute.com"
-              target="_blank"
-              rel="noreferrer"
-            >
-              SILT
-            </a>{" "}
-            (Systems for Integrated Learning Technologies) is an
-            interdisciplinary research-led team dedicated to improving how
-            people learn in preparation for an AI-embedded world.
+            <strong>The Flowst Experience</strong> is the umbrella company behind Flowst,
+            dedicated to preparing the next generation of AI-native builders.
           </p>
           <p>
-            Through SILT Research and SILT Labs, the explores learning science,
-            human-AI interaction, and learning infrastructure to support and
-            strengthen existing education systems.
+            We’re entering a world where knowledge of one area of specialization may no longer be enough.
+            Not because specialization has lost its value, but because the ability to connect knowledge across
+            disciplines is becoming increasingly important. AI is making it possible to explore and build things
+            that previously required years of specialized training or entire teams.
           </p>
           <p>
-            SILT is developing practical applications of this work through
-            Flowst, its multi-agent learning platform, and Pebbles, its network
-            of immersive and experiential learning initiatives.
+            You can only explore possibilities you’re aware of, or curious enough to discover. And that awareness
+            comes from exposure: exposure to different industries, ideas, discoveries, technologies, and the people
+            already doing interesting things in those spaces. That is why The Flowst Experience exists—to provide the
+            exposure, curiosity, and experiences young people need before making career decisions, so they can discover
+            what exists, what’s possible, and where they might contribute something new.
           </p>
         </div>
         <div
           className="about-institute__model"
-          aria-label="Four connected SILT functions"
+          aria-label="Four connected functions of The Flowst Experience"
         >
           {functions.map((item) => (
             <article key={item.title}>
@@ -163,18 +158,16 @@ export default function AboutPage() {
           ))}
         </div>
         <div className="about-institute__status">
-          <Eyebrow>Our mission</Eyebrow>
+          <Eyebrow>Our conviction</Eyebrow>
           <h3>
-            Build intelligent systems that are a safe and supportive part of
-            learning.
+            The future of AI-native building isn’t just about knowing how to use AI.
+            It’s about having enough curiosity, exposure, and imagination to know what to do with it.
           </h3>
           <p>
-            Our mission is to explore how AI can be implemented and orchestrated
-            safely, responsibly, and age-appropriately as a supportive layer for
-            junior and senior secondary education and lifelong learning. We aim
-            to strengthen existing educational structures, educators,
-            institutions, and human judgment as people prepare for an
-            AI-embedded world.
+            Our mission at The Flowst Experience is to explore how AI can be implemented and orchestrated
+            safely, responsibly, and age-appropriately as a supportive layer for junior and senior secondary
+            education and lifelong learning. We aim to inspire genuine curiosity, widen young people&apos;s exposure
+            to what exists, and give them the confidence and judgment to co-create meaningfully with AI.
           </p>
         </div>
       </section>
@@ -216,45 +209,44 @@ export default function AboutPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/assets/esther.jpg"
-            alt="Esther Bawo Tsotso, founder of SILT    and creator of Flowst and Pebbles"
+            alt="Esther Bawo Tsotso, founder of The Flowst Experience and creator of Flowst"
           />
         </div>
         <div className="about-founder__copy">
           <Eyebrow>The founder story</Eyebrow>
-          <h2>It began with the gap between recognition and explanation.</h2>
+          <h2>From radio host to software engineer: the power of knowing a little about everything.</h2>
           <p>
-            SILT grew from Esther Bawo Tsotso's experiences across teaching,
-            media, software engineering, and learning technology. As a computer
-            tutor and classroom teacher, she saw how differently people build
-            understanding; years in broadcasting showed her what it takes to
-            translate complex information clearly; and returning to technology
-            as a learner, engineer, and product builder gave her a new vantage
-            point on how digital tools shape the way people think, learn, and
-            work. As AI became increasingly capable, those experiences converged
-            around a larger question: how should our learning systems evolve so
-            that human capability grows alongside the technologies we create?
+            About a decade ago, when I got my first internship as a radio host, I met people who were surprised by how much I knew about different subjects. One thing that was constantly emphasized was that to become a great radio host, you needed to know a little bit about everything. So I made it a habit to learn beyond broadcasting because I believed the more I knew, the better I could become at what I did.
+          </p>
+          <p>
+            Looking back, especially after life took me in a completely different direction into software engineering, I find it interesting how relevant that principle has become. Only this time, I’m thinking about the next generation of AI-native builders.
+          </p>
+          <p>
+            Having transitioned into software engineering much later, I understand the dedication required to acquire the knowledge necessary to build meaningful products. And while AI is changing how much of that knowledge we need to personally master, I don’t think we should wait until young people are making career decisions before exposing them to the possibilities available to them.
+          </p>
+          <p>
+            For me, knowing a little about many things has influenced how I explore with AI, the connections I make, and how far I’m willing to push the boundaries of what’s possible. The next generation need to have that advantage much earlier.
           </p>
           <div className="about-founder__notes">
             <p>
               <strong>Built from Nigeria</strong>
               <span>
-                Esther is a Nigerian software engineer, former educator, and
+                Esther Bawo Tsotso is a Nigerian software engineer, former educator, and
                 media professional, finishing a Software Engineering degree at
                 Miva Open University.
               </span>
             </p>
             <p>
-              <strong>Built by a learner</strong>
+              <strong>Built by a generalist builder</strong>
               <span>
-                Flowst grew from firsthand experience with self-directed
-                learning, active explanation, and the need for a more supportive
-                path.
+                Knowing a little about many things shapes how Esther explores with AI,
+                bridging disciplines from communications and pedagogy to software systems.
               </span>
             </p>
             <p>
               <strong>Built by a former teacher</strong>
               <span>
-                Past classroom experience shapes Flowst's goals: help young
+                Past classroom experience shapes Flowst&apos;s goals: help young
                 people explain their thinking, give teachers useful evidence of
                 understanding, and make continued learning part of a supportive
                 community.
@@ -265,29 +257,31 @@ export default function AboutPage() {
       </section>
 
       <section className="about-ambition marketing-container">
-        <Eyebrow>The experiential arm</Eyebrow>
-        <h2>Make learning joyful now and memorable for life.</h2>
+        <Eyebrow>The Flowst Experience</Eyebrow>
+        <h2>Experiences that inspire curiosity in the first place.</h2>
         <p>
-          Pebbles is SILT's experiential learning arm. Its planned and emerging
-          initiatives are intended to create formative learning memories and
-          help the next generation associate learning with curiosity,
-          connection, and joyful discovery.
+          How do we expose a child interested in fashion to the possibilities of technology in fashion?
+          Or one fascinated by space to the innovations already happening in space exploration?
+          What about agriculture, healthcare, entertainment, or fields they haven’t discovered yet?
+          How do we help them understand what exists, what’s possible, and where they might contribute something new?
+          The Flowst Experience creates formative encounters that help young people discover what they care about
+          and what they are capable of before they co-create with AI.
         </p>
         <div
           className="about-ambition__path"
-          aria-label="Pebbles experiential learning path"
+          aria-label="The Flowst Experience learning path"
         >
           <span>
             <i>01</i>
-            <strong>Learn deeply</strong>
+            <strong>Discover possibilities</strong>
           </span>
           <span>
             <i>02</i>
-            <strong>Build with confidence</strong>
+            <strong>Connect across disciplines</strong>
           </span>
           <span>
             <i>03</i>
-            <strong>Grow alongside others</strong>
+            <strong>Co-create with AI</strong>
           </span>
         </div>
       </section>

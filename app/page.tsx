@@ -7,6 +7,7 @@ import {
   PageHero,
 } from "@/components/marketing/Primitives";
 import { StudiosShowcase } from "@/components/studios/StudiosShowcase";
+import { BetaButton } from "@/components/marketing/Actions";
 
 export const metadata: Metadata = {
   title: "Flowst | Learning experiences that adapt",
@@ -142,7 +143,7 @@ export default function HomePage() {
       >
         <div className="section-lead">
           <Eyebrow>Who Flowst is for</Eyebrow>
-          <h2 id="audience-title">For curious young people.</h2>
+          <h2 id="audience-title">For curious minds.</h2>
           <p>
             With peers, educators, and parents learning alongside them. A
             dedicated space to explore an interest, work through a question,
@@ -184,19 +185,13 @@ export default function HomePage() {
             next.
           </p>
           <p>
-            Flowst is the debut technology of{" "}
-            <a
-              href="https://silt-institute.com"
-              target="_blank"
-              rel="noreferrer"
-            >
-              SILT
-            </a>
-            , a research-led interdisciplinary team dedicated to improving how
-            people learn.
+            Flowst is created by The Flowst Experience, with a clear mission:
+            to raise the ceiling on what’s possible with AI + Human collaboration
+            for the next generation—sparking their curiosity, expanding their exposure
+            across disciplines, and giving them the imagination to co-create with AI.
           </p>
-          <LinkArrow href="/about#silt-institute">
-            Explore Flowst and SILT
+          <LinkArrow href="/about#the-flowst-experience">
+            Explore The Flowst Experience
           </LinkArrow>
         </div>
       </section>
@@ -244,6 +239,10 @@ export default function HomePage() {
             Community begins with what people choose to share; private
             academic feedback stays private.
           </p>
+          <p>Educators, AI policymakers, parents, school owners, learners, and others are welcome to help shape Flowst. Register your interest in testing and sharing feedback from your perspective.</p>
+          <div className="marketing-actions">
+            <BetaButton source="useflowst.com/home-community-beta" />
+          </div>
         </div>
       </section>
 

@@ -10,8 +10,12 @@ test("Blog and Updates use truthful pre-publication states", () => {
 });
 test("legal, sitemap, robots, and branded not-found routes exist", () => {
   for (const path of ["app/privacy/page.tsx","app/terms/page.tsx","app/sitemap.ts","app/robots.ts","app/not-found.tsx"]) assert.ok(existsSync(path),path);
-  assert.match(readFileSync("app/privacy/page.tsx","utf8"),/legal counsel before deployment/i);
-  assert.match(readFileSync("app/terms/page.tsx","utf8"),/legal counsel before deployment/i);
+});
+test("public legal pages omit internal review banners and date placeholders", () => {
+  for (const path of ["app/privacy/page.tsx","app/terms/page.tsx"]) {
+    const source=readFileSync(path,"utf8");
+    assert.doesNotMatch(source,/legal-review-note|Review gate|\[INSERT DATE\]|working product-specific draft|review before deployment|require legal review|The proposed rules/i,path);
+  }
 });
 test("old multi-agent-assisted positioning is absent from live page sources", () => {
   const paths=["app/page.tsx","app/about/page.tsx","app/school/page.tsx","app/home-learning/page.tsx","app/games/page.tsx","app/agents/page.tsx"];

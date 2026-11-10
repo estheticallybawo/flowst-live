@@ -3,7 +3,7 @@ export interface FaqCategory { title: string; items: readonly FaqItem[]; }
 export const FAQ_CATEGORIES: readonly FaqCategory[] = [
   { title: "Getting Started", items: [
     { question: "What is Flowst?", answer: "Flowst is a dedicated learning platform and community for young people to explore their curiosity, build understanding, and learn with others. AI guidance, educators, and parents support that journey. Teachers use evidence from students' work to assess understanding and decide where support is needed. Parents can support learning beyond class and explore their own interests within the community." },
-    { question: "Can I use Flowst today?", answer: "Flowst is preparing for launch. The initial release will bring together the learning community and a shared learning flow for understanding and feedback. Individual agent workspaces will be introduced progressively within Flowst. Join the launch list to get notified when it is ready." },
+    { question: "Can I use Flowst today?", answer: "Select Get started to open the Flowst app at app.useflowst.com. Features are being introduced progressively; visit the app to see what is available." },
   ]},
   { title: "School", items: [
     { question: "Does Flowst replace teachers?", answer: "No. Teachers define objectives, review what students receive, and make instructional decisions in Flowst School." },
@@ -29,6 +29,6 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
   ]},
   { title: "Privacy and Data", items: [
     { question: "Are Canvas creations public?", answer: "Academic learning evidence is private, and Canvas creations are private by default. Joining the community does not give parents or other members automatic access to a learner's private academic feedback. Creative work is shared only through an intentional, consent-aware experience." },
-    { question: "Is the Privacy page final legal advice?", answer: "No. The published draft must receive legal review before the expanded product is deployed." },
+    { question: "Where can I read the Privacy notice or ask a question?", answer: "You can read how Flowst handles personal information at useflowst.com/privacy. For privacy questions or data requests, email info@useflowst.com." },
   ]},
 ];

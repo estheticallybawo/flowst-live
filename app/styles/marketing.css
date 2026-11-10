@@ -91,17 +91,21 @@
   justify-content: flex-end;
   gap: 1.1rem;
   flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .site-nav__groups {
   display: flex;
   align-items: center;
   gap: .1rem;
+  min-width: 0;
 }
 
 .nav-group {
   position: relative;
   padding-block: .55rem;
+  min-width: 0;
 }
 
 .nav-group__trigger,
@@ -116,6 +120,7 @@
   display: flex;
   align-items: center;
   gap: .3rem;
+  white-space: nowrap;
 }
 
 .nav-group__trigger:hover,
@@ -142,13 +147,26 @@
   opacity: 0;
   visibility: hidden;
   transform: translateY(-5px);
-  transition: opacity .16s ease, transform .16s ease, visibility .16s;
+  transition: opacity 160ms cubic-bezier(.23, 1, .32, 1), transform 160ms cubic-bezier(.23, 1, .32, 1), visibility 160ms;
+  box-sizing: border-box;
+  max-width: calc(100vw - 3rem);
+  transform-origin: top left;
+}
+
+.site-nav__groups > .nav-group:last-of-type .nav-dropdown {
+  left: auto;
+  right: 0;
+  transform-origin: top right;
 }
 
 .nav-dropdown.is-open {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+
+.nav-group:focus-within .nav-dropdown {
+  transition: none;
 }
 
 .nav-dropdown a,
@@ -193,14 +211,36 @@
 }
 
 .nav-notify {
-  border: 1px solid rgba(88, 89, 90, .2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  border: 0;
   border-radius: 16px;
   background: #2e2f30;
   color: white;
   padding: .82rem 1.12rem;
   font: 600 .9rem/1 var(--font-body);
   cursor: pointer;
-  box-shadow: 0 12px 24px rgba(38, 40, 44, .16);
+  white-space: nowrap;
+  transition: background-color 160ms ease, transform 160ms cubic-bezier(.23, 1, .32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-notify:hover {
+    background: #454748;
+  }
+}
+
+.nav-notify:active {
+  transform: scale(.98);
+}
+
+.nav-notify:focus-visible:active {
+  transform: none;
 }
 
 .mobile-menu-toggle {
@@ -1292,8 +1332,8 @@
 
   .mobile-menu-toggle {
     display: inline-grid;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     place-items: center;
     padding: 0;
     color: var(--color-foreground);
@@ -1318,6 +1358,7 @@
     box-sizing: border-box;
     overflow-y: auto;
     overscroll-behavior: contain;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .site-navigation.is-open {
@@ -1327,6 +1368,7 @@
 
   .site-nav__groups {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     gap: .08rem;
   }
@@ -1340,7 +1382,7 @@
     width: 100%;
     box-sizing: border-box;
     justify-content: space-between;
-    min-height: 42px;
+    min-height: 44px;
     padding: .68rem .72rem;
   }
 
@@ -1361,6 +1403,8 @@
     background: #f5f8fd;
     margin: .1rem .2rem .35rem;
     padding: .35rem;
+    min-width: 0;
+    max-width: none;
   }
 
   .nav-dropdown.is-open {
@@ -1370,6 +1414,8 @@
   .nav-dropdown a,
   .nav-dropdown__upcoming {
     padding: .62rem .68rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .nav-notify {
@@ -5092,7 +5138,7 @@
     justify-content: flex-start;
   }
 }
-/* SILT INSTITUTE : institutional hierarchy and operating model. */
+/* THE FLOWST EXPERIENCE : institutional hierarchy and operating model. */
 .about-institute {
   padding-block: clamp(6rem, 10vw, 10rem);
   scroll-margin-top: 7rem;

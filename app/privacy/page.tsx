@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/marketing/SiteShell";
 import { PageHeader } from "@/components/marketing/Primitives";
-export const metadata: Metadata = { title: "Privacy | Flowst", description: "Draft Flowst privacy notice for review before deployment." };
+export const metadata: Metadata = { title: "Privacy | Flowst", description: "Flowst privacy notice for its website and learning experiences." };
 export default function PrivacyPage() { return <SiteShell>
   <PageHeader title="Privacy at Flowst." intro="How Flowst intends to collect, use, protect, and separate information across its website and learning experiences." />
   <article className="legal-copy marketing-container">
-    <p className="legal-review-note"><strong>Review gate:</strong> This is a working product-specific draft. Effective date: [INSERT DATE]. It must be reviewed by qualified legal counsel before deployment.</p>
     <h2>1. Scope</h2><p>This notice covers the Flowst marketing website, waitlist, support requests, current learning demo, and the planned School, Home, Canvas, and Projects experiences.</p>
     <h2>2. Information we collect</h2><p>Depending on the experience, Flowst may collect contact details, organization information, support messages, device and usage data, curriculum material provided by authorized users, learning interactions, responses, feedback, and progress evidence.</p>
     <h2>3. Why we use it</h2><p>We use information to provide requested experiences, respond to support, maintain security, improve accessibility and product quality, deliver notifications users request, and adapt learning within stated objectives.</p>

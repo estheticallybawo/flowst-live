@@ -4,7 +4,7 @@ export type LeadType = "notify" | "demo" | "contact" | "feature_request";
 interface BaseLead { type: LeadType; name?: string; email: string; source: string; createdAt: string; }
 export interface NotifyLead extends BaseLead { type: "notify"; }
 export interface DemoLead extends BaseLead { type: "demo"; organization?: string; role?: string; audienceSize?: string; message?: string; }
-export interface ContactLead extends BaseLead { type: "contact"; name: string; reason: string; organization?: string; message: string; privacyAccepted: true; }
+export interface ContactLead extends BaseLead { type: "contact"; name: string; reason: string; organization?: string; profession?: string; interests?: string; message: string; privacyAccepted: true; }
 export interface FeatureRequestLead extends BaseLead { type: "feature_request"; name: string; productArea: string; problem: string; proposedImprovement: string; beneficiaries: string; importance: string; supportingDetail?: string; privacyAccepted: true; }
 export type LeadPayload = NotifyLead | DemoLead | ContactLead | FeatureRequestLead;
 
@@ -65,7 +65,13 @@ async function sendWelcome(payload: NotifyLead) {
 }
 
 function supportRows(payload: ContactLead | FeatureRequestLead): Array<[string,string]> {
-  if (payload.type === "contact") return [["Type","Contact"],["Name",payload.name],["Email",payload.email],["Reason",payload.reason],["Organization",payload.organization ?? ", "],["Message",payload.message],["Source",payload.source],["Created",payload.createdAt]];
+  if (payload.type === "contact") {
+    const rows: Array<[string,string]> = [["Type","Contact"],["Name",payload.name],["Email",payload.email],["Reason",payload.reason]];
+    if (payload.profession) rows.push(["Role or profession",payload.profession]);
+    if (payload.interests) rows.push(["Interests",payload.interests]);
+    rows.push(["Organization",payload.organization ?? ", "],["Message",payload.message],["Source",payload.source],["Created",payload.createdAt]);
+    return rows;
+  }
   return [["Type","Feature request"],["Name",payload.name],["Email",payload.email],["Product area",payload.productArea],["Problem",payload.problem],["Proposed improvement",payload.proposedImprovement],["Beneficiaries",payload.beneficiaries],["Importance",payload.importance],["Supporting detail",payload.supportingDetail ?? ", "],["Source",payload.source],["Created",payload.createdAt]];
 }
 
@@ -128,7 +134,7 @@ export async function POST(request: Request) {
   if (type === "contact") {
     const reason = required(body,"reason",100), message = required(body,"message",3000);
     if (!reason || !message) return Response.json({ ok:false, error:"A reason and message are required." }, { status:400 });
-    payload = { ...base(body,type,email), type, name, reason, organization:clean(body.organization,150), message, privacyAccepted:true };
+    payload = { ...base(body,type,email), type, name, reason, organization:clean(body.organization,150), profession:clean(body.profession,150), interests:clean(body.interests,2000), message, privacyAccepted:true };
   } else {
     const productArea=required(body,"productArea",100), problem=required(body,"problem",2000), proposedImprovement=required(body,"proposedImprovement",2000), beneficiaries=required(body,"beneficiaries",300), importance=required(body,"importance",100);
     if (!productArea || !problem || !proposedImprovement || !beneficiaries || !importance) return Response.json({ ok:false, error:"Please complete every required feature-request field." }, { status:400 });

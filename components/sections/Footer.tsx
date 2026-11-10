@@ -6,7 +6,7 @@ import {
   XLogo,
   YoutubeLogo,
 } from "@phosphor-icons/react/dist/ssr";
-import { NotifyButton } from "@/components/marketing/Actions";
+import { GetStartedButton } from "@/components/marketing/Actions";
 import { LEGAL_LINKS } from "@/lib/navigation";
 import { STUDIOS_CHANNEL } from "@/lib/studios";
 
@@ -63,9 +63,9 @@ export function Footer() {
         </div>
 
         <div className="site-footer__cta">
-          <h2>Stay updated</h2>
-          <p>Be the first to know when we launch</p>
-          <NotifyButton source="useflowst.com/footer" label="Join the launch list" />
+          <h2>Keep learning.</h2>
+          <p>Explore your curiosity with Flowst.</p>
+          <GetStartedButton source="useflowst.com/footer" />
         </div>
       </div>
 
@@ -77,13 +77,13 @@ export function Footer() {
         ))}
       </nav>
         <hr className="site-footer__line"/>
-      <div className="site-footer__wordmark" aria-label="Flowst by SILT. All rights reserved.">
+      <div className="site-footer__wordmark" aria-label="Flowst by The Flowst Experience. All rights reserved.">
         <span>FLOWST</span>
-          <small>Built by <a href="https://silt-institute.com" target="_blank" rel="noreferrer">SILT</a></small>
+        <small>Part of The Flowst Experience</small>
       </div>
 
       <div className="site-footer__bottom">
-        <span>© {year} Flowst by <a href="https://silt-institute.com" target="_blank" rel="noreferrer">SILT</a>. All rights reserved.</span>
+        <span>© {year} Flowst by The Flowst Experience Inc. All rights reserved.</span>
         <div className="site-footer__legal">
           <Link href="/sitemap">Sitemap</Link>
           {LEGAL_LINKS.map((item) => (

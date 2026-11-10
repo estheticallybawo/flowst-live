@@ -8,14 +8,14 @@ const homepage = readFileSync("app/page.tsx", "utf8");
 const navigation = readFileSync("lib/navigation.ts", "utf8");
 const styles = readFileSync("app/styles/marketing.css", "utf8");
 
-test("footer presents the contact lead and launch-list action", () => {
+test("footer presents the contact lead and app action", () => {
   assert.match(footer, /Helping students learn thoughtfully in a world shaped by AI\./);
   assert.match(footer, /href="mailto:info@useflowst\.com"/);
   assert.match(footer, />\s*info@useflowst\.com\s*</);
-  assert.match(footer, /<h2>Stay updated<\/h2>/);
-  assert.match(footer, /Be the first to know when we launch/);
+  assert.match(footer, /<h2>Keep learning\.<\/h2>/);
+  assert.match(footer, /Explore your curiosity with Flowst\./);
   assert.match(footer, /source="useflowst\.com\/footer"/);
-  assert.match(footer, /label="Join the launch list"/);
+  assert.match(footer, /<GetStartedButton source="useflowst\.com\/footer" \/>/);
 });
 
 test("footer links to the homepage sections and Flowst Studios", () => {
@@ -37,7 +37,7 @@ test("footer links to the homepage sections and Flowst Studios", () => {
   assert.doesNotMatch(footer, /<details|<summary|site-footer__nav-items/);
 });
 
-test("footer exposes five labeled social links and the SILT legal finish", () => {
+test("footer exposes five labeled social links and The Flowst Experience legal finish", () => {
   for (const link of [
     "https://www.instagram.com/use_flowst/",
     "https://www.linkedin.com/company/useflowst/",
@@ -50,12 +50,11 @@ test("footer exposes five labeled social links and the SILT legal finish", () =>
   assert.equal(STUDIOS_CHANNEL.url, "https://www.youtube.com/@useflowst");
   assert.match(footer, /label: "YouTube", href: STUDIOS_CHANNEL\.url, Icon: YoutubeLogo/);
 
-  assert.match(footer, /target="_blank"/);
-  assert.match(footer, /rel="noreferrer"/);
-  assert.match(footer, /aria-label="Flowst by SILT INSTITUTE\s*"/);
-  assert.match(footer, /Flowst by SILT INSTITUTE\s*\. All rights reserved\./);
+  assert.match(footer, /aria-label="Flowst by The Flowst Experience\. All rights reserved\."/);
   assert.match(footer, /<span>FLOWST<\/span>/);
-  assert.match(footer, /<small>Built by <a href="https:\/\/silt-institute\.com" target="_blank" rel="noreferrer">SILT INSTITUTE<\/a><\/small>/);
+  assert.match(footer, /<small>Part of The Flowst Experience<\/small>/);
+  assert.match(footer, /© \{year\} Flowst by The Flowst Experience Inc\. All rights reserved\./);
+  assert.doesNotMatch(footer, /SILT/);
   assert.match(navigation, /href: "\/privacy"/);
   assert.match(navigation, /href: "\/terms"/);
 });

@@ -6,7 +6,7 @@ import { NotifyButton } from "@/components/marketing/Actions";
 
 export const metadata: Metadata = {
   title: "Flowst Airs | Build verbal intelligence through spoken practice",
-  description: "A coming-soon spoken-practice experience for independent adult learners. Plan with Misu, practise aloud with Amina, and reflect with Kai.",
+  description: "A spoken-practice experience for independent adult learners. Plan with Misu, practise aloud with Amina, and reflect with Kai.",
   alternates: { canonical: "/airs" },
 };
 
@@ -108,7 +108,7 @@ export default function AirsPage() {
       <ProductEditorialLayout
         product="airs"
         productName="Flowst Airs"
-        eyebrow="Flowst Airs · Coming soon"
+        eyebrow="Flowst Airs"
         title="Give your thoughts"
         accent="a stronger voice."
         intro="Build verbal intelligence through guided spoken practice. For independent adult learners who want to understand their material, express their thinking, and speak with greater confidence."
@@ -118,7 +118,6 @@ export default function AirsPage() {
         chapters={chapters}
       />
       <section className="airs-launch marketing-container" aria-labelledby="airs-launch-title">
-        <span className="product-launch-status">Coming soon</span>
         <h2 id="airs-launch-title">Give your next idea a voice.</h2>
         <p>We're preparing the Flowst Airs launch. Get notified when this spoken-practice experience becomes available.</p>
         <div className="marketing-actions">

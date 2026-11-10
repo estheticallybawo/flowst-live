@@ -11,6 +11,7 @@
 @import './styles/base.css';
 @import './styles/marketing.css';
 @import './styles/studios.css';
+@import './styles/partnerships.css';
 
 /* ---- Marketing layout helpers (from the prototype's inline <style>) ----
    NOTE: the prototype relied on the default content-box sizing (several
