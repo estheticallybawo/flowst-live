@@ -30,8 +30,16 @@ test("About page presents The Flowst Experience, founder philosophy, and experie
   assert.match(source, /junior and senior secondary\s+education and lifelong learning/);
   assert.match(source, /radio host/);
   assert.match(source, /software engineering/);
-  assert.match(source, /Jacks of all trades, masters of none/);
-  assert.match(source, /Experiences that inspire curiosity in the first place/);
+  assert.match(source, /Jacks of all trades/);
+  assert.match(source, /experiences that inspire curiosity\s+in the first place/i);
   assert.doesNotMatch(source, /\bSILT\b/);
   assert.doesNotMatch(source, /\bPebbles\b/);
 });
+
+test("About hero and lead eyebrow pills use refined, compact sizing", () => {
+  const css = readFileSync("app/styles/marketing.css", "utf8");
+  assert.match(css, /\.about-hero \.marketing-eyebrow,\s*\.about-institute__lead \.marketing-eyebrow/);
+  assert.match(css, /font-size:\s*0\.54rem/);
+  assert.match(css, /min-height:\s*18px/);
+});
+

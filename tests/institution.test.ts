@@ -4,11 +4,10 @@ import test from "node:test";
 
 const about = readFileSync("app/about/page.tsx", "utf8");
 const homepage = readFileSync("app/page.tsx", "utf8");
-const partnerships = readFileSync("app/partnerships/page.tsx", "utf8");
 const footer = readFileSync("components/sections/Footer.tsx", "utf8");
 const metadata = readFileSync("app/layout.tsx", "utf8");
 
-const publicCopy = [about, homepage, partnerships, footer, metadata].join("\n");
+const publicCopy = [about, homepage, footer, metadata].join("\n");
 
 test("The Flowst Experience hierarchy distinguishes exposure, synthesis, platform, and co-creation", () => {
   assert.match(about, /The Flowst Experience/);

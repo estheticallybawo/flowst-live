@@ -37,7 +37,7 @@ test("footer links to the homepage sections and Flowst Studios", () => {
   assert.doesNotMatch(footer, /<details|<summary|site-footer__nav-items/);
 });
 
-test("footer exposes five labeled social links and The Flowst Experience legal finish", () => {
+test("footer exposes four labeled social links and The Flowst Experience legal finish", () => {
   for (const link of [
     "https://www.instagram.com/use_flowst/",
     "https://www.linkedin.com/company/useflowst/",
