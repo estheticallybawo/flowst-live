@@ -35,7 +35,7 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
       { label: "At school", href: "/school", description: "Teacher-led classroom learning within Flowst." },
       { label: "At home", href: "/home-learning", description: "Continue learning beyond the classroom." },
       { label: "How Flowst adapts", href: "/how-flowst-adapts", description: "See how evidence shapes the next experience." },
-      { label: "Blog", href: "/blog", description: "Ideas about learning, teaching, and thoughtful AI." },
+      { label: "Articles", href: "/articles", description: "Perspectives and inside thoughts on learning, AI, and human potential." },
       { label: "Flowst Studios", href: "/#flowst-studios", description: "Watch the agents teach, explore ideas, and tell stories." },
       { label: "Product Updates", href: "/updates", description: "Follow what is changing across Flowst." },
     ],

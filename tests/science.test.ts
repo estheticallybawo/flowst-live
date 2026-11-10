@@ -3,14 +3,16 @@ import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { NAVIGATION_GROUPS } from "../lib/navigation.ts";
 import { FEATURES } from "../lib/features.ts";
+
 test("navigation exposes Features, Explore, Intelligence, and Support groups", () => {
   assert.deepEqual(NAVIGATION_GROUPS.map((group)=>group.label),["Features","Explore","Intelligence","Support"]);
   assert.deepEqual(NAVIGATION_GROUPS[0].items.map((item)=>item.label),["Understanding and feedback","Learning community","Agent workspaces","Canvas with Neo","Projects with Nyles","Airs"]);
-  assert.deepEqual(NAVIGATION_GROUPS[1].items.map((item)=>item.label),["At school","At home","How Flowst adapts","Blog","Flowst Studios","Product Updates"]);
+  assert.deepEqual(NAVIGATION_GROUPS[1].items.map((item)=>item.label),["At school","At home","How Flowst adapts","Articles","Flowst Studios","Product Updates"]);
   assert.deepEqual(NAVIGATION_GROUPS[1].items.slice(0,2).map((item)=>item.href),["/school","/home-learning"]);
   assert.deepEqual(NAVIGATION_GROUPS[2].items.map((item)=>item.label),["Misu · Plans","Kyla · Clarifies","Amina · Teaches","Neo · Visualizes","Nyles · Builds","Kai · Interprets"]);
   assert.deepEqual(NAVIGATION_GROUPS[3].items.map((item)=>item.label),["FAQ","Contact Us","Request a Feature","Partnerships"]);
 });
+
 test("Features describes each feature once with its overview destination and no release labels", () => {
   const items = NAVIGATION_GROUPS[0].items;
   assert.equal(new Set(items.map((item) => item.label)).size, 6);
@@ -24,6 +26,7 @@ test("Features describes each feature once with its overview destination and no 
     assert.equal(item.href, feature.overviewHref ?? feature.href, feature.name);
   }
 });
+
 test("every navigation route resolves to a page", () => {
   for (const group of NAVIGATION_GROUPS) for (const item of group.items) {
     const pathname = item.href.split("#")[0];
@@ -32,6 +35,7 @@ test("every navigation route resolves to a page", () => {
     assert.ok(existsSync(direct) || agentProfile, item.href);
   }
 });
+
 test("header and sitemap show feature names without release labels or duplicate products", () => {
   const header = readFileSync("components/sections/Header.tsx", "utf8");
   const sitemap = readFileSync("app/sitemap/page.tsx", "utf8");
@@ -40,6 +44,7 @@ test("header and sitemap show feature names without release labels or duplicate 
   assert.doesNotMatch(header, /item\.status|nav-feature-status/);
   assert.doesNotMatch(sitemap, /item\.status/);
 });
+
 test("header implements accessible dropdown interactions", () => {
   const source=readFileSync("components/sections/Header.tsx","utf8");
   const styles=readFileSync("app/styles/marketing.css","utf8");

@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
-test("Blog and Updates use truthful pre-publication states", () => {
-  const blog=readFileSync("app/blog/page.tsx","utf8");
+test("Articles and Updates use truthful states", () => {
+  const articles=readFileSync("app/articles/page.tsx","utf8");
   const updates=readFileSync("app/updates/page.tsx","utf8");
-  assert.match(blog,/first articles are being prepared/i);
+  assert.match(articles,/Articles &amp; <strong>Perspectives<\/strong>/i);
   assert.match(updates,/publish updates when the work ships/i);
-  assert.equal(existsSync("app/blog/[slug]/page.tsx"),false);
+  assert.equal(existsSync("app/articles/[slug]/page.tsx"),true);
 });
 test("legal, sitemap, robots, and branded not-found routes exist", () => {
   for (const path of ["app/privacy/page.tsx","app/terms/page.tsx","app/sitemap.ts","app/robots.ts","app/not-found.tsx"]) assert.ok(existsSync(path),path);

@@ -1,11 +1,5 @@
-import type { Metadata } from "next";
-import { SiteShell } from "@/components/marketing/SiteShell";
-import { ClosingStatement, PageHeader } from "@/components/marketing/Primitives";
-export const metadata: Metadata = { title: "Flowst Blog | Learning, teaching, and thoughtful AI", description: "Ideas from Flowst about adaptive learning, teaching, active practice, and responsible AI." };
-export default function BlogPage() { return <SiteShell>
-  <PageHeader title="Ideas for learning that moves." intro="The Flowst Blog will explore active learning, teacher authority, adaptive systems, cognitive play, accessibility, and responsible uses of AI in education." />
-  <section className="marketing-container"><div className="empty-state"><p className="marketing-eyebrow marketing-eyebrow--amber">In preparation</p><h2>The first articles are being prepared.</h2><p>We will publish the first article when it is ready. Join the notification list to hear when it goes live.</p></div></section>
-  <ClosingStatement title="Be there for the first article." copy="Get occasional product notes and new articles from Flowst." source="useflowst.com/blog" />
-</SiteShell>; }
+import { redirect } from "next/navigation";
 
-
+export default function BlogRedirectPage() {
+  redirect("/articles");
+}

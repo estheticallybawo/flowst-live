@@ -97,12 +97,8 @@ export default function AboutPage() {
           aria-label="Jump to Flowst beliefs"
         >
           {beliefs.map((belief, index) => (
-            <a
-              href={`#belief-${index + 1}`}
-              key={belief.title}
-              aria-label={`Belief ${index + 1}: ${belief.title}`}
-            >
-              <span>{String(index + 1).padStart(2, "0")}</span>
+            <a href={`#belief-${index + 1}`} key={belief.title}>
+              {String(index + 1).padStart(2, "0")}
             </a>
           ))}
         </nav>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Unbounded, Albert_Sans } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
+import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import "./globals.css";
 const unbounded = Unbounded({
   subsets: ["latin"],
@@ -70,7 +71,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${unbounded.variable} ${albertSans.variable}`}>
-      <body>{children}</body>
+      <body>
+        <LoadingScreen />
+        {children}
+      </body>
     </html>
   );
 }
