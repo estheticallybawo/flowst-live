@@ -77,13 +77,13 @@ export function Footer() {
         ))}
       </nav>
         <hr className="site-footer__line"/>
-      <div className="site-footer__wordmark" aria-label="Flowst by SILT. All rights reserved.">
+      <div className="site-footer__wordmark" aria-label="Flowst by The Flowst Experience. All rights reserved.">
         <span>FLOWST</span>
-          <small>Built by <a href="https://silt-institute.com" target="_blank" rel="noreferrer">SILT</a></small>
+        <small>Part of The Flowst Experience</small>
       </div>
 
       <div className="site-footer__bottom">
-        <span>© {year} Flowst by <a href="https://silt-institute.com" target="_blank" rel="noreferrer">SILT</a>. All rights reserved.</span>
+        <span>© {year} Flowst by The Flowst Experience Inc. All rights reserved.</span>
         <div className="site-footer__legal">
           <Link href="/sitemap">Sitemap</Link>
           {LEGAL_LINKS.map((item) => (

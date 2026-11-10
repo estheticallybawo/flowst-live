@@ -10,30 +10,30 @@ const metadata = readFileSync("app/layout.tsx", "utf8");
 
 const publicCopy = [about, homepage, partnerships, footer, metadata].join("\n");
 
-test("SILT hierarchy distinguishes research, labs, technology, and experiences", () => {
-  assert.match(about, /SILT Research/);
-  assert.match(about, /SILT Labs/);
+test("The Flowst Experience hierarchy distinguishes exposure, synthesis, platform, and co-creation", () => {
+  assert.match(about, /The Flowst Experience/);
+  assert.match(about, /Broad Exposure/);
+  assert.match(about, /Cross-Disciplinary Thinking/);
   assert.match(about, /multi-agent learning platform/);
-  assert.match(about, /experiential learning arm/);
   assert.match(about, /School, Home, Canvas, and Projects/);
   assert.match(about, /project-based learning/);
 });
 
-test("SILT copy keeps mission, geography, and human responsibility clear", () => {
+test("The Flowst Experience copy keeps mission, geography, and human responsibility clear", () => {
   assert.match(about, /Human enhancement/);
   assert.match(about, /people retain oversight and authority/);
-  assert.match(about, /existing education, community, and sector infrastructure/);
+  assert.match(about, /Curiosity before career decisions/);
   assert.match(about, /Built in Nigeria with Africa in mind/);
   assert.match(about, /Global South/);
   assert.match(about, /Our mission/);
-  assert.match(about, /implemented and orchestrated safely/);
+  assert.match(about, /implemented and orchestrated\s+safely/);
   assert.match(about, /age-appropriately/);
-  assert.match(about, /strengthen existing educational structures/);
 });
 
-test("public framing no longer makes Flowst a Pebbles product", () => {
-  assert.doesNotMatch(publicCopy, /Flowst is (?:the )?(?:first )?(?:intelligent )?(?:learning )?product by Pebbles/i);
-  assert.doesNotMatch(publicCopy, /intelligence layer by Pebbles/i);
-  assert.match(footer, /SILT INSTITUTE /);
-  assert.match(partnerships, /Nigeria, Africa, and across the Global South/);
+test("public framing makes Flowst part of The Flowst Experience without SILT or Pebbles", () => {
+  assert.doesNotMatch(publicCopy, /\bSILT\b/);
+  assert.doesNotMatch(publicCopy, /\bPebbles\b/);
+  assert.match(footer, /The Flowst Experience/);
+  assert.match(homepage, /The Flowst Experience/);
+  assert.match(about, /The Flowst Experience/);
 });

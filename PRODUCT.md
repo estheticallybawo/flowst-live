@@ -31,7 +31,7 @@ Curious, supportive, thoughtful. Explain the purpose through concrete learning s
 - Make people and purpose clear before technical detail.
 - Describe workload reduction as a design goal and keep teacher decisions explicit.
 - Distinguish confirmed partners from invitations to future partners.
-- Keep existing URLs, contact routes, signup infrastructure, and institutional attribution.
+- Keep existing URLs, contact routes, signup infrastructure, and institutional attribution under The Flowst Experience.
 
 ## Accessibility & Inclusion
 
