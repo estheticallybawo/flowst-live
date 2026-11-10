@@ -16,14 +16,7 @@ const AGENT_PILL_COLORS: Record<AgentId, PillColor> = {
 
 function AgentPill({ agentId, children }: { agentId: AgentId; children: React.ReactNode }) {
   return (
-    <Pill
-      color={AGENT_PILL_COLORS[agentId]}
-      style={{
-        fontSize: "0.8125rem",
-        padding: "0.34rem 0.75rem",
-        lineHeight: 1,
-      }}
-    >
+    <Pill color={AGENT_PILL_COLORS[agentId]}>
       {children}
     </Pill>
   );

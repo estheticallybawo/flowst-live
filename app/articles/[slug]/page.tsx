@@ -121,7 +121,7 @@ function ArticleOneContent() {
           </p>
           <p>
             We forget that a slow, deeply felt human insight—born from lived experience, empathy,
-            doubt, and joy—can hold infinitely more profound wisdom than a billion hyper-optimized,
+            doubt, and joy an hold infinitely more profound wisdom than a billion hyper-optimized,
             statistically probable AI outputs.
           </p>
         </div>

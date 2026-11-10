@@ -74,7 +74,7 @@ export function Hero() {
 
           }}>
             Flowst</h1>
-          <div style={{ marginTop: "2.5rem", display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "center" }}>
+          <div >
             <Button
               variant="ghost"
               href={FLOWST_APP_URL}
@@ -91,6 +91,10 @@ export function Hero() {
               }}
             >
               Get started
+            </Button>
+            <Button              href="/partnerships"
+            >
+              Partner with us
             </Button>
           </div>
         </div>

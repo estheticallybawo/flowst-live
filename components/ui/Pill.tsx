@@ -27,15 +27,21 @@ export function Pill({ children, color = "amber", glass = false, style }: PillPr
   return (
     <span
       style={{
-        display: "inline-block",
+        display: "inline-flex",
+        alignItems: "center",
         fontFamily: "var(--font-body)",
-        fontWeight: 600,
+        fontSize: ".64rem",
+        fontWeight: 650,
+        textTransform: "uppercase",
+        letterSpacing: ".075em",
+        minHeight: "22px",
+        boxSizing: "border-box",
         color: "var(--color-foreground)",
         backgroundColor: FILLS[color],
         border: "1px solid rgba(13, 15, 20, 0.08)",
-        borderRadius: "var(--radius-pill)",
-        padding: "0.14em 0.68em",
-        lineHeight: "inherit",
+        borderRadius: "999px",
+        padding: ".2rem .5rem",
+        lineHeight: 1,
         whiteSpace: "nowrap",
         boxShadow: "0 8px 18px rgba(70, 81, 104, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.65)",
         ...(glass

@@ -5,37 +5,37 @@ import { ClosingStatement, Eyebrow } from "@/components/marketing/Primitives";
 export const metadata: Metadata = {
   title: "About Flowst & The Flowst Experience",
   description:
-    "Our mission is to raise the ceiling on what’s possible with AI + Human collaboration for the next generation: inspiring curiosity, wide exposure, and cross-disciplinary co-creation.",
+    "Our mission is to raise the ceiling on what’s possible with AI + Human collaboration for the next generation",
 };
 
 const beliefs = [
   {
     title: "More information is not the same as more understanding.",
-    copy: "People can read, watch, and recognize an answer without being able to explain or use the idea. Flowst is built to help knowledge become something a learner can recall, reason with, and apply.",
+    copy: "Recognizing an answer is not the same as understanding it. Flowst helps learners reason through ideas and put them into practice.",
   },
   {
     title: "Adaptation should respond to a learner, not define them.",
-    copy: "Flowst responds to what someone recalls, explains, applies, and needs help with. A difficult moment can shape the next experience, but it should never become a permanent label about who that learner is.",
+    copy: "A difficult moment should shape the next question, not become a permanent label about who a student is.",
   },
   {
     title: "Teachers should gain reach without giving away authority.",
-    copy: "In Flowst School, teachers choose the curriculum and objectives, review what students receive, and decide what happens next. AI can help prepare and adapt; the teacher continues to govern.",
+    copy: "Teachers choose objectives and govern the classroom; AI supports preparation, adaptation, and deeper insight.",
   },
   {
     title: "A score does not show the whole learning process.",
-    copy: "Recall, explanation, reasoning, application, misconceptions, and the support a learner used can tell a richer story of progress. That evidence should help people make a better next decision, not sort learners into boxes.",
+    copy: "Reasoning, explanation, and misconceptions reveal a richer story of growth than any single score.",
   },
   {
     title: "AI should support human judgment.",
-    copy: "Flowst gives each agent a specific responsibility and clear boundaries. Consequential decisions remain with the learner, teacher, school, guardian, or community that should hold them.",
+    copy: "Flowst agents have clear boundaries. Consequential decisions always remain with learners, teachers, and guardians.",
   },
   {
     title: "Learning data should stay private and limited to its purpose.",
-    copy: "Academic evidence should not become public entertainment. Flowst keeps private learning records and Canvas creations bounded by purpose, consent, and what each experience genuinely needs.",
+    copy: "Academic progress should never be public entertainment. Private learning records remain strictly protected.",
   },
   {
     title: "Learning should continue when the setting changes.",
-    copy: "Learning can continue beyond a lesson through questions, conversation, creative work, and playful exploration. Flowst is being built to connect that learning with a community where learners, parents, and educators can explore ideas alongside one another, with more agent-guided features introduced over time.",
+    copy: "Curiosity shouldn't stop at the classroom door. We connect learning across school, home, and community.",
   },
 ] as const;
 
@@ -62,21 +62,6 @@ const functions = [
   },
 ] as const;
 
-const principles = [
-  {
-    title: "Human enhancement",
-    copy: "AI extends human capability; people retain oversight and authority over consequential decisions.",
-  },
-  {
-    title: "Curiosity before career decisions",
-    copy: "Before young people can meaningfully co-create with AI, they need opportunities to discover what they care about and what they are capable of.",
-  },
-  {
-    title: "Built from the Global South",
-    copy: "Built in Nigeria with Africa in mind while developing approaches relevant across the Global South and the world.",
-  },
-] as const;
-
 export default function AboutPage() {
   return (
     <SiteShell>
@@ -86,11 +71,8 @@ export default function AboutPage() {
           Our <strong>Mission</strong>
         </h1>
         <p>
-          To raise the ceiling on what’s possible with AI + Human collaboration for
-          the next generation. We are building experiences that inspire curiosity
-          in the first place—expanding young people&apos;s exposure across diverse
-          industries, helping them connect ideas across disciplines, and empowering them
-          to imagine, build, and co-create what’s next.
+          Is to raise the ceiling on what’s possible with AI + Human collaboration for
+          the next generation.
         </p>
         <nav
           className="about-hero__pagination"
@@ -119,17 +101,9 @@ export default function AboutPage() {
             dedicated to preparing the next generation of AI-native builders.
           </p>
           <p>
-            We’re entering a world where knowledge of one area of specialization may no longer be enough.
-            Not because specialization has lost its value, but because the ability to connect knowledge across
-            disciplines is becoming increasingly important. AI is making it possible to explore and build things
-            that previously required years of specialized training or entire teams.
-          </p>
-          <p>
-            You can only explore possibilities you’re aware of, or curious enough to discover. And that awareness
-            comes from exposure: exposure to different industries, ideas, discoveries, technologies, and the people
-            already doing interesting things in those spaces. That is why The Flowst Experience exists—to provide the
-            exposure, curiosity, and experiences young people need before making career decisions, so they can discover
-            what exists, what’s possible, and where they might contribute something new.
+            In an AI-augmented world, deep specialization alone is no longer enough.
+            The greatest advantage belongs to versatile generalists who can connect knowledge across
+            disciplines, discover possibilities early, and imagine novel solutions.
           </p>
         </div>
         <div
@@ -145,26 +119,13 @@ export default function AboutPage() {
           ))}
         </div>
 
-        <div className="about-institute__principles">
-          {principles.map((item) => (
-            <article key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.copy}</p>
-            </article>
-          ))}
-        </div>
+    
         <div className="about-institute__status">
           <Eyebrow>Our conviction</Eyebrow>
           <h3>
             The future of AI-native building isn’t just about knowing how to use AI.
-            It’s about having enough curiosity, exposure, and imagination to know what to do with it.
           </h3>
-          <p>
-            Our mission at The Flowst Experience is to explore how AI can be implemented and orchestrated
-            safely, responsibly, and age-appropriately as a supportive layer for junior and senior secondary
-            education and lifelong learning. We aim to inspire genuine curiosity, widen young people&apos;s exposure
-            to what exists, and give them the confidence and judgment to co-create meaningfully with AI.
-          </p>
+          <p>It’s about having enough curiosity, exposure, and imagination to know what to do with it.</p>
         </div>
       </section>
 
@@ -212,16 +173,13 @@ export default function AboutPage() {
           <Eyebrow>The founder story</Eyebrow>
           <h2>From radio host to software engineer: the power of knowing a little about everything.</h2>
           <p>
-            About a decade ago, when I got my first internship as a radio host, I met people who were surprised by how much I knew about different subjects. One thing that was constantly emphasized was that to become a great radio host, you needed to know a little bit about everything. So I made it a habit to learn beyond broadcasting because I believed the more I knew, the better I could become at what I did.
+            A decade ago as an intern radio host, I learned an enduring rule: great communicators must know a little bit about everything. That habit of broad curiosity shaped my worldview long before I entered tech.
           </p>
           <p>
-            Looking back, especially after life took me in a completely different direction into software engineering, I find it interesting how relevant that principle has become. Only this time, I’m thinking about the next generation of AI-native builders.
+            Later, transitioning into software engineering, that breadth became my greatest asset. In an era of AI, knowing how to connect disciplines is what unlocks creative problem solving.
           </p>
           <p>
-            Having transitioned into software engineering much later, I understand the dedication required to acquire the knowledge necessary to build meaningful products. And while AI is changing how much of that knowledge we need to personally master, I don’t think we should wait until young people are making career decisions before exposing them to the possibilities available to them.
-          </p>
-          <p>
-            For me, knowing a little about many things has influenced how I explore with AI, the connections I make, and how far I’m willing to push the boundaries of what’s possible. The next generation need to have that advantage much earlier.
+            We shouldn&apos;t wait until young people make career decisions to show them what is possible. Flowst gives the next generation broad exposure and confidence early, so they can explore freely and build with AI.
           </p>
           <div className="about-founder__notes">
             <p>
@@ -254,14 +212,9 @@ export default function AboutPage() {
 
       <section className="about-ambition marketing-container">
         <Eyebrow>The Flowst Experience</Eyebrow>
-        <h2>Experiences that inspire curiosity in the first place.</h2>
+        <h2>Our Ambition</h2>
         <p>
-          How do we expose a child interested in fashion to the possibilities of technology in fashion?
-          Or one fascinated by space to the innovations already happening in space exploration?
-          What about agriculture, healthcare, entertainment, or fields they haven’t discovered yet?
-          How do we help them understand what exists, what’s possible, and where they might contribute something new?
-          The Flowst Experience creates formative encounters that help young people discover what they care about
-          and what they are capable of before they co-create with AI.
+          Young people need formative encounters with what exists and what is possible. The Flowst Experience creates experiences that inspire curiosity in the first place, helping learners discover what they care about before they co-create with AI.
         </p>
         <div
           className="about-ambition__path"

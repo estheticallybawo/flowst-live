@@ -39,7 +39,9 @@ test("About page presents The Flowst Experience, founder philosophy, and experie
 test("About hero and lead eyebrow pills use refined, compact sizing", () => {
   const css = readFileSync("app/styles/marketing.css", "utf8");
   assert.match(css, /\.about-hero \.marketing-eyebrow,\s*\.about-institute__lead \.marketing-eyebrow/);
-  assert.match(css, /font-size:\s*0\.54rem/);
-  assert.match(css, /min-height:\s*18px/);
+  assert.match(css, /font-size:\s*\.?64rem/);
+  assert.match(css, /min-height:\s*22px/);
+  assert.match(css, /letter-spacing:\s*\.?075em/);
+  assert.match(css, /font-weight:\s*650/);
 });
 

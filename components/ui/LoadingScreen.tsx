@@ -271,7 +271,7 @@ export function LoadingScreen() {
               <div className="flowst-loading-bar-fill" />
             </div>
             <p className="flowst-loading-tagline">
-              Raising the ceiling on what’s possible
+              Raising the ceiling on what’s possible for the next generation
             </p>
             <span className="sr-only">Loading Flowst experience…</span>
           </div>

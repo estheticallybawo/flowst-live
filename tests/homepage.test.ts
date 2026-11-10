@@ -60,3 +60,14 @@ test("homepage previews exactly three FAQ questions and avoids school sales copy
 test("homepage links to the learning approach and FAQ", () => {
   for (const href of ["/how-flowst-adapts","/support/faq"]) assert.match(source,new RegExp(href.replaceAll("/","\\/")));
 });
+
+test("homepage About section invites visitors into the About chapters rather than reciting full essays", () => {
+  assert.match(source, /id="about-flowst"/);
+  assert.match(source, /about-preview-grid/);
+  assert.match(source, /aboutPreviews\.map/);
+  assert.match(source, /\/about#the-flowst-experience/);
+  assert.match(source, /\/about#about-beliefs-title/);
+  assert.match(source, /\/about#founder/);
+  assert.match(source, /href="\/about"/);
+});
+
