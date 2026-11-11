@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-const SPLASH_DURATION_MS = 10000; // 10 seconds splash screen duration
+const SPLASH_DURATION_MS = 6000; // 6 seconds splash screen duration
 const INTENTIONAL_TRANSITION_DELAY_MS = 900; // Deliberate breath between rooms in a gallery (800ms - 1.2s)
 
 export function LoadingScreen() {

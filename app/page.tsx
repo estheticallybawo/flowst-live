@@ -74,6 +74,27 @@ const differences = [
   "Growing independence: Learn to recognize needed support and direct your next steps.",
 ];
 
+const aboutPreviews = [
+  {
+    tag: "The Flowst Experience",
+    title: "Versatile Generalists",
+    copy: "Preparing young minds to connect ideas across disciplines, not just memorize answers.",
+    href: "/about#the-flowst-experience",
+  },
+  {
+    tag: "Conviction",
+    title: "Seven Core Beliefs",
+    copy: "Why adaptation must never label a learner, and why teachers always hold authority.",
+    href: "/about#about-beliefs-title",
+  },
+  {
+    tag: "Origin",
+    title: "Built by a Teacher",
+    copy: "Created from classroom reality to turn curious questions into lasting understanding.",
+    href: "/about#founder",
+  },
+];
+
 
 const faqs = [
   [
@@ -174,6 +195,23 @@ export default function HomePage() {
           <p>
             Flowst gives young people safe ways to strengthen their judgment, explore their curiosity, and build understanding with others.
           </p>
+        </div>
+
+        <div className="about-preview-grid">
+          {aboutPreviews.map((preview) => (
+            <Link
+              href={preview.href}
+              className="about-preview-card"
+              key={preview.title}
+            >
+              <span className="about-preview-card__tag">{preview.tag}</span>
+              <h3>{preview.title}</h3>
+              <p>{preview.copy}</p>
+              <span className="about-preview-card__cta">
+                Explore <span>→</span>
+              </span>
+            </Link>
+          ))}
         </div>
 
         <div className="about-invite-actions">

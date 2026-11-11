@@ -62,6 +62,21 @@ const functions = [
   },
 ] as const;
 
+const principles = [
+  {
+    title: "Human enhancement",
+    copy: "AI extends human capability; people retain oversight and authority over consequential decisions.",
+  },
+  {
+    title: "Curiosity before career decisions",
+    copy: "Before young people can meaningfully co-create with AI, they need opportunities to discover what they care about and what they are capable of.",
+  },
+  {
+    title: "Built from the Global South",
+    copy: "Built in Nigeria with Africa in mind while developing approaches relevant across the Global South and the world.",
+  },
+] as const;
+
 export default function AboutPage() {
   return (
     <SiteShell>
@@ -119,13 +134,28 @@ export default function AboutPage() {
           ))}
         </div>
 
-    
+        <div
+          className="about-institute__principles"
+          aria-label="Three core principles of The Flowst Experience"
+        >
+          {principles.map((item) => (
+            <article key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.copy}</p>
+            </article>
+          ))}
+        </div>
+
         <div className="about-institute__status">
-          <Eyebrow>Our conviction</Eyebrow>
+          <Eyebrow>Our mission</Eyebrow>
           <h3>
             The future of AI-native building isn’t just about knowing how to use AI.
           </h3>
-          <p>It’s about having enough curiosity, exposure, and imagination to know what to do with it.</p>
+          <p>
+            Our mission is to explore how AI can be implemented and orchestrated
+            safely, responsibly, and age-appropriately as a supportive layer across
+            junior and senior secondary education and lifelong learning. We aim to strengthen human judgment as people prepare for an AI-embedded world.
+          </p>
         </div>
       </section>
 
