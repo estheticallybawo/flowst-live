@@ -359,16 +359,27 @@
   order: 1;
 }
 
-.chapter__copy h2,
-.closing-statement h2 {
-  max-width: auto;
+.chapter__copy h2 {
+  max-width: 680px;
   margin-top: 1rem;
   font-size: clamp(1.8rem, 2.8vw, 2.65rem);
   line-height: 1.25;
   letter-spacing: -.025em;
-  font-weight: 700;
+  font-weight: 500;
+  text-wrap: balance;
+  text-align: left;
+}
+
+.closing-statement h2 {
+  max-width: 880px;
+  margin: 1.25rem auto 0;
+  font-size: clamp(1.8rem, 2.8vw, 2.65rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  font-weight: 500;
   text-wrap: balance;
   text-align: center;
+  color: white;
 }
 
 .chapter__copy>p,
@@ -2568,6 +2579,13 @@
   }
 }
 
+.closing-statement__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
 /* Closing artwork reference hierarchy. */
 .closing-statement__intro {
   max-width: 980px !important;
@@ -2578,10 +2596,20 @@
   line-height: 1.22;
   letter-spacing: -.02em;
   text-wrap: balance;
+  text-align: center;
 }
 
-.closing-statement__intro {
+.closing-statement h2 {
+  max-width: 880px;
   margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  margin-inline: auto;
+  font-size: clamp(1.8rem, 2.8vw, 2.65rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  font-weight: 500;
+  text-wrap: balance;
+  text-align: center;
+  color: white !important;
 }
 
 .closing-statement .marketing-actions {
@@ -2593,14 +2621,6 @@
 .closing-statement .marketing-actions>* {
   flex: 0 1 220px;
   min-width: 220px;
-}
-
-.closing-statement__text {
-   margin-top: clamp(1.25rem, 2.5vw, 2rem);
-   font-weight: 600;
-   text-align: center;
-
-
 }
 @media (max-width: 620px) {
   .closing-statement__intro {
@@ -3015,10 +3035,11 @@
 .marketing-eyebrow {
   display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
   width: max-content;
   letter-spacing: .075em;
   min-height: 22px;
-  padding: .2rem .5rem;
+  padding: .2rem .55rem;
   font-size: .64rem;
   font-weight: 650;
   box-sizing: border-box;
@@ -3029,6 +3050,16 @@
   box-shadow: inset 0 1px rgba(255, 255, 255, .72);
   line-height: 1;
   text-transform: uppercase;
+}
+
+.marketing-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
 }
 
 /* Site-wide unified eyebrow pill scale across all sections. */
@@ -3050,7 +3081,7 @@
 .about-institute__lead .marketing-eyebrow {
   letter-spacing: .075em;
   min-height: 22px;
-  padding: .2rem .5rem;
+  padding: .2rem .55rem;
   font-size: .64rem;
   font-weight: 650;
   line-height: 1;
@@ -3058,34 +3089,33 @@
 
 /* Restrained eyebrow tone palette. */
 .marketing-eyebrow--blue {
-  border-color: rgba(49, 108, 166, .14);
+  border-color: rgba(49, 108, 166, .18);
   background: #dcecff;
-  color: #285f91;
+  color: #0879ba;
 }
 
 .marketing-eyebrow--amber {
-  border-color: rgba(139, 101, 27, .15);
-  background: #ffefc9;
+  border-color: rgba(139, 101, 27, .18);
+  background: #fef2d6;
   color: #795817;
 }
 
 .marketing-eyebrow--mint {
-  border-color: rgba(47, 114, 90, .14);
+  border-color: rgba(47, 114, 90, .18);
   background: #d7f3e8;
-  color: #2f725a;
+  color: #216a50;
 }
 
 .marketing-eyebrow--sage {
-  border-color: rgba(94, 112, 65, .14);
-  background: #e6edd3;
-  color: #53643a;
+  border-color: rgba(94, 112, 65, .18);
+  background: #e8eed5;
+  color: #4b5f30;
 }
 
 .marketing-eyebrow--lavender {
-  border-color: rgba(96, 77, 143, .13);
-  background: #e9e3ff;
-  color: #604d8f;
-
+  border-color: rgba(96, 77, 143, .18);
+  background: #ece5ff;
+  color: #57418a;
 }
 
 /* Sketch-inspired About page: symbolic hero and belief chapters. */

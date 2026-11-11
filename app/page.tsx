@@ -167,7 +167,7 @@ export default function HomePage() {
       >
         <div className="section-lead">
           <Eyebrow>Who Flowst is for</Eyebrow>
-          <h2 id="audience-title">For curious minds.</h2>
+          <h2 id="audience-title">For the curious.</h2>
           <p>
             Built for questions that don’t fit on a test—and the people who ask them.
           </p>

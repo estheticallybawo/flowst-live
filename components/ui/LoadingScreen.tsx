@@ -153,7 +153,7 @@ export function LoadingScreen() {
           });
         }, 120);
 
-        // Schedule Next.js page push after the intentional delay
+        // Schedule Nuxt page push after the intentional delay
         if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
         transitionTimerRef.current = setTimeout(() => {
           setProgress(100);

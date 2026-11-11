@@ -37,6 +37,7 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
       { label: "How Flowst adapts", href: "/how-flowst-adapts", description: "See how evidence shapes the next experience." },
       { label: "Articles", href: "/articles", description: "Perspectives and inside thoughts on learning, AI, and human potential." },
       { label: "Flowst Studios", href: "/#flowst-studios", description: "Watch the agents teach, explore ideas, and tell stories." },
+      { label: "Careers", href: "/careers", description: "Join our remote-first, AI-native founding cohort." },
       { label: "Product Updates", href: "/updates", description: "Follow what is changing across Flowst." },
     ],
   },
@@ -69,6 +70,7 @@ export const PRIMARY_LINKS = [
 export const COMPANY_LINKS = [
   ...PRIMARY_LINKS,
   { label: "Partnerships", href: "/partnerships" },
+  { label: "Careers", href: "/careers" },
 ] as const;
 
 export const LEGAL_LINKS = [

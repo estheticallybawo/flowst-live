@@ -35,7 +35,7 @@ test("homepage leaves the feature catalogue in navigation and explains people an
 
 test("homepage preserves the original section order and six-agent hero", () => {
   const content = source.slice(source.indexOf("<SiteShell>"));
-  const markers = ["<PageHero", 'id="use-cases"', 'id="about-flowst"', 'id="intelligence"', "<StudiosShowcase", 'id="community"', 'id="support"', "<"];
+  const markers = ["<PageHero", 'id="use-cases"', 'id="about-flowst"', 'id="intelligence"', "<StudiosShowcase", 'id="community"', 'id="support"', "<ClosingStatement"];
   const positions = markers.map((marker) => content.indexOf(marker));
   assert.ok(positions.every((position) => position >= 0));
   assert.ok(positions.every((position, index) => index === 0 || position > positions[index - 1]));
