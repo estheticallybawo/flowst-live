@@ -118,6 +118,18 @@ test("careers page culture section provides crisp contrast on dark background", 
   assert.match(careersCss, /\.careers-model-perk strong\s*\{[^}]*color:\s*#ffffff !important/);
 });
 
+test("careers page introduces Flowst Partners Network for school distribution with early interest collection", () => {
+  assert.match(careersPage, /Flowst(?:'s)? Partners Network/i);
+  assert.match(careersPage, /distribution team|onboard schools/i);
+  assert.match(careersPage, /coming soon/i);
+  assert.match(careersPage, /mailto:careers@useflowst\.com/);
+  assert.match(careersPage, /Early Interest: Flowst Partners Network/);
+  assert.match(careersCss, /\.careers-network/);
+  assert.match(careersCss, /\.careers-network__card/);
+  // Ensure affiliate 5% commission details are omitted as requested
+  assert.doesNotMatch(careersPage, /\b5%\s*commission|\bcommission\b/i);
+});
+
 test("careers navigation is properly exposed in navigation library and styling imported", () => {
   assert.match(navigation, /href:\s*"\/careers"/);
   assert.match(careersCss, /\.careers-hero/);

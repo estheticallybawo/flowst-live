@@ -442,6 +442,9 @@ export default function CareersPage() {
           <p className="careers-roles__rail-copy">
             Review one role at a time to examine its scope, equity allocation, and qualities. Opening a role closes the others so you can focus completely.
           </p>
+          <a href="#partners-network" className="careers-roles__rail-link">
+            Looking for school distribution? Explore Partners Network ↓
+          </a>
         </div>
 
         <div className="careers-roles__scrollable">
@@ -546,7 +549,38 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* 6. Culture & Workplace Model */}
+      {/* 6. Flowst Partners Network (Distribution Team - Coming Soon) */}
+      <section id="partners-network" className="careers-network marketing-container" data-reveal>
+        <div className="careers-network__card">
+          <div className="careers-network__content">
+            <span className="careers-network__tag">Distribution Team · Coming Soon</span>
+            <h2>Flowst Partners Network</h2>
+            <p className="careers-network__lead">
+              Our dedicated distribution team, bringing modern AI-native learning directly to schools, educators, and classrooms worldwide.
+            </p>
+            <p className="careers-network__copy">
+              We are assembling an independent network of school onboarding partners and educational affiliates. If you are passionate about connecting learning communities to Flowst and helping schools adopt thoughtful learning technology, join us early as we finalize the partner program.
+            </p>
+            <div className="careers-network__actions">
+              <a
+                href={`mailto:careers@useflowst.com?subject=${encodeURIComponent(
+                  "Early Interest: Flowst Partners Network"
+                )}&body=${encodeURIComponent(
+                  "Hi Flowst Team,\n\nI am interested in joining the Flowst Partners Network to help onboard schools into Flowst.\n\nName:\nLocation / Region:\nBackground or School Network:\n"
+                )}`}
+                className="careers-network__cta"
+              >
+                Register Early Interest →
+              </a>
+              <span className="careers-network__note">
+                Early access cohort · Program structure and onboarding details opening soon
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Culture & Workplace Model */}
       <section className="careers-model marketing-container" data-reveal>
         <div>
           <Eyebrow>How We Work</Eyebrow>
