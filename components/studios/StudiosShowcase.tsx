@@ -13,7 +13,7 @@ export function StudiosShowcase() {
       <div className="studios-showcase__intro">
         <Eyebrow>Flowst Studios</Eyebrow>
         <h2 id="studios-title">Where curiosity comes alive.</h2>
-        <p>Flowst Studios brings learning to life through educational storytelling. Where our agents gets a place to invite young people to to participate in their learning.</p>
+        <p>Flowst Studios brings learning to life through educational storytelling on YouTube, helping young people ask better questions, think more deeply, and build understanding.</p>
         <div className="studios-showcase__actions">
           <a className="studios-follow" href={STUDIOS_CHANNEL.subscribeUrl} target="_blank" rel="noopener noreferrer">
             <YoutubeLogo size={21} weight="fill" aria-hidden="true" />
