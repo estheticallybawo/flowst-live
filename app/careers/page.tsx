@@ -15,7 +15,7 @@ const STACK_TAGS = [
   "JavaScript",
   "Python",
   "AWS",
-  "Next.js",
+  "Nuxt",
   "Vue",
 ];
 
@@ -125,10 +125,10 @@ const DEPARTMENTS: Department[] = [
       {
         title: "Product Engineer",
         equity: "0.2% – 0.5% Equity",
-        tags: ["Full-Stack", "TypeScript", "Next.js"],
+        tags: ["Full-Stack", "TypeScript", "Nuxt.js"],
         desc: "Own features end-to-end. You turn pedagogical insights and teacher feedback into reliable, delightful software with zero handoff friction.",
         focus: [
-          "Full-stack feature velocity across learner and teacher portals (Node.js, Next.js, TypeScript)",
+          "Full-stack feature velocity across learner and teacher portals (Node.js, Nuxt, TypeScript)",
           "Clean component architectures with robust automated testing",
           "Rapid iteration based on real classroom observations and beta telemetry",
         ],
@@ -149,7 +149,7 @@ const DEPARTMENTS: Department[] = [
           "Automating partner onboarding, educator communication loops, and pilot telemetry",
         ],
         qualities: [
-          "Full-stack engineering capability (Next.js, TypeScript, Node.js, Python, AWS) combined with deep distribution instinct",
+          "Full-stack engineering capability (Nuxt, TypeScript, Node.js, Python, AWS) combined with deep distribution instinct",
           "Data-driven mindset: obsessed with conversion metrics, drop-off reduction, and product-led growth",
           "Relentless initiative: rapid experimenter who ships, measures, and iterates autonomously",
         ],
@@ -200,7 +200,7 @@ const DEPARTMENTS: Department[] = [
         title: "Design Engineer",
         equity: "0.2% – 0.5% Equity",
         tags: ["UI / UX Craft", "Front-End", "Micro-Interactions"],
-        desc: "Bridge world-class interface craft with production Next.js and CSS code. You obsess over typography, layout calm, tactile motion, and learner engagement.",
+        desc: "Bridge world-class interface craft with production Nuxt and CSS code. You obsess over typography, layout calm, tactile motion, and learner engagement.",
         focus: [
           "Translating learning design into responsive, accessible code (HTML, CSS, TypeScript)",
           "Building expressive, lightweight micro-interactions and animations",
@@ -209,7 +209,7 @@ const DEPARTMENTS: Department[] = [
         qualities: [
           "Portfolio showcasing exceptional visual taste, typography, and live code implementation",
           "Relentless attention to craft, performance, and accessibility standards",
-          "Deep familiarity with modern CSS, React/Next.js, or Vue ecosystems",
+          "Deep familiarity with modern CSS, React/Nuxt, or Vue ecosystems",
         ],
       },
       {
