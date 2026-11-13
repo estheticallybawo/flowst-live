@@ -20,7 +20,7 @@ test("careers page establishes remote-first, equity ownership, and beta-first on
 });
 
 test("careers page features the team tech stack in a calm signature bar", () => {
-  const stack = ["Node.js", "JavaScript", "Python", "AWS", "Next.js", "Vue"];
+  const stack = ["Node.js", "JavaScript", "Python", "AWS", "Nuxt", "Vue"];
   for (const item of stack) {
     assert.ok(careersPage.includes(item), `missing stack technology: ${item}`);
   }
