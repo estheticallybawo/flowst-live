@@ -1330,7 +1330,7 @@
 /* PRINT STYLES - Exact 16:9 Vector PDF Export */
         @media print {
             @page {
-                size: 1920px 1080px;
+                size: 20in 11.25in;
                 margin: 0 !important;
             }
 
@@ -1699,6 +1699,7 @@
                     <h2 class="title" id="t3">Raising the ceiling on what's possible with AI + Human collaboration for the next generation.</h2>
                     <p class="subtitle">The Flowst Experience combines educational technology, intelligent systems, creative exploration, and real-world experiences to support lifelong learning.</p>
                     <div class="snapshot-philosophy">
+                        <div style="display:inline-block; padding:4px 12px; border-radius:100px; background:rgba(45,126,234,.2); color:#79b8ff; font:700 11px/1 var(--display); letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px;">Our Core Goal: To make learning fun, accessible, and a shared social experience</div>
                         <blockquote>"You can only explore possibilities you're aware of or curious enough to discover."</blockquote>
                         <p>Exposure expands awareness. Awareness creates opportunities for curiosity, understanding, interdisciplinary thinking, and meaningful creation.</p>
                     </div>
@@ -1719,7 +1720,7 @@
                     </div>
                 </div>
                 <div class="footer">
-                    <span class="source">Our Mission: To raise the ceiling on what's possible with AI + Human collaboration for the next generation.</span>
+                    <span class="source"><strong>Our Mission:</strong> To raise the ceiling on what's possible with AI + Human collaboration for the next generation. &nbsp;|&nbsp; <strong>Our Goal:</strong> To make learning fun, accessible, and a shared social experience.</span>
                     <strong>03 / 20</strong>
                 </div>
             </section>
@@ -1878,6 +1879,10 @@
                             <div class="experience-card" style="padding:16px 20px;">
                                 <span class="experience-kicker">EVENING · MASTERY</span>
                                 <p class="experience-body" style="font-size:14px; line-height:1.48;">Educator receives feedback from the students conversations and research how to support each one using the agents. which educator approved support is carried into the next learning experience.</p>
+                            </div>
+                            <div class="callout" style="margin-top:10px; padding:10px 16px; background:rgba(45,126,234,.08);">
+                                <strong style="color:var(--blue); font-size:11.5px; text-transform:uppercase; font-family:var(--display);">Self-Directed "Side Quests" Within the Experience:</strong>
+                                <p style="font-size:12px; margin:2px 0 0; line-height:1.4; color:var(--ink);">Beyond structured curriculum, learners explore side quests: Neo's creative canvas &amp; code-generated 3D visual explanations, Nyles' interactive 3D simulations (disassembling machines into clickable parts), situational action-based learning, drop-in agent &amp; educator room discussions, and real-world physical challenges.</p>
                             </div>
                         </div>
                         <div>
@@ -2100,9 +2105,9 @@
                                 <div class="agent-card" style="padding: 10px 14px; border-color:rgba(126,231,135,.4); background:rgba(39,201,63,.06);">
                                     <img src="/assets/mascots/neo/avatar.png" alt="Neo avatar">
                                     <div class="agent-card-info">
-                                        <small style="color:#7ee787;">The Visual · Live Workspace</small>
+                                        <small style="color:#7ee787;">The Visual · Live Workspace & Feed</small>
                                         <h4>Neo</h4>
-                                        <p>Visual explanations, representations, models, and concept exploration.</p>
+                                        <p>Visual intelligence &amp; canvas side quests. Evoked in feeds for visual context; writes in-product code for 3D &amp; graphic explanations.</p>
                                     </div>
                                 </div>
                                 <div class="agent-card" style="padding: 10px 14px;">
@@ -2110,7 +2115,7 @@
                                     <div class="agent-card-info">
                                         <small style="color:#ffd37a;">The Builder · Coming Soon</small>
                                         <h4>Nyles</h4>
-                                        <p>Interactive workspace: disassembles products into clickable components and generates 3D simulations of how things work via guided prompts.</p>
+                                        <p>Interactive workspace: disassembles products into clickable components and generates 3D simulations of how things work via guided prompts (e.g. taking apart a sewing machine). Step-by-step guides for digital and physical builds—guiding learners without building it for them.</p>
                                     </div>
                                 </div>
                                 <div class="agent-card" style="padding: 10px 14px; border-color:rgba(126,231,135,.4); background:rgba(39,201,63,.06);">
@@ -2133,7 +2138,7 @@
                                 </div>
                                 <div class="orchestration-item">
                                     <strong style="color:#7ee787;">Instructional Design Orchestration</strong>
-                                    <p>Neo's live workspace + Nyles (coming soon): practical exploration to investigate, visualize, create, and reflect.</p>
+                                    <p>Interactive action-based &amp; situational learning: Neo's code-generated visual explanations + Nyles' guided 3D component explorations.</p>
                                 </div>
                             </div>
                             <div class="agent-anchor-banner" style="margin-top:10px; padding:10px 14px; font-size:13px;">
@@ -2153,7 +2158,7 @@
                                 </div>
                                 <img src="/assets/screenshots/neo-workspace.jpg" alt="Neo's live workspace for creative artistic expressions" class="mockup-img" style="max-height:340px; object-position:center;">
                                 <div class="mockup-caption">
-                                    <strong>Active Creative Canvas:</strong> Interactive options for <em>"Create freely"</em>, <em>"Color"</em>, <em>"Draw this"</em>, and <em>"Replicate my design"</em> with a full canvas toolset.
+                                    <strong>Creative Side Quests &amp; Code-Generated Visuals:</strong> Interactive canvas (<em>"Create freely"</em>, <em>"Color"</em>, <em>"Draw this"</em>, <em>"Replicate my design"</em>). Neo can be evoked in social feeds and writes its own code in-app for 3D &amp; graphic explanations.
                                 </div>
                             </div>
                             <div class="callout" style="margin-top:10px; padding:12px 16px; background:rgba(45,126,234,.14);">
@@ -2291,40 +2296,70 @@
                 </div>
                 <div>
                     <h2 class="title compact" id="t14">Subscription revenue shared with the communities that support adoption.</h2>
-                    <p class="subtitle" style="font-size:18px; margin-bottom:16px;">Flowst's commercial model uses recurring student subscriptions distributed through participating schools.</p>
-                    <div class="split-grid">
-                        <div class="split-card">
-                            <span style="font:700 12px/1 var(--display); letter-spacing:.08em; text-transform:uppercase; color:var(--soft);">Retained by Flowst</span>
-                            <strong>90%</strong>
-                            <h3>Flowst Platform</h3>
-                            <p>Retained before operating expenses to support AI inference, product engineering, safety, and operations.</p>
+                    <p class="subtitle" style="font-size:16.5px; margin-bottom:12px;">A multi-sided recurring model aligning students (Pebbles credits), schools ($499+ institutional licenses), and certified affiliate partners ($59/mo network access).</p>
+                    
+                    <div class="split-grid" style="margin-top:10px; gap:16px;">
+                        <div class="split-card" style="padding:18px 20px; text-align:left;">
+                            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
+                                <span style="font:700 11px/1 var(--display); letter-spacing:.08em; text-transform:uppercase; color:var(--blue);">Student / Learner Tier</span>
+                                <span style="font:800 22px/1 var(--display); color:var(--blue-accent);">$13<span style="font-size:12px; font-weight:600; color:var(--muted);">/mo min</span></span>
+                            </div>
+                            <h3 style="font-size:16px; color:var(--ink); margin-bottom:4px;">"Pebbles" AI Credit Engine</h3>
+                            <p style="font-size:12.5px; line-height:1.4; color:var(--muted); margin:0;">Base subscription includes starter <strong>Pebbles</strong> (in-app credits). Every AI interaction (Airs voice calls, Flow reasoning, Neo visual canvas, tutor sessions) consumes credits. Parents top up additional credits on-demand with full consent.</p>
                         </div>
-                        <div class="split-card">
-                            <span style="font:700 12px/1 var(--display); letter-spacing:.08em; text-transform:uppercase; color:var(--soft);">Earned by Partner</span>
-                            <strong>5%</strong>
-                            <h3>Flowst Partner</h3>
-                            <p>Earned from eligible student subscription revenue attributable to the partner's assigned school portfolio.</p>
+                        
+                        <div class="split-card" style="padding:18px 20px; text-align:left;">
+                            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
+                                <span style="font:700 11px/1 var(--display); letter-spacing:.08em; text-transform:uppercase; color:var(--blue);">School / Institutional</span>
+                                <span style="font:800 22px/1 var(--display); color:var(--blue-accent);">$499<span style="font-size:12px; font-weight:600; color:var(--muted);">/mo min</span></span>
+                            </div>
+                            <h3 style="font-size:16px; color:var(--ink); margin-bottom:4px;">Classroom & Teacher License</h3>
+                            <p style="font-size:12.5px; line-height:1.4; color:var(--muted); margin:0;">Institutional base pricing scaling upwards based on the number of classrooms and teachers onboarded. Active subscription unlocks educator management, analytics, and eligibility for the <strong>5% recurring revenue dividend</strong> back to the school.</p>
                         </div>
-                        <div class="split-card">
-                            <span style="font:700 12px/1 var(--display); letter-spacing:.08em; text-transform:uppercase; color:var(--soft);">Earned by School</span>
-                            <strong>5%</strong>
-                            <h3>Participating School</h3>
-                            <p>Earned from eligible student subscription revenue associated with the institution, sustaining partnership.</p>
+                        
+                        <div class="split-card" style="padding:18px 20px; text-align:left;">
+                            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
+                                <span style="font:700 11px/1 var(--display); letter-spacing:.08em; text-transform:uppercase; color:var(--blue);">Affiliate Partner Network</span>
+                                <span style="font:800 22px/1 var(--display); color:var(--blue-accent);">$59<span style="font-size:12px; font-weight:600; color:var(--muted);">/mo</span></span>
+                            </div>
+                            <h3 style="font-size:16px; color:var(--ink); margin-bottom:4px;">Certified Partner Access</h3>
+                            <p style="font-size:12.5px; line-height:1.4; color:var(--muted); margin:0;">Certified local partners pay $59/mo platform fee to access their recurring <strong>5% affiliate commission</strong> across their school portfolio, while providing hands-on support, future-of-work guidance, and local challenge moderation.</p>
                         </div>
                     </div>
-                    <div class="model-bottom-grid">
-                        <div class="callout" style="padding:18px 24px;">
-                            <strong style="color:var(--blue); font-family:var(--display); font-size:13px; text-transform:uppercase;">Revenue Activation Flow</strong>
-                            <p style="font-size:14.5px; margin-top:4px;">Flowst Partner introduces school → School completes onboarding → Students subscribe → Eligible collected revenue activates agreed revenue shares.</p>
+                    
+                    <div class="model-bottom-grid" style="margin-top:14px; gap:16px;">
+                        <div class="callout" style="padding:14px 18px;">
+                            <strong style="color:var(--blue); font-family:var(--display); font-size:11.5px; text-transform:uppercase; letter-spacing:.06em;">Ecosystem Revenue Split (90% / 5% / 5%)</strong>
+                            <div style="display:flex; gap:14px; margin-top:6px;">
+                                <div style="flex:1;">
+                                    <span style="font:800 20px/1 var(--display); color:var(--ink);">90%</span>
+                                    <div style="font-size:12px; font-weight:700; color:var(--soft);">Flowst Platform</div>
+                                    <p style="font-size:11.5px; line-height:1.35; color:var(--muted); margin-top:2px;">Covers proprietary orchestration, multi-agent AI inference, voice/vision models, product engineering, safety, and operations.</p>
+                                </div>
+                                <div style="flex:1; border-left:1px solid var(--line); padding-left:12px;">
+                                    <span style="font:800 20px/1 var(--display); color:var(--blue-accent);">5%</span>
+                                    <div style="font-size:12px; font-weight:700; color:var(--soft);">Participating School</div>
+                                    <p style="font-size:11.5px; line-height:1.35; color:var(--muted); margin-top:2px;">Paid directly back into the school fund while subscription is active, sustaining partnership and funding student incentives.</p>
+                                </div>
+                                <div style="flex:1; border-left:1px solid var(--line); padding-left:12px;">
+                                    <span style="font:800 20px/1 var(--display); color:var(--blue-accent);">5%</span>
+                                    <div style="font-size:12px; font-weight:700; color:var(--soft);">Flowst Partner</div>
+                                    <p style="font-size:11.5px; line-height:1.35; color:var(--muted); margin-top:2px;">Recurring monthly payout to affiliate partner to ensure continuous in-person school enablement and zero-churn retention.</p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="callout" style="padding:18px 24px; background:var(--pale);">
-                            <strong style="color:var(--blue); font-family:var(--display); font-size:13px; text-transform:uppercase;">Unit Economics & Margins</strong>
-                            <p style="font-size:14.5px; margin-top:4px;"><strong>73.1% Target Margin</strong> ($13 ARPU − $3.50 technical COGS). At 50 seats, one school represents $1,049 MRR or $12,588 ARR.</p>
+                        
+                        <div class="callout" style="padding:14px 18px; background:var(--pale);">
+                            <strong style="color:var(--blue); font-family:var(--display); font-size:11.5px; text-transform:uppercase; letter-spacing:.06em;">Unit Economics & Compounding Value</strong>
+                            <p style="font-size:12.5px; line-height:1.45; margin-top:4px; color:var(--ink);">
+                                <strong>73.1% Target Margin</strong> on student tier ($13 base ARPU − ~$3.50 technical COGS for inference & storage).<br>
+                                <strong>High Institutional Floor:</strong> At $499/mo school base + 50 learners, an average school generates <strong>$1,149 MRR ($13,788 ARR)</strong>, combining predictable B2B recurring SaaS with scalable metered credit usage.
+                            </p>
                         </div>
                     </div>
                 </div>
                 <div class="footer">
-                    <span class="source">Key Performance Indicators: ARPU, Paid Conversion, AI delivery cost per learner, CAC, Net Retention, LTV.</span>
+                    <span class="source"><a href="https://useflowst.com" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;" title="Visit useflowst.com">The Flowst Experience LTD</a> · Multi-Sided Monetization Model</span>
                     <strong>14 / 20</strong>
                 </div>
             </section>
@@ -2337,29 +2372,29 @@
                 </div>
                 <div>
                     <h2 class="title compact" id="t15">Flowst Partners: Local representatives facilitating future-of-work & experiential learning.</h2>
-                    <p class="subtitle" style="font-size:16px; margin-bottom:14px;">Our partners are local-first champions with direct access to assigned schools, introducing future-of-work tools, leading hands-on challenges, and facilitating international student exposure.</p>
+                    <p class="subtitle" style="font-size:15px; margin-bottom:12px;">Why do schools, parents, and partners keep subscriptions active? The Self-Reinforcing Retention & Experiential Incentive Cycle.</p>
                     <div class="showcase-split-wide">
                         <div>
-                            <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;">
-                                <div class="card" style="padding:14px 18px;">
-                                    <small style="color:#58a6ff; font:700 11.5px/1 var(--display); text-transform:uppercase;">01 · Future-of-Work Catalysts</small>
-                                    <h3 style="margin:4px 0 3px; font-size:17px;">Local-First Representatives</h3>
-                                    <p style="font-size:13px; line-height:1.45;">Partners have direct local access to schools and high exposure to AI and evolving industry trends. They actively shape school activities, introducing students early to future-of-work tools, AI literacy, and practical skills.</p>
+                            <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+                                <div class="card" style="padding:12px 16px;">
+                                    <small style="color:#58a6ff; font:700 11px/1 var(--display); text-transform:uppercase;">01 · Compounding 5% Revenue Lock & Support</small>
+                                    <h3 style="margin:3px 0 2px; font-size:15.5px;">Local-First Representatives</h3>
+                                    <p style="font-size:12px; line-height:1.4;">Partners pay $59/mo to retain their recurring 5% commission, actively supporting schools with future-of-work tools, AI literacy, and curriculum integration. Schools maintain active subscriptions ($499+/mo) to continuously receive their 5% revenue dividend back, creating permanent mutual economic alignment.</p>
                                 </div>
-                                <div class="card" style="padding:14px 18px;">
-                                    <small style="color:#58a6ff; font:700 11.5px/1 var(--display); text-transform:uppercase;">02 · Hands-On Physical Challenges</small>
-                                    <h3 style="margin:4px 0 3px; font-size:17px;">Experiential Phygital Activities</h3>
-                                    <p style="font-size:13px; line-height:1.45;">Partners facilitate real-world challenges on the ground: environmental initiatives (<em>"Clean Your Environment"</em>), sustainability projects (<em>"Plant a Seed"</em>), and collaborative outdoor activities integrated into the school's Flowst experiential program.</p>
+                                <div class="card" style="padding:12px 16px;">
+                                    <small style="color:#58a6ff; font:700 11px/1 var(--display); text-transform:uppercase;">02 · Hands-On Physical Challenges</small>
+                                    <h3 style="margin:3px 0 2px; font-size:15.5px;">Experiential Phygital Activities</h3>
+                                    <p style="font-size:12px; line-height:1.4;">Partners facilitate real-world community challenges on the ground: environmental initiatives (<em>"Clean Your Environment"</em>), sustainability projects (<em>"Plant a Seed"</em>), and collaborative team tasks integrated into the school's Flowst experiential program.</p>
                                 </div>
-                                <div class="card" style="padding:14px 18px;">
-                                    <small style="color:#58a6ff; font:700 11.5px/1 var(--display); text-transform:uppercase;">03 · Global Immersion Trips</small>
-                                    <h3 style="margin:4px 0 3px; font-size:17px;">Out-of-Country Exposure</h3>
-                                    <p style="font-size:13px; line-height:1.45;">Partners evaluate performance reports from school activities and platform engagement. Top-performing students qualify for sponsored out-of-country experiential trips aligned with their specific passions and career interests.</p>
+                                <div class="card" style="padding:12px 16px;">
+                                    <small style="color:#58a6ff; font:700 11px/1 var(--display); text-transform:uppercase;">03 · Experiential Exposure & Sponsoring Cycle</small>
+                                    <h3 style="margin:3px 0 2px; font-size:15.5px;">Global Immersion & Annual Incentives</h3>
+                                    <p style="font-size:12px; line-height:1.4;"><strong>Top Students:</strong> Sponsored out-of-country experiential trips and industry exposure approved by schools to solidify career interests (other interested learners participate parent-funded).<br><strong>Educators & Owners:</strong> Sponsored education conventions and annual holiday retreats for high-performing schools.<br><strong>Partners:</strong> Experiential incentives and recognition rewards for high school retention.</p>
                                 </div>
                             </div>
-                            <div class="callout" style="padding:12px 18px;">
-                                <strong style="color:#a5d0f5; font-family:var(--display); font-size:12px; text-transform:uppercase;">Our Defensibility Strategy: The "Phygital" Advantage</strong>
-                                <p style="font-size:13.5px; margin-top:3px; color:rgba(255,255,255,.9);">Software alone is easily duplicated. A trusted local network of partners facilitating hands-on environmental challenges, future-of-work programs, international immersion, and shared revenue creates a compound distribution moat.</p>
+                            <div class="callout" style="padding:10px 14px;">
+                                <strong style="color:#a5d0f5; font-family:var(--display); font-size:11px; text-transform:uppercase;">Our Defensibility Strategy: The "Phygital" Advantage</strong>
+                                <p style="font-size:12px; margin-top:2px; color:rgba(255,255,255,.9); line-height:1.35;">Software alone is easily duplicated. A trusted local network of partners facilitating hands-on environmental challenges, future-of-work programs, international immersion, and shared revenue creates a compound distribution moat.</p>
                             </div>
                         </div>
                         <div>
@@ -2373,20 +2408,20 @@
                                     <span class="mockup-title">Flowst Community Challenges UI</span>
                                     <span class="mockup-badge preview">Phygital Platform</span>
                                 </div>
-                                <img src="/assets/screenshots/community-challenges.png" alt="Flowst Challenges interface showing real-world school environmental projects" class="mockup-img" style="max-height:350px; object-position:top;">
+                                <img src="/assets/screenshots/community-challenges.png" alt="Flowst Challenges interface showing real-world school environmental projects" class="mockup-img" style="max-height:330px; object-position:top;">
                                 <div class="mockup-caption">
                                     <strong>Real-World Physical Initiatives:</strong> School communities lead outdoor projects (<code>#CleanerTogether</code>, <code>#GrowSomething</code>, <code>#MakeItUseful</code>) verified by local partners through student team submissions.
                                 </div>
                             </div>
-                            <div class="callout" style="margin-top:10px; padding:12px 16px; background:rgba(39,201,63,.12); border-left-color:#7ee787;">
-                                <strong style="color:#7ee787; font-size:12px; text-transform:uppercase; font-family:var(--display);">Experiential Proof in Action:</strong>
-                                <p style="font-size:13px; margin:3px 0 0; color:rgba(255,255,255,.88);">Students earn recognition, platform badges, and pebbles by doing actual physical environmental cleanups and planting seeds in their schools and local neighborhoods.</p>
+                            <div class="callout" style="margin-top:8px; padding:10px 14px; background:rgba(39,201,63,.12); border-left-color:#7ee787;">
+                                <strong style="color:#7ee787; font-size:11px; text-transform:uppercase; font-family:var(--display);">Experiential Proof in Action:</strong>
+                                <p style="font-size:12px; margin:2px 0 0; color:rgba(255,255,255,.88); line-height:1.35;">Students earn recognition, platform badges, and pebbles by doing actual physical environmental cleanups and planting seeds in their schools and local neighborhoods.</p>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="footer">
-                    <span class="source"><a href="https://useflowst.com" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;" title="Visit useflowst.com">The Flowst Experience LTD</a> · Distribution Moat</span>
+                    <span class="source"><a href="https://useflowst.com" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;" title="Visit useflowst.com">The Flowst Experience LTD</a> · Distribution Moat & Retention Flywheel</span>
                     <strong>15 / 20</strong>
                 </div>
             </section>
@@ -2463,7 +2498,7 @@
                         </div>
                     </div>
                     <div style="margin-top:24px;">
-                        <small style="color:#a5d0f5; font:700 13px/1 var(--display); letter-spacing:.08em; text-transform:uppercase;">Growth Model & Revenue Milestones ($13 monthly learner seat + $399 school sub)</small>
+                        <small style="color:#a5d0f5; font:700 13px/1 var(--display); letter-spacing:.08em; text-transform:uppercase;">Growth Model & Revenue Milestones ($13 monthly learner Pebbles base + $499 school base + $59 partner sub)</small>
                         <table class="growth-table">
                             <thead>
                                 <tr>
@@ -2550,8 +2585,12 @@
                                     <p style="font-size:13px; line-height:1.4;"><strong>FlowState Engineering:</strong> intelligent systems designed to strengthen human thinking across all contexts.</p>
                                 </div>
                             </div>
-                            <div class="callout" style="padding:10px 16px; background:var(--pale);">
-                                <p style="font-size:13px; color:var(--ink); margin:0;"><strong>Strategic Focus:</strong> Flowst is our immediate commercial priority, establishing the technological foundation for our wider ecosystem.</p>
+                            <div class="callout" style="padding:10px 16px; background:var(--pale); border-left:4px solid #f59e0b; margin-bottom:8px;">
+                                <strong style="color:var(--ink); font-size:11.5px; text-transform:uppercase; font-family:var(--display);">Future Side Quest: Cross-World Gaming &amp; Cognitive Insights</strong>
+                                <p style="font-size:12px; color:var(--ink); margin:2px 0 0; line-height:1.35;">Interactive cognitive insight games played both in-app and in physical community spaces (cafes, restaurants). Wherever learners travel across cities or countries, they connect with local Flowst users to play collaborative games on a unified global leaderboard.</p>
+                            </div>
+                            <div class="callout" style="padding:8px 14px; background:rgba(45,126,234,.08); border-left-color:var(--blue);">
+                                <p style="font-size:12px; color:var(--ink); margin:0;"><strong>Strategic Focus:</strong> Flowst is our immediate commercial priority, establishing the technological foundation for our wider ecosystem.</p>
                             </div>
                         </div>
                         <div>
@@ -2830,11 +2869,17 @@
             var downloadBtn = document.getElementById("download");
             if (downloadBtn) {
                 downloadBtn.onclick = function () {
+                    // Trigger instant download of verified 16:9 PDF
+                    var dlLink = document.createElement("a");
+                    dlLink.href = "/pitch/The-Flowst-Experience-Pitch-Deck.pdf";
+                    dlLink.download = "The-Flowst-Experience-Pitch-Deck.pdf";
+                    document.body.appendChild(dlLink);
+                    dlLink.click();
+                    document.body.removeChild(dlLink);
                     showPrintGuide();
-                    preparePrint();
                     setTimeout(function () {
                         window.print();
-                    }, 120);
+                    }, 180);
                 };
             }
 
