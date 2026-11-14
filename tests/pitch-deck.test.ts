@@ -205,9 +205,11 @@ test("slides sixteen through twenty cover team, roadmap, vision, ask, and closin
   assert.match(roadmap, /Growth Model & Revenue Milestones/i);
   assert.doesNotMatch(roadmap, /Target only, not historical performance/i);
   assert.doesNotMatch(roadmap, /Illustrative Management Growth/i);
-  for (const target of ["$1.26M", "$15.16M", "$138.85M", "$1.25B"]) {
+  for (const target of ["$1.26M", "$2.17M", "$3.73M", "$8.41M"]) {
     assert.ok(roadmap.includes(target), `missing financial target: ${target}`);
   }
+  assert.match(roadmap, /1,500|2,500/);
+  assert.doesNotMatch(roadmap, /10,000×|99,400|\$1\.25B|\$138\.85M/);
   assert.match(roadmap, /17 \/ 20/);
 
   const vision = slide(18);
@@ -233,6 +235,8 @@ test("slides sixteen through twenty cover team, roadmap, vision, ask, and closin
 
   const closing = slide(20);
   assert.match(closing, /Thank you\./i);
+  assert.match(closing, /The Mission: To raise the ceiling on what's possible with AI \+ Human collaboration for the next generation/i);
+  assert.match(closing, /Goal:\s*Make learning fun, accessible, and a shared social experience/i);
   assert.match(closing, /esthertee@useflowst\.com|info@useflowst\.com/i);
   assert.match(closing, /https:\/\/cal\.com\/estherbawot/i);
   assert.match(closing, /useflowst\.com/i);
