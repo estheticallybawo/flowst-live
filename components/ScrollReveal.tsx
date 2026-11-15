@@ -4,9 +4,8 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 const TARGET_SELECTOR = [
-  "main > section",
+  "main > section:not(.journal-archive, .home-journal)",
   ".narrative-block",
-  ".article-card",
   ".agent-card",
   ".studios-showcase",
   ".about-statement",
@@ -38,7 +37,7 @@ export function ScrollReveal() {
     const viewportHeight = window.innerHeight || 800;
 
     // Elements above or near the fold should be immediately visible
-    elements.forEach((el, index) => {
+    elements.forEach((el) => {
       const rect = el.getBoundingClientRect();
       const isAboveTheFold = rect.top < viewportHeight * 0.75;
 
@@ -46,7 +45,7 @@ export function ScrollReveal() {
 
       // Check for parent grid to apply subtle stagger index
       const parent = el.parentElement;
-      if (parent && (parent.classList.contains("articles-list") || parent.classList.contains("agent-sequence") || parent.classList.contains("partnership-opportunities__grid"))) {
+      if (parent && (parent.classList.contains("agent-sequence") || parent.classList.contains("partnership-opportunities__grid"))) {
         const siblingIndex = Array.from(parent.children).indexOf(el);
         el.style.setProperty("--reveal-index", String(siblingIndex));
       }

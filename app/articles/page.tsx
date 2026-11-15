@@ -1,52 +1,64 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import { SiteShell } from "@/components/marketing/SiteShell";
-import { ClosingStatement, Eyebrow, LinkArrow } from "@/components/marketing/Primitives";
+import { ClosingStatement } from "@/components/marketing/Primitives";
+import { ArticleList, ArticleMeta } from "@/components/marketing/ArticleList";
 import { ARTICLES } from "@/lib/articles";
 
 export const metadata: Metadata = {
   title: "Articles | The Flowst Experience",
   description:
-    "Perspectives, founder essays, and inside thoughts on human potential, AI, learning science, and the next generation of builders.",
+    "Perspectives and inside thoughts on human potential, AI, learning science, and the next generation of builders.",
 };
 
 export default function ArticlesIndexPage() {
+  const [featured, ...archive] = ARTICLES;
+
   return (
     <SiteShell>
-      <header className="articles-header marketing-container">  
-        <h1>Articles &amp; <strong>Perspectives</strong></h1>
+      <header className="journal-heading marketing-container">
+        <h1>Articles &amp;<br /> perspectives</h1>
         <p>
-          Inside thoughts from building Flowst: questioning assumptions about artificial intelligence,
-          learning, human agency, and how we prepare the next generation to build what comes next.
+          Articles from The Flowst Experience on how we learn, what we build with AI,
+          and what young people need to find their own direction.
         </p>
       </header>
 
-      <section className="articles-list marketing-container" aria-label="Articles list">
-        {ARTICLES.map((article) => (
-          <article className="article-card" key={article.slug}>
-            <div className="article-card__meta">
-              <span className="article-card__date">{article.publishedAt}</span>
-              <span className="article-card__separator">·</span>
-              <span className="article-card__read">{article.readingTime}</span>
+      {featured ? (
+        <article className="journal-feature marketing-container">
+          <Link
+            className="journal-feature__link"
+            href={`/articles/${featured.slug}`}
+            aria-labelledby="journal-feature-title"
+          >
+            <div className="journal-feature__copy">
+              <p className="journal-feature__label">Latest essay</p>
+              <h2 id="journal-feature-title">{featured.title}</h2>
+              <p className="journal-feature__summary">{featured.subtitle}</p>
+              <ArticleMeta article={featured} />
+              <span className="journal-feature__action" aria-hidden="true">
+                Read the essay <span className="journal-arrow"><ArrowUpRightIcon size={19} /></span>
+              </span>
             </div>
-            <h2 className="article-card__title">
-              <Link href={`/articles/${article.slug}`}>{article.title}</Link>
-            </h2>
-            <p className="article-card__excerpt">{article.excerpt}</p>
-            <div className="article-card__footer">
-              <div className="article-card__author">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={article.author.image} alt={article.author.name} />
-                <div>
-                  <strong>{article.author.name}</strong>
-                  <span>{article.author.role}</span>
-                </div>
+            {featured.cover && (
+              <div className="journal-feature__image">
+                <Image src={featured.cover.src} alt="" fill sizes="(max-width: 760px) 92vw, 54vw" preload />
               </div>
-              <LinkArrow href={`/articles/${article.slug}`}>Read article</LinkArrow>
-            </div>
-          </article>
-        ))}
-      </section>
+            )}
+          </Link>
+        </article>
+      ) : (
+        <p className="journal-archive marketing-container">New articles will appear here as they’re published.</p>
+      )}
+
+      {archive.length > 0 && (
+        <section className="journal-archive marketing-container" aria-labelledby="journal-archive-title">
+          <h2 id="journal-archive-title">Earlier articles</h2>
+          <ArticleList articles={archive} showExcerpts />
+        </section>
+      )}
 
       <ClosingStatement
         title="Stay in the loop as we publish."

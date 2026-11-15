@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
+import { ArticleList, ArticleMeta } from "@/components/marketing/ArticleList";
 import { SiteShell } from "@/components/marketing/SiteShell";
-import { ClosingStatement, Eyebrow, LinkArrow } from "@/components/marketing/Primitives";
+import { ClosingStatement } from "@/components/marketing/Primitives";
 import { ARTICLES, getArticleBySlug } from "@/lib/articles";
 
 export async function generateStaticParams() {
@@ -28,8 +31,9 @@ export async function generateMetadata({
       title: article.title,
       description: article.excerpt,
       type: "article",
-      publishedTime: "2026-11-10",
+      publishedTime: article.publishedTime,
       authors: [article.author.name],
+      images: article.cover ? [{ url: article.cover.src, alt: article.cover.alt }] : undefined,
     },
   };
 }
@@ -73,7 +77,7 @@ function ArticleOneContent() {
         their own minds and their place in the world.
       </p>
 
-      <h2>Here is how the idea of ASI suffocates human imagination:</h2>
+      <h2 id="how-asi-affects-imagination">Here is how the idea of ASI suffocates human imagination:</h2>
 
       <section className="article-pillar">
         <span className="article-pillar__number">01</span>
@@ -129,7 +133,7 @@ function ArticleOneContent() {
 
       <hr className="article-post__divider" />
 
-      <h2>Why our work with Flowst is so urgent</h2>
+      <h2 id="why-flowst">Why our work with Flowst is so urgent</h2>
 
       <p>
         This is why our work with Flowst is so important and urgent to me. Our goal is to reach
@@ -195,7 +199,7 @@ function ArticleTwoContent() {
         broadcasting content downward, and hoping the student figures out the rest.
       </blockquote>
 
-      <h2>The &ldquo;Hope and Judge&rdquo; model</h2>
+      <h2 id="hope-and-judge">The &ldquo;Hope and Judge&rdquo; model</h2>
 
       <p>
         Why do I say this? Because in its current implementation, AI serves the exact same purpose
@@ -243,7 +247,7 @@ function ArticleTwoContent() {
 
       <hr className="article-post__divider" />
 
-      <h2>The gap AI is actually exposing</h2>
+      <h2 id="the-gap">The gap AI is actually exposing</h2>
 
       <p>
         What we are failing to see is that AI didn’t break education. AI is simply{" "}
@@ -275,7 +279,7 @@ function ArticleTwoContent() {
         ). But the arrival of AI makes resolving this gap non-negotiable.
       </p>
 
-      <h2>Honoring the past, but refusing to stay stuck</h2>
+      <h2 id="honoring-the-past">Honoring the past, but refusing to stay stuck</h2>
 
       <p>
         I am not saying the current educational system is flawed at its roots. It honestly served
@@ -316,6 +320,205 @@ function ArticleTwoContent() {
   );
 }
 
+function AINativeBuildersContent() {
+  return (
+    <>
+      <p className="article-lead">
+        About a decade ago, I got my first internship as a radio host. Some of the people
+        I worked with were surprised by how many different subjects I knew a little about.
+        I kept hearing the same advice: if you want to be a good radio host, learn a little
+        about everything.
+      </p>
+
+      <p>
+        I took that advice seriously. I made a habit of learning about things well outside
+        broadcasting because I thought it would make me better on air. My career eventually
+        took me into software engineering, but that old lesson has been on my mind again as
+        I think about the next generation of AI-native builders.
+      </p>
+
+      <h2 id="knowing-enough">Knowing enough to see a possibility</h2>
+
+      <p>
+        I keep coming back to the saying about being a jack of all trades. There’s something
+        to be said for knowing a little about many things, especially when the work calls
+        for connecting ideas from different fields. Specialization still matters. I know
+        how much work it took to learn enough software engineering to build products I
+        cared about. With AI, more people can try building things that once took years of
+        specialist training or an entire team to attempt.
+      </p>
+
+      <p>
+        You can only explore possibilities you know about or are curious enough to discover.
+        Where does that curiosity come from? Sometimes it starts with seeing what someone
+        else is working on, or encountering a field you’d never thought to look into.
+        Knowing a little about many things has changed the questions I ask when I work
+        with AI, the connections I make, and how far I’m willing to take an idea.
+      </p>
+
+      <h2 id="what-that-means-for-flowst">What that means for Flowst</h2>
+
+      <p>
+        This is one of the ideas shaping what we build at Flowst. Alongside teaching young
+        people how AI works, we want to give them experiences that make them curious about
+        what they could do with it. How might a child who loves fashion discover the ways
+        people use technology to design clothes? What might a child fascinated by space
+        want to try after seeing what people are building for space exploration?
+      </p>
+
+      <p>
+        The same questions apply to agriculture, healthcare, entertainment, and fields
+        young people haven’t come across yet. I want them to see what people are already
+        doing, follow an interest far enough to spot something they could contribute, and
+        get a chance to try it for themselves with AI.
+      </p>
+
+      <p>
+        I don’t think we should wait until young people are choosing careers to give them
+        that chance. I had years to build up the curiosity I bring to working with AI.
+        The earlier young people get to explore what interests them, the more time they have
+        to develop the imagination and taste to decide what’s worth building.
+      </p>
+    </>
+  );
+}
+
+const flowStateComponents = [
+  ["Time Engineering", "When should an agent engage, pause, or revisit earlier learning?"],
+  ["Trust Engineering", "Can people understand what the AI is doing, predict what it will do next, supervise it, and know when to trust it?"],
+  ["Cognitive Engineering", "How can an agent scaffold learning without spoon-feeding?"],
+  ["Reasoning Engineering", "How should an agent reason through its decisions efficiently?"],
+  ["Context and Memory", "What should the agent know in the moment, and what should it remember?"],
+  ["Evidence Engineering", "What evidence justifies a claim about learning?"],
+  ["Evaluation Engineering", "How do we measure what remains after the interaction?"],
+  ["Autonomy and Authority", "What may an agent do independently?"],
+] as const;
+
+function FlowStateEngineeringContent() {
+  return (
+    <>
+      <p className="article-lead">
+        General-purpose AI can explain almost anything. It can give you an answer in
+        seconds or solve a problem that would take you much longer. While building
+        Flowst, I kept thinking about what that means for learning. What happens when
+        AI takes over the part you needed to work through yourself?
+      </p>
+
+      <h2 id="what-is-flow">What is flow state?</h2>
+
+      <p>
+        In psychology, flow is the experience of being deeply absorbed in what
+        you’re doing. It can happen when a challenge stretches you and still feels
+        within reach.{" "}
+        <a href="https://nuovoeutile.it/wp-content/uploads/2015/12/2002-Flow.pdf">
+          <cite>The Concept of Flow</cite>
+        </a>
+      </p>
+
+      <p>
+        There’s also the part of learning where you get a little frustrated. You try
+        something, it doesn’t work, and you go back over what you did. Sometimes
+        that’s when you finally see where you went wrong.
+      </p>
+
+      <h2 id="why-flowstate-engineering">Why I call it FlowState Engineering</h2>
+
+      <p>
+        That question kept coming up in the product design and in the architecture
+        of our AI agents. I wanted a way to think about those decisions together,
+        so I coined <strong>FlowState Engineering</strong>. It’s the intelligence
+        orchestration framework we use at{" "}
+        <a href="https://www.linkedin.com/company/the-flowst/">The Flowst Experience</a>{" "}
+        to decide what Flowst’s agents can do, how they behave, and how people work
+        with them in the product.
+      </p>
+
+      <p>
+        Picture a learner trying to build a cardboard bridge and it buckles. The agent could
+        show them a stronger design. It could also ask them to point to where the
+        bridge bent first and give them time to try something and gives them responses based on
+        depends on what they’ve already tried.
+      </p>
+
+      <figure className="article-post__illustration">
+        <Image
+          src="/assets/articles/flowstate-prototype.webp"
+          alt="Hands adjusting a cardboard brace on a small bridge prototype"
+          width={1200}
+          height={800}
+          sizes="(max-width: 760px) 90vw, 750px"
+        />
+      </figure>
+
+      <p>
+        When we build an interaction like that at Flowst, we have to decide what
+        the agent should remember about the learner’s earlier attempts, when it
+        should step in, and how much help it should offer. If the learner wants
+        another go on their own, we have to design for that, too. I wanted the
+        framework to cover those decisions wherever an agent is asked to help.
+      </p>
+
+      <h2 id="flowstate-components">Eight questions behind the framework</h2>
+      <dl className="article-post__framework">
+        {flowStateComponents.map(([component, question]) => (
+          <div key={component}>
+            <dt>{component}</dt>
+            <dd>{question}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <p>
+        These are the questions that shape FlowState Engineering and how we’re
+        implementing it at Flowst. The next time that learner sits down with a
+        bridge that won’t hold, I’d like them to remember where the first one
+        bent and have an idea of what to try.
+      </p>
+
+      <p>
+        That’s the kind of  and agency we’re designing for. On Flowst, what an agent does
+        in the moment matters because of what the learner can do afterward.
+      </p>
+    </>
+  );
+}
+
+const articleContent = new Map<string, {
+  Content: typeof ArticleOneContent;
+  sections: readonly (readonly [id: string, label: string])[];
+}>([
+  ["flowstate-engineering", {
+    Content: FlowStateEngineeringContent,
+    sections: [
+      ["what-is-flow", "What is flow state?"],
+      ["why-flowstate-engineering", "Why I call it FlowState Engineering"],
+      ["flowstate-components", "Eight questions behind the framework"],
+    ],
+  }],
+  ["can-the-race-to-asi-produce-a-psychological-ceiling", {
+    Content: ArticleOneContent,
+    sections: [
+      ["how-asi-affects-imagination", "How ASI affects imagination"],
+      ["why-flowst", "Why Flowst is urgent"],
+    ],
+  }],
+  ["ai-isnt-breaking-education-its-exposing-the-gap", {
+    Content: ArticleTwoContent,
+    sections: [
+      ["hope-and-judge", "The “Hope and Judge” model"],
+      ["the-gap", "The gap AI is exposing"],
+      ["honoring-the-past", "Honoring the past"],
+    ],
+  }],
+  ["why-ai-native-builders-need-curiosity", {
+    Content: AINativeBuildersContent,
+    sections: [
+      ["knowing-enough", "Knowing enough to see a possibility"],
+      ["what-that-means-for-flowst", "What that means for Flowst"],
+    ],
+  }],
+]);
+
 export default async function ArticlePage({
   params,
 }: {
@@ -323,66 +526,83 @@ export default async function ArticlePage({
 }) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
-
-  if (!article) {
+  const entry = articleContent.get(slug);
+  if (!article || !entry) {
     notFound();
   }
+  const { Content, sections } = entry;
+  const otherArticles = ARTICLES.filter((other) => other.slug !== slug).slice(0, 2);
 
   return (
     <SiteShell>
       <article className="article-post marketing-container">
         <header className="article-post__header">
-          <div className="article-post__breadcrumb">
-            <Link href="/articles">← Back to Articles</Link>
-          </div>
-          <Eyebrow>The Flowst Experience · Essay</Eyebrow>
+          <nav aria-label="Breadcrumb">
+            <Link href="/articles" className="journal-back">
+              <ArrowLeftIcon size={18} aria-hidden="true" /> All articles
+            </Link>
+          </nav>
+          <p className="article-post__topic">{article.tags[0]}</p>
           <h1 className="article-post__title">{article.title}</h1>
           <p className="article-post__subtitle">{article.subtitle}</p>
 
           <div className="article-post__byline">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={article.author.image}
-              alt={article.author.name}
+              alt=""
+              width={48}
+              height={48}
               className="article-post__avatar"
             />
             <div className="article-post__author-info">
               <strong>{article.author.name}</strong>
-              <span>
-                {article.author.role} · {article.publishedAt} · {article.readingTime}
-              </span>
+              <span>{article.author.role}</span>
             </div>
+            <ArticleMeta article={article} />
           </div>
         </header>
 
-        <hr className="article-post__divider" />
+        {article.cover && (
+          <figure className="article-post__cover">
+            <Image src={article.cover.src} alt={article.cover.alt} fill sizes="(max-width: 1300px) 94vw, 1260px" />
+          </figure>
+        )}
 
-        <div className="article-post__body">
-          {slug === "can-the-race-to-asi-produce-a-psychological-ceiling" ? (
-            <ArticleOneContent />
-          ) : slug === "ai-isnt-breaking-education-its-exposing-the-gap" ? (
-            <ArticleTwoContent />
-          ) : null}
-        </div>
+        <div className="article-post__layout">
+          <nav className="article-post__contents" aria-labelledby="article-contents-title">
+            <h2 id="article-contents-title">In this essay</h2>
+            <ul>
+              {sections.map(([id, label]) => (
+                <li key={id}><a href={`#${id}`}>{label}</a></li>
+              ))}
+            </ul>
+          </nav>
 
-        <footer className="article-post__footer">
-          <div className="article-post__author-bio">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={article.author.image} alt={article.author.name} />
-            <div>
-              <h4>About the Author</h4>
-              <p>
-                <strong>{article.author.name}</strong> is a Nigerian software engineer, former
-                educator, and media professional. She is the founder of The Flowst Experience,
-                building Flowst to raise the ceiling on what’s possible with human-AI collaboration.
-              </p>
+          <div className="article-post__reading">
+            <div className="article-post__body">
+              <Content />
             </div>
+            <footer className="article-post__author-bio">
+              <Image src={article.author.image} alt="" width={64} height={64} />
+              <div>
+                <h2>About the author</h2>
+                <p>
+                  <strong>{article.author.name}</strong> is a Nigerian software engineer, former
+                  educator, and media professional. She is the founder of The Flowst Experience,
+                  building Flowst to raise the ceiling on what’s possible with human-AI collaboration.
+                </p>
+              </div>
+            </footer>
           </div>
-          <div className="article-post__navigation">
-            <LinkArrow href="/articles">Explore all articles</LinkArrow>
-          </div>
-        </footer>
+        </div>
       </article>
+
+      {otherArticles.length > 0 && (
+        <section className="journal-archive marketing-container" aria-labelledby="more-essays-title">
+          <h2 id="more-essays-title">More Articles</h2>
+          <ArticleList articles={otherArticles} />
+        </section>
+      )}
 
       <ClosingStatement
         title="Be part of the conversation."

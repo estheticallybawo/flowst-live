@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { ARTICLES } from "@/lib/articles";
 import { SITE_URL } from "@/lib/site";
 const routes = [
   "",
@@ -16,6 +17,8 @@ const routes = [
   "/agents/kai",
   "/how-flowst-adapts",
   "/blog",
+  "/articles",
+  ...ARTICLES.map(({ slug }) => `/articles/${slug}`),
   "/updates",
   "/about",
   "/partnerships",

@@ -10,6 +10,8 @@ import {
 import { StudiosShowcase } from "@/components/studios/StudiosShowcase";
 import { BetaButton } from "@/components/marketing/Actions";
 import { Button } from "@/components/ui/Button";
+import { ArticleList } from "@/components/marketing/ArticleList";
+import { ARTICLES } from "@/lib/articles";
 
 export const metadata: Metadata = {
   title: "Flowst | Learning experiences that adapt",
@@ -256,6 +258,17 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {ARTICLES.length > 0 && (
+        <section id="articles" className="home-journal marketing-container" aria-labelledby="home-journal-title">
+          <div className="home-journal__intro">
+            <h2 id="home-journal-title">Articles &amp; perspectives</h2>
+            <p>Articles on AI, learning, and the questions behind Flowst.</p>
+            <LinkArrow href="/articles">View all articles</LinkArrow>
+          </div>
+          <ArticleList articles={ARTICLES.slice(0, 3)} />
+        </section>
+      )}
 
       <section
         id="support"

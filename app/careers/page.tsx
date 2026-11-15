@@ -290,7 +290,7 @@ const DEPARTMENTS: Department[] = [
         title: "Communications & Storytelling",
         equity: "0.2% – 0.4% Equity",
         tags: ["Storytelling", "Voice of Flowst", "Community & Culture"],
-        desc: "Articulate the philosophy of Flowst to the world. You are the voice of our mission across essays, community updates, educational YouTube videos, and partnerships.",
+        desc: "Articulate the philosophy of Flowst to the world. You are the voice of our mission across articles, community updates, educational YouTube videos, and partnerships.",
         focus: [
           "Authoring thoughtful founder essays, field notes, and educational articles",
           "Collaborating with Flowst Studios on narrative scripts and educational storytelling",
