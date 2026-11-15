@@ -262,7 +262,7 @@ export default function HomePage() {
       {ARTICLES.length > 0 && (
         <section id="articles" className="home-journal marketing-container" aria-labelledby="home-journal-title">
           <div className="home-journal__intro">
-            <h2 id="home-journal-title">Articles &amp; perspectives</h2>
+            <h2 id="home-journal-title">Articles &amp; <span className="journal-title-accent">perspectives</span></h2>
             <p>Articles on AI, learning, and the questions behind Flowst.</p>
             <LinkArrow href="/articles">View all articles</LinkArrow>
           </div>

@@ -1,6 +1,7 @@
 export interface Article {
   slug: string;
   title: string;
+  titleAccent?: string;
   subtitle: string;
   excerpt: string;
   publishedAt: string;
@@ -19,6 +20,7 @@ export const ARTICLES: readonly Article[] = [
   {
     slug: "flowstate-engineering",
     title: "FlowState Engineering: A Proposed framework for designing intelligent systems for learning",
+    titleAccent: "designing intelligent systems for learning",
     subtitle: "The intelligence orchestration framework behind Flowst’s agents and product design.",
     excerpt:
       "Eight questions shape what Flowst’s agents can do, how they behave, and how we design the experience around them.",
@@ -39,6 +41,7 @@ export const ARTICLES: readonly Article[] = [
   {
     slug: "why-ai-native-builders-need-curiosity",
     title: "Why the next generation of AI-native builders need to know a little about everything",
+    titleAccent: "know a little about everything",
     subtitle:
       "What my first radio internship taught me about curiosity, and why that lesson is shaping what we build at Flowst.",
     excerpt:
@@ -60,6 +63,7 @@ export const ARTICLES: readonly Article[] = [
   {
     slug: "can-the-race-to-asi-produce-a-psychological-ceiling",
     title: "Can the Race to ASI Produce a Psychological Ceiling for Human Potential?",
+    titleAccent: "Psychological Ceiling for Human Potential?",
     subtitle:
       "Why framing machines as the inevitable apex of intelligence risks tricking humanity into learned helplessness—and how we must shatter that ceiling before it hardens.",
     excerpt:
@@ -77,6 +81,7 @@ export const ARTICLES: readonly Article[] = [
   {
     slug: "ai-isnt-breaking-education-its-exposing-the-gap",
     title: "AI Isn't the Problem in Education. It's Holding Up a Mirror to It.",
+    titleAccent: "It's Holding Up a Mirror to It.",
     subtitle:
       "Why the panic over students getting instant answers misses the real issue—and how our obsession with one-way content delivery created the vulnerability AI is now exposing.",
     excerpt:

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import { SiteShell } from "@/components/marketing/SiteShell";
 import { ClosingStatement } from "@/components/marketing/Primitives";
-import { ArticleList, ArticleMeta } from "@/components/marketing/ArticleList";
+import { ArticleList, ArticleMeta, ArticleTitleText } from "@/components/marketing/ArticleList";
 import { ARTICLES } from "@/lib/articles";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default function ArticlesIndexPage() {
   return (
     <SiteShell>
       <header className="journal-heading marketing-container">
-        <h1>Articles &amp;<br /> perspectives</h1>
+        <h1>Articles &amp;<br /> <span className="journal-title-accent">perspectives</span></h1>
         <p>
           Articles from The Flowst Experience on how we learn, what we build with AI,
           and what young people need to find their own direction.
@@ -35,7 +35,7 @@ export default function ArticlesIndexPage() {
           >
             <div className="journal-feature__copy">
               <p className="journal-feature__label">Latest essay</p>
-              <h2 id="journal-feature-title">{featured.title}</h2>
+              <h2 id="journal-feature-title"><ArticleTitleText article={featured} /></h2>
               <p className="journal-feature__summary">{featured.subtitle}</p>
               <ArticleMeta article={featured} />
               <span className="journal-feature__action" aria-hidden="true">

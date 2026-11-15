@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
-import { ArticleList, ArticleMeta } from "@/components/marketing/ArticleList";
+import { ArticleList, ArticleMeta, ArticleTitleText } from "@/components/marketing/ArticleList";
 import { SiteShell } from "@/components/marketing/SiteShell";
 import { ClosingStatement } from "@/components/marketing/Primitives";
 import { ARTICLES, getArticleBySlug } from "@/lib/articles";
@@ -543,7 +543,7 @@ export default async function ArticlePage({
             </Link>
           </nav>
           <p className="article-post__topic">{article.tags[0]}</p>
-          <h1 className="article-post__title">{article.title}</h1>
+          <h1 className="article-post__title"><ArticleTitleText article={article} /></h1>
           <p className="article-post__subtitle">{article.subtitle}</p>
 
           <div className="article-post__byline">

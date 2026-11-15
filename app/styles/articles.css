@@ -21,9 +21,17 @@
 .journal-heading h1,
 .article-post__title {
   color: var(--journal-ink);
-  font-weight: 600;
-  line-height: 1.09;
-  letter-spacing: -.036em;
+  font-weight: var(--weight-display);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+.journal-title-accent {
+  color: #0879ba;
+}
+
+.journal-feature .journal-title-accent {
+  color: #bacfe8;
 }
 
 .journal-heading h1 {
@@ -67,7 +75,7 @@
 .journal-feature__copy h2 {
   max-width: 25ch;
   color: #fff;
-  font: 600 clamp(1.45rem, 2.55vw, 2.8rem)/1.17 var(--font-heading);
+  font: var(--weight-display) clamp(1.45rem, 2.55vw, 2.8rem)/1.17 var(--font-heading);
   letter-spacing: -.027em;
   text-wrap: balance;
 }
@@ -165,7 +173,7 @@
 .journal-archive > h2,
 .home-journal__intro > h2 {
   color: var(--journal-ink);
-  font: 600 clamp(1.55rem, 3.15vw, 3rem)/1.15 var(--font-heading);
+  font: var(--weight-display) clamp(1.55rem, 3.15vw, 3rem)/1.15 var(--font-heading);
   letter-spacing: -.032em;
   text-wrap: balance;
 }
@@ -198,7 +206,7 @@
   max-width: 44ch;
   color: var(--journal-ink);
   font-size: clamp(1.05rem, 1.65vw, 1.52rem);
-  font-weight: 600;
+  font-weight: var(--weight-display);
   line-height: 1.32;
   letter-spacing: -.018em;
 }
@@ -318,7 +326,7 @@
 
 .article-post__contents h2,
 .article-post__author-bio h2 {
-  font: 600 1rem/1.35 var(--font-body);
+  font: var(--weight-display) 1rem/1.35 var(--font-body);
   letter-spacing: 0;
   color: var(--journal-ink);
 }
@@ -375,7 +383,7 @@
 
 .article-post__framework dt {
   color: var(--journal-ink);
-  font-weight: 600;
+  font-weight: var(--weight-display);
 }
 
 .article-post__framework dd {
@@ -400,6 +408,7 @@
   margin-block: 2.15em .65em;
   color: var(--journal-ink);
   font-size: clamp(1.28rem, 2.35vw, 2rem);
+  font-weight: var(--weight-display);
   line-height: 1.28;
   letter-spacing: -.025em;
   text-wrap: balance;

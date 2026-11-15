@@ -2,6 +2,18 @@ import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import type { Article } from "@/lib/articles";
 
+export function ArticleTitleText({ article }: { article: Article }) {
+  const { title, titleAccent } = article;
+  if (!titleAccent || !title.endsWith(titleAccent)) return title;
+
+  return (
+    <>
+      {title.slice(0, -titleAccent.length)}
+      <span className="journal-title-accent">{titleAccent}</span>
+    </>
+  );
+}
+
 export function ArticleMeta({ article }: { article: Article }) {
   return (
     <div className="journal-meta">
