@@ -46,48 +46,29 @@ export function Skeleton({
 
 export function ArticleCardSkeleton() {
   return (
-    <article className="article-card article-card--skeleton" aria-hidden="true">
-      <div className="article-card__meta" style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
-        <Skeleton width="90px" height="14px" radius="4px" variant="text" />
-        <span className="article-card__separator">·</span>
-        <Skeleton width="60px" height="14px" radius="4px" variant="text" />
+    <div className="journal-feature__link article-card--skeleton" aria-hidden="true">
+      <div className="journal-feature__copy">
+        <Skeleton width="5rem" height="1rem" />
+        <Skeleton width="100%" height="clamp(5rem, 9vw, 9rem)" />
+        <Skeleton width="90%" height="3rem" />
+        <Skeleton width="9rem" height="1rem" />
+        <Skeleton width="8rem" height="2.75rem" />
       </div>
-      <div style={{ margin: "1rem 0 0.85rem" }}>
-        <Skeleton width="92%" height="28px" radius="6px" style={{ marginBottom: "0.5rem" }} />
-        <Skeleton width="70%" height="28px" radius="6px" />
-      </div>
-      <div style={{ margin: "0.85rem 0 1.5rem" }}>
-        <Skeleton width="100%" height="16px" radius="4px" style={{ marginBottom: "0.45rem" }} />
-        <Skeleton width="96%" height="16px" radius="4px" style={{ marginBottom: "0.45rem" }} />
-        <Skeleton width="82%" height="16px" radius="4px" />
-      </div>
-      <div className="article-card__footer" style={{ borderTop: "1px solid rgba(13, 15, 20, 0.07)", paddingTop: "1rem" }}>
-        <div className="article-card__author" style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-          <Skeleton width="38px" height="38px" variant="circular" />
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.3rem" }}>
-            <Skeleton width="110px" height="14px" radius="4px" />
-            <Skeleton width="140px" height="11px" radius="4px" />
-          </div>
-        </div>
-      </div>
-    </article>
+      <div className="journal-feature__image" />
+    </div>
   );
 }
 
 export function ArticlesIndexSkeleton() {
   return (
-    <div className="articles-skeleton-container" aria-label="Loading articles">
-      <header className="articles-header marketing-container" style={{ pointerEvents: "none" }}>
-        <Skeleton width="180px" height="22px" radius="999px" style={{ marginBottom: "1rem" }} />
-        <Skeleton width="380px" height="48px" radius="8px" style={{ marginBottom: "1rem" }} />
-        <Skeleton width="600px" height="20px" radius="4px" style={{ marginBottom: "0.5rem" }} />
-        <Skeleton width="480px" height="20px" radius="4px" />
+    <div className="articles-skeleton-container" role="status" aria-label="Loading articles">
+      <header className="journal-heading marketing-container" aria-hidden="true">
+        <Skeleton width="90%" height="clamp(4rem, 13vw, 11rem)" />
+        <Skeleton width="90%" height="4rem" />
       </header>
-
-      <section className="articles-list marketing-container" aria-hidden="true">
+      <div className="journal-feature marketing-container" aria-hidden="true">
         <ArticleCardSkeleton />
-        <ArticleCardSkeleton />
-      </section>
+      </div>
     </div>
   );
 }

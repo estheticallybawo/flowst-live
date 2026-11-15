@@ -33,13 +33,14 @@ test("homepage leaves the feature catalogue in navigation and explains people an
   assert.doesNotMatch(faqBlock,/workspaces|coming soon|At launch|features/i);
 });
 
-test("homepage preserves the original section order and six-agent hero", () => {
+test("homepage places articles between the community and FAQ and keeps the six-agent hero", () => {
   const content = source.slice(source.indexOf("<SiteShell>"));
-  const markers = ["<PageHero", 'id="use-cases"', 'id="about-flowst"', 'id="intelligence"', "<StudiosShowcase", 'id="community"', 'id="support"', "<ClosingStatement"];
+  const markers = ["<PageHero", 'id="use-cases"', 'id="about-flowst"', 'id="intelligence"', "<StudiosShowcase", 'id="community"', 'id="articles"', 'id="support"', "<ClosingStatement"];
   const positions = markers.map((marker) => content.indexOf(marker));
   assert.ok(positions.every((position) => position >= 0));
   assert.ok(positions.every((position, index) => index === 0 || position > positions[index - 1]));
-  assert.deepEqual([...content.matchAll(/<section\s+id="([^"]+)"/g)].map((match) => match[1]), ["use-cases", "about-flowst", "intelligence", "community", "support"]);
+  assert.deepEqual([...content.matchAll(/<section\s+id="([^"]+)"/g)].map((match) => match[1]), ["use-cases", "about-flowst", "intelligence", "community", "articles", "support"]);
+  assert.match(content, /<ArticleList articles=\{ARTICLES\.slice\(0, 3\)\}/);
   for (const anchor of ["how-learning-works", "agent-workspaces"]) assert.ok(content.includes(`<span id="${anchor}" aria-hidden="true" />`));
   assert.doesNotMatch(content,/<section\b[^>]*id="agent-workspaces"/);
   const hero = content.match(/<PageHero([\s\S]*?)<\/PageHero>/)?.[1] ?? "";
@@ -59,7 +60,7 @@ test("homepage links to the learning approach and FAQ", () => {
   for (const href of ["/how-flowst-adapts","/support/faq"]) assert.match(source,new RegExp(href.replaceAll("/","\\/")));
 });
 
-test("homepage About section invites visitors into the About chapters rather than reciting full essays", () => {
+test("homepage About section invites visitors into the About chapters rather than reciting full articles", () => {
   assert.match(source, /id="about-flowst"/);
   assert.match(source, /about-preview-grid/);
   assert.match(source, /aboutPreviews\.map/);

@@ -4,7 +4,9 @@ import test from "node:test";
 test("Articles and Updates use truthful states", () => {
   const articles=readFileSync("app/articles/page.tsx","utf8");
   const updates=readFileSync("app/updates/page.tsx","utf8");
-  assert.match(articles,/Articles &amp; <strong>Perspectives<\/strong>/i);
+  const articleHeading = articles.match(/<h1>(.*?)<\/h1>/s)?.[1].replace(/<[^>]*>/g, "");
+  assert.equal(articleHeading, "Articles &amp; perspectives");
+  assert.match(articles,/const \[featured, \.\.\.archive\] = ARTICLES/);
   assert.match(updates,/publish updates when the work ships/i);
   assert.equal(existsSync("app/articles/[slug]/page.tsx"),true);
 });
