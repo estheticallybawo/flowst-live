@@ -221,6 +221,20 @@ export default function AboutPage() {
               </span>
             </p>
             <p>
+              <strong>Portfolio</strong>
+              <span>
+                Explore Esther&apos;s software engineering and design work at{" "}
+                <a
+                  href="https://esthertsotso.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
+                >
+                  esthertsotso.com ↗
+                </a>
+              </span>
+            </p>
+            <p>
               <strong>Built by a generalist builder</strong>
               <span>
                 Knowing a little about many things shapes how Esther explores with AI,

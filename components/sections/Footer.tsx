@@ -21,7 +21,7 @@ const FOOTER_LINKS = [
 const SOCIAL_LINKS = [
   { label: "YouTube", href: STUDIOS_CHANNEL.url, Icon: YoutubeLogo },
   { label: "Instagram", href: "https://www.instagram.com/use_flowst/", Icon: InstagramLogo },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/useflowst/", Icon: LinkedinLogo },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/the-flowst/", Icon: LinkedinLogo },
   { label: "X", href: "https://x.com/useflowst", Icon: XLogo },
   { label: "WhatsApp", href: "https://wa.me/message/REEVGMHHR6XOJ1", Icon: WhatsappLogo },
 ] as const;
@@ -83,7 +83,7 @@ export function Footer() {
       </div>
 
       <div className="site-footer__bottom">
-        <span>© {year} Flowst by The Flowst Experience Inc. All rights reserved.</span>
+        <span>© {year} Flowst by The Flowst Experience LTD. All rights reserved.</span>
         <div className="site-footer__legal">
           <Link href="/sitemap">Sitemap</Link>
           {LEGAL_LINKS.map((item) => (

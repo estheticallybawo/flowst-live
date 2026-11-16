@@ -9,12 +9,13 @@ const slide = (number: number) => {
   return pitch.slice(start, end === -1 ? pitch.indexOf("</main>", start) : end);
 };
 
-test("investor pitch is an exact twenty-slide conversation deck with Table of Contents", () => {
-  assert.equal((pitch.match(/<section class="slide/g) ?? []).length, 20);
+test("pitch is an exact nineteen-slide conversation deck with Table of Contents", () => {
+  assert.equal((pitch.match(/<section class="slide/g) ?? []).length, 19);
   assert.match(pitch, /<h1 class="cover-title" id="t1">THE FLOWST EXPERIENCE<\/h1>/);
   assert.match(pitch, /Phygital Experiences for Lifelong Learning/i);
   assert.doesNotMatch(pitch, /\bSILT\b/);
-  assert.equal((pitch.match(/\d{2} \/ 20/g) ?? []).length, 20);
+  assert.doesNotMatch(slide(1), /pre-seed/i);
+  assert.equal((pitch.match(/\d{2} \/ 19/g) ?? []).length, 19);
   assert.match(pitch, /The Flowst Experience LTD · Pitch Deck · November 2026/);
 });
 
@@ -25,10 +26,11 @@ test("slide two delivers the executive Table of Contents overview", () => {
   for (const part of ["Part 01", "Part 02", "Part 03", "Part 04", "Part 05"]) {
     assert.ok(toc.includes(part), `missing TOC part: ${part}`);
   }
-  for (const link of ["#slide-3", "#slide-4", "#slide-7", "#slide-11", "#slide-15", "#slide-19", "#slide-20"]) {
+  for (const link of ["#slide-3", "#slide-4", "#slide-7", "#slide-11", "#slide-15", "#slide-19"]) {
     assert.ok(toc.includes(`href="${link}"`), `missing TOC anchor link: ${link}`);
   }
-  assert.match(toc, /02 \/ 20/);
+  assert.ok(!toc.includes('href="#slide-20"'), "TOC must not link to non-existent slide 20");
+  assert.match(toc, /02 \/ 19/);
 });
 
 test("slide three and four deliver company snapshot and core pitch", () => {
@@ -38,7 +40,7 @@ test("slide three and four deliver company snapshot and core pitch", () => {
   assert.match(snapshot, /You can only explore possibilities you're aware of or curious enough to discover/i);
   assert.match(snapshot, /Our First Product — Flowst/i);
   assert.match(snapshot, /Product development began in June 2026/i);
-  assert.match(snapshot, /03 \/ 20/);
+  assert.match(snapshot, /03 \/ 19/);
 
   const pitchSlide = slide(4);
   assert.match(pitchSlide, /The Pitch/i);
@@ -47,7 +49,7 @@ test("slide three and four deliver company snapshot and core pitch", () => {
   assert.match(pitchSlide, /For Educators/i);
   assert.match(pitchSlide, /For Schools/i);
   assert.match(pitchSlide, /Learners should be active participants, not just information consumers/i);
-  assert.match(pitchSlide, /04 \/ 20/);
+  assert.match(pitchSlide, /04 \/ 19/);
 });
 
 test("slide five, six, seven, and eight present problem, solution, product experience, and segments", () => {
@@ -58,7 +60,7 @@ test("slide five, six, seven, and eight present problem, solution, product exper
   assert.match(problem, /The Learner's Challenge/i);
   assert.match(problem, /The Technology Gap/i);
   assert.match(problem, /The Unmet Need/i);
-  assert.match(problem, /05 \/ 20/);
+  assert.match(problem, /05 \/ 19/);
 
   const solution = slide(6);
   assert.match(solution, /The Solution/i);
@@ -66,7 +68,7 @@ test("slide five, six, seven, and eight present problem, solution, product exper
   for (const pillar of ["Responsive Learning", "Collaborative Learning", "Educator-Assisted Learning", "Cognitive Engagement"]) {
     assert.ok(solution.includes(pillar), `missing solution pillar: ${pillar}`);
   }
-  assert.match(solution, /06 \/ 20/);
+  assert.match(solution, /06 \/ 19/);
 
   const experience = slide(7);
   assert.match(experience, /Product Experience/i);
@@ -79,7 +81,7 @@ test("slide five, six, seven, and eight present problem, solution, product exper
   assert.match(experience, /Students interact with schoolmates and classroom colleague/i);
   assert.match(experience, /Educator receives feedback from the students conversations/i);
   assert.match(experience, /Core thesis - Flowst, Intelligence Layer for Learning/i);
-  assert.match(experience, /07 \/ 20/);
+  assert.match(experience, /07 \/ 19/);
 
   const segments = slide(8);
   assert.match(segments, /Client Segments/i);
@@ -88,7 +90,7 @@ test("slide five, six, seven, and eight present problem, solution, product exper
     assert.ok(segments.includes(segment), `missing segment: ${segment}`);
   }
   assert.match(segments, /Lagos and Delta State/i);
-  assert.match(segments, /08 \/ 20/);
+  assert.match(segments, /08 \/ 19/);
 });
 
 test("slide nine through thirteen present traction, engineering, agents, market, and competition", () => {
@@ -99,7 +101,7 @@ test("slide nine through thirteen present traction, engineering, agents, market,
   assert.match(traction, /December 2026 · Focused Beta Launch|One-Month Beta with Partner Schools/i);
   assert.match(traction, /Q1 2027 · Phased School Rollout/i);
   assert.match(traction, /Go-To-Market Strategy/i);
-  assert.match(traction, /09 \/ 20/);
+  assert.match(traction, /09 \/ 19/);
 
   const engineering = slide(10);
   assert.match(engineering, /FlowState Engineering: Designing Intelligent Systems That Strengthen Human Thinking/i);
@@ -114,7 +116,7 @@ test("slide nine through thirteen present traction, engineering, agents, market,
     assert.ok(engineering.includes(principle), `missing engineering principle: ${principle}`);
   }
   assert.match(engineering, /Does this intelligent system strengthen the person's capacity to think/i);
-  assert.match(engineering, /10 \/ 20/);
+  assert.match(engineering, /10 \/ 19/);
 
   const agents = slide(11);
   assert.match(agents, /Specialized Agent Architecture/i);
@@ -143,13 +145,13 @@ test("slide nine through thirteen present traction, engineering, agents, market,
   assert.match(agents, /Instructional Design Orchestration/i);
   assert.match(agents, /disassembles products into clickable components/i);
   assert.match(agents, /3D simulations of how things work via guided prompts/i);
-  assert.match(agents, /11 \/ 20/);
+  assert.match(agents, /11 \/ 19/);
 
   const market = slide(12);
   assert.match(market, /Market Opportunity/i);
   assert.match(market, /Our opportunity begins with learning communities, not an abstract market figure/i);
   assert.match(market, /Addressable Schools × Eligible Students per School × Paid Adoption Rate × Annual Subscription Revenue/i);
-  assert.match(market, /12 \/ 20/);
+  assert.match(market, /12 \/ 19/);
 
   const competition = slide(13);
   assert.match(competition, /Competitive Landscape/i);
@@ -158,7 +160,7 @@ test("slide nine through thirteen present traction, engineering, agents, market,
     assert.ok(competition.includes(comp), `missing competitor: ${comp}`);
   }
   assert.match(competition, /Individual specialized agent entities give young learners a safer exposure to AI/i);
-  assert.match(competition, /13 \/ 20/);
+  assert.match(competition, /13 \/ 19/);
 });
 
 test("slide fourteen and fifteen present business model and distribution retention", () => {
@@ -170,7 +172,7 @@ test("slide fourteen and fifteen present business model and distribution retenti
   assert.match(model, /Unit Economics & Margins|Unit Economics/i);
   assert.match(model, /73\.1% Target Margin/i);
   assert.doesNotMatch(model, /Illustrative Unit Economics/i);
-  assert.match(model, /14 \/ 20/);
+  assert.match(model, /14 \/ 19/);
 
   const distribution = slide(15);
   assert.match(distribution, /Distribution and Retention/i);
@@ -180,13 +182,14 @@ test("slide fourteen and fifteen present business model and distribution retenti
   assert.match(distribution, /Out-of-Country Exposure|Global Immersion/i);
   assert.match(distribution, /Our Defensibility Strategy/i);
   assert.doesNotMatch(distribution, /Our Defensibility Hypothesis/i);
-  assert.match(distribution, /15 \/ 20/);
+  assert.match(distribution, /15 \/ 19/);
 });
 
-test("slides sixteen through twenty cover team, roadmap, vision, ask, and closing", () => {
+test("slides sixteen through nineteen cover team, roadmap, vision, and closing", () => {
   const team = slide(16);
   assert.match(team, /Team/i);
   assert.match(team, /Esther Bawo Tsotso/i);
+  assert.match(team, /https:\/\/esthertsotso\.com/);
   assert.match(team, /Design Protégé|Design Protege/i);
   assert.match(team, /WAEC/i);
   assert.match(team, /17/);
@@ -194,7 +197,7 @@ test("slides sixteen through twenty cover team, roadmap, vision, ask, and closin
   assert.match(team, /dyslexia/i);
   assert.match(team, /\/assets\/esther\.jpg/);
   assert.doesNotMatch(team, /will be announced only when confirmed/i);
-  assert.match(team, /16 \/ 20/);
+  assert.match(team, /16 \/ 19/);
 
   const roadmap = slide(17);
   assert.match(roadmap, /Roadmap and Growth/i);
@@ -210,7 +213,7 @@ test("slides sixteen through twenty cover team, roadmap, vision, ask, and closin
   }
   assert.match(roadmap, /1,500|2,500/);
   assert.doesNotMatch(roadmap, /10,000×|99,400|\$1\.25B|\$138\.85M/);
-  assert.match(roadmap, /17 \/ 20/);
+  assert.match(roadmap, /17 \/ 19/);
 
   const vision = slide(18);
   assert.match(vision, /Long-Term Vision/i);
@@ -219,29 +222,23 @@ test("slides sixteen through twenty cover team, roadmap, vision, ask, and closin
   assert.match(vision, /Contributor Network & Rooms/i);
   assert.match(vision, /Immersive Technologies & AR/i);
   assert.doesNotMatch(vision, /not claims of operational scale today/i);
-  assert.match(vision, /18 \/ 20/);
+  assert.match(vision, /18 \/ 19/);
 
-  const ask = slide(19);
-  assert.match(ask, /Partnerships and Funding Request/i);
-  assert.match(ask, /Fuel our Go-To-Market rollout, team expansion, and school adoption/i);
-  assert.match(ask, /\$170,000 Target|\$170k Target/i);
-  assert.doesNotMatch(ask, /\$55,000/);
-  assert.match(ask, /Distribution & Institutional Reach|School & Partner Network/i);
-  assert.match(ask, /Go-To-Market, Publicity & Advertising/i);
-  assert.match(ask, /Team Hiring & Talent/i);
-  assert.match(ask, /Production AI Infrastructure/i);
-  assert.doesNotMatch(ask, /GTM experiments|pilot evaluation/i);
-  assert.match(ask, /19 \/ 20/);
+  assert.doesNotMatch(pitch, /\$170,000/);
+  assert.doesNotMatch(pitch, /Partnerships and Funding Request/i);
 
-  const closing = slide(20);
+  const closing = slide(19);
   assert.match(closing, /Thank you\./i);
   assert.match(closing, /The Mission: To raise the ceiling on what's possible with AI \+ Human collaboration for the next generation/i);
   assert.match(closing, /Goal:\s*Make learning fun, accessible, and a shared social experience/i);
   assert.match(closing, /esthertee@useflowst\.com|info@useflowst\.com/i);
-  assert.match(closing, /https:\/\/cal\.com\/estherbawot/i);
+  assert.doesNotMatch(closing, /due diligence/i);
+  assert.doesNotMatch(closing, /pre-seed/i);
+  assert.doesNotMatch(closing, /investor pitch deck/i);
   assert.match(closing, /useflowst\.com/i);
+  assert.match(closing, /https:\/\/esthertsotso\.com/i);
   assert.match(closing, /https:\/\/www\.linkedin\.com\/company\/the-flowst/i);
-  assert.match(closing, /20 \/ 20/);
+  assert.match(closing, /19 \/ 19/);
 });
 
 test("pitch route, navigation controls, and download functionality are available", () => {
@@ -249,7 +246,7 @@ test("pitch route, navigation controls, and download functionality are available
   assert.match(readFileSync("app/pitch/page.tsx", "utf8"), /redirect\("\/pitch\/index\.html"\)/);
   assert.match(pitch, /id="download"/);
   assert.match(pitch, /Download PDF/);
-  assert.match(pitch, /<span id="pageNum">1<\/span> \/ 20/);
+  assert.match(pitch, /<span id="pageNum">1<\/span> \/ 19/);
   assert.match(pitch, /window\.print\(\)/);
   assert.match(pitch, /@media print/);
 });
@@ -312,8 +309,8 @@ test("product screenshots, live workspaces, phygital challenges, and Flowst Nexu
   assert.match(pitch, /id="videoModal"/);
   assert.match(pitch, /youtube-nocookie\.com\/embed\/r3otjYXYnWA/);
 
-  // Enforce strictly at most one mockup image per slide across all 20 slides
-  for (let i = 1; i <= 20; i++) {
+  // Enforce strictly at most one mockup image per slide across all 19 slides
+  for (let i = 1; i <= 19; i++) {
     const s = slide(i);
     const mockups = (s.match(/class="mockup-img"/g) ?? []).length;
     assert.ok(mockups <= 1, `slide ${i} has ${mockups} mockup images, expected at most 1`);

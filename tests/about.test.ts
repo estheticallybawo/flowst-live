@@ -18,6 +18,7 @@ test("About page presents seven beliefs through progressive chapters", () => {
 test("About page presents The Flowst Experience, founder philosophy, and experiential learning", () => {
   assert.match(source, /id="founder"/);
   assert.match(source, /Esther Bawo Tsotso/);
+  assert.match(source, /https:\/\/esthertsotso\.com/);
   assert.match(source, /Built by a former teacher/);
   assert.match(source, /help young\s+people explain their thinking, give teachers useful evidence of\s+understanding/);
   assert.match(source, /id="the-flowst-experience"/);

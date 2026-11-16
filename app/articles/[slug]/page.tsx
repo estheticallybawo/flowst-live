@@ -590,6 +590,15 @@ export default async function ArticlePage({
                   <strong>{article.author.name}</strong> is a Nigerian software engineer, former
                   educator, and media professional. She is the founder of The Flowst Experience,
                   building Flowst to raise the ceiling on what’s possible with human-AI collaboration.
+                  Explore her portfolio at{" "}
+                  <a
+                    href="https://esthertsotso.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    esthertsotso.com
+                  </a>
+                  .
                 </p>
               </div>
             </footer>
