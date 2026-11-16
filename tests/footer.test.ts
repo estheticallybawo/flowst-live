@@ -40,7 +40,7 @@ test("footer links to the homepage sections and Flowst Studios", () => {
 test("footer exposes four labeled social links and The Flowst Experience legal finish", () => {
   for (const link of [
     "https://www.instagram.com/use_flowst/",
-    "https://www.linkedin.com/company/useflowst/",
+    "https://www.linkedin.com/company/the-flowst/",
     "https://x.com/useflowst",
     "https://wa.me/message/REEVGMHHR6XOJ1",
   ]) {
@@ -53,7 +53,7 @@ test("footer exposes four labeled social links and The Flowst Experience legal f
   assert.match(footer, /aria-label="Flowst by The Flowst Experience\. All rights reserved\."/);
   assert.match(footer, /<span>FLOWST<\/span>/);
   assert.match(footer, /<small>Part of The Flowst Experience<\/small>/);
-  assert.match(footer, /© \{year\} Flowst by The Flowst Experience Inc\. All rights reserved\./);
+  assert.match(footer, /© \{year\} Flowst by The Flowst Experience LTD\. All rights reserved\./);
   assert.doesNotMatch(footer, /SILT/);
   assert.match(navigation, /href: "\/privacy"/);
   assert.match(navigation, /href: "\/terms"/);
