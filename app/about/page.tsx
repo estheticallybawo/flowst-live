@@ -31,7 +31,7 @@ const beliefs = [
   },
   {
     title: "Learning data should stay private and limited to its purpose.",
-    copy: "Academic progress should never be public entertainment. Private learning records remain strictly protected.",
+    copy: "Academic progress should never be public entertainment. Private learning records remain securely protected.",
   },
   {
     title: "Learning should continue when the setting changes.",
@@ -203,7 +203,7 @@ export default function AboutPage() {
           <Eyebrow>The founder story</Eyebrow>
           <h2>From radio host to software engineer: the power of knowing a little about everything.</h2>
           <p>
-            A decade ago as an intern radio host, I learned an enduring rule: great communicators must know a little bit about everything. That habit of broad curiosity shaped my worldview long before I entered tech.
+            A decade ago as an intern radio host, I learned an enduring rule: great communicators should know a little bit about everything. That habit of broad curiosity shaped my worldview long before I entered tech.
           </p>
           <p>
             Later, transitioning into software engineering, that breadth became my greatest asset. In an era of AI, knowing how to connect disciplines is what unlocks creative problem solving.

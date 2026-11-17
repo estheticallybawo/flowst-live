@@ -39,25 +39,25 @@ const BETA_STEPS = [
 
 const STANDARDS = [
   {
-    tag: "Rule 01 · Ownership",
+    tag: "Principle 01 · Ownership",
     title: "Independent Critical Thinkers & Self-Starters",
     copy: "You don't wait for permission or task tickets. You identify ambiguous problems, formulate hypotheses, take total ownership of outcomes, and move work forward with urgency.",
     highlight: false,
   },
   {
-    tag: "Rule 02 · Communication",
+    tag: "Principle 02 · Communication",
     title: "Radical Clarity & Precision",
     copy: "In a remote-first team, writing is thinking. You articulate complex thoughts simply, prioritize clarity over volume, and collaborate seamlessly across asynchronous channels.",
     highlight: false,
   },
   {
-    tag: "Rule 03 · Core Worldview Requirement",
+    tag: "Principle 03 · Core Conviction",
     title: "Personal Learning Experience & Conviction",
-    copy: "Each applicant must bring a personal experience, observation, or insight that tallies with the worldview we are building for. You understand where traditional schooling falls short and why learning must adapt to humans.",
+    copy: "Each applicant should bring a personal experience, observation, or insight that tallies with the worldview we are building for. You understand where traditional schooling falls short and why learning should adapt to humans.",
     highlight: true,
   },
   {
-    tag: "Rule 04 · Foundational Requirement",
+    tag: "Principle 04 · Foundation & Craft",
     title: "Graduate Degree & Verified AI Savviness",
     copy: "A graduate in a related discipline (or demonstrable equivalent craft) paired with verifiable proof of AI savviness—such as recognized AI certifications, hands-on LLM prompt/agent engineering repos, or deployed AI products.",
     highlight: true,
@@ -409,13 +409,13 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* 4. Standards & Non-Negotiables (Focused Single Stack with Scroll Separation) */}
+      {/* 4. Standards & Principles (Focused Single Stack with Scroll Separation) */}
       <section className="careers-standards marketing-container" data-reveal>
         <div className="section-lead">
           <Eyebrow>Our Standards</Eyebrow>
           <h2>What we look for in founding teammates.</h2>
           <p>
-            Flowst is not a place for rigid silos or passive passengers. As you scroll, review our four non-negotiable principles one by one:
+            Flowst is not a place for rigid silos or passive passengers. As you explore, review our four core principles that guide how we build together:
           </p>
         </div>
 
