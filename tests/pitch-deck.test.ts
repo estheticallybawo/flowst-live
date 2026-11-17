@@ -13,7 +13,6 @@ test("pitch is an exact nineteen-slide conversation deck with Table of Contents"
   assert.equal((pitch.match(/<section class="slide/g) ?? []).length, 19);
   assert.match(pitch, /<h1 class="cover-title" id="t1">THE FLOWST EXPERIENCE<\/h1>/);
   assert.match(pitch, /Phygital Experiences for Lifelong Learning/i);
-  assert.doesNotMatch(pitch, /\bSILT\b/);
   assert.doesNotMatch(slide(1), /pre-seed/i);
   assert.equal((pitch.match(/\d{2} \/ 19/g) ?? []).length, 19);
   assert.match(pitch, /The Flowst Experience LTD · Pitch Deck · November 2026/);
@@ -190,6 +189,11 @@ test("slides sixteen through nineteen cover team, roadmap, vision, and closing",
   assert.match(team, /Team/i);
   assert.match(team, /Esther Bawo Tsotso/i);
   assert.match(team, /https:\/\/esthertsotso\.com/);
+  assert.match(team, /SILT Institute/i);
+  assert.match(team, /silt-institute\.com/i);
+  assert.match(team, /Research Base/i);
+  assert.match(team, /Tested with Two Partner Schools|Two Partner Schools/i);
+  assert.match(team, /FlowState Engineering|Named Framework/i);
   assert.match(team, /Design Protégé|Design Protege/i);
   assert.match(team, /WAEC/i);
   assert.match(team, /17/);
@@ -237,6 +241,7 @@ test("slides sixteen through nineteen cover team, roadmap, vision, and closing",
   assert.doesNotMatch(closing, /investor pitch deck/i);
   assert.match(closing, /useflowst\.com/i);
   assert.match(closing, /https:\/\/esthertsotso\.com/i);
+  assert.match(closing, /https:\/\/silt-institute\.com/i);
   assert.match(closing, /https:\/\/www\.linkedin\.com\/company\/the-flowst/i);
   assert.match(closing, /19 \/ 19/);
 });
