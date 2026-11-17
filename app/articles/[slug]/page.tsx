@@ -276,7 +276,7 @@ function ArticleTwoContent() {
         >
           What We Become
         </a>
-        ). But the arrival of AI makes resolving this gap non-negotiable.
+        ). But the arrival of AI makes bridging this gap all the more urgent.
       </p>
 
       <h2 id="honoring-the-past">Honoring the past, but refusing to stay stuck</h2>
@@ -289,12 +289,12 @@ function ArticleTwoContent() {
       </p>
 
       <p>
-        <strong>BUT we have to be open to new ways.</strong>
+        <strong>Yet being open to new ways is essential.</strong>
       </p>
 
       <p>
-        We must be open to new ways to reach every single student, grounded in the undeniable truth
-        that we all learn differently. We must be willing to answer the hard questions for the
+        We should be open to new ways to reach every single student, grounded in the undeniable truth
+        that we all learn differently. We should be willing to answer the hard questions for the
         world we actually want to build:
       </p>
 
@@ -312,7 +312,7 @@ function ArticleTwoContent() {
 
       <div className="article-closing-callout">
         <p className="article-closing-question">
-          AI presents that opportunity. We just have to be open to it as well.
+          AI presents that opportunity—if we are open to exploring it together.
         </p>
         <p className="article-closing-motto">What do you think? Because it takes a village…</p>
       </div>

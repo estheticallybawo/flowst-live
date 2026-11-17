@@ -55,13 +55,13 @@ export default function TermsPage() {
         <h2>7. AI-generated material</h2>
         <p>
           AI output can be incomplete or wrong. Users should review important
-          content, and teachers must review classroom material. Flowst does not
+          content, and teachers should review classroom material. Flowst does not
           guarantee a particular academic, professional, or certification
           outcome.
         </p>
         <h2>8. Canvas creations and conduct</h2>
         <p>
-          Canvas must not be used to create, share, or request abusive,
+          Canvas should not be used to create, share, or request abusive,
           infringing, exploitative, or unsafe material. Flowst may remove
           harmful content or restrict access to protect learners and
           participants.

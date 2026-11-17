@@ -86,7 +86,7 @@ const aboutPreviews = [
   {
     tag: "Conviction",
     title: "Seven Core Beliefs",
-    copy: "Why adaptation must never label a learner, and why teachers always hold authority.",
+    copy: "Why adaptation should never label a learner, and why teachers always hold authority.",
     href: "/about#about-beliefs-title",
   },
   {

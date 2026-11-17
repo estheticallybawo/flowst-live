@@ -58,7 +58,7 @@ export const AGENTS: readonly AgentProfile[] = [
     world: "Concept clarity",
     status: "Live",
     contextLabel: "Builds clarity",
-    summary: "Kyla helps a learner find the clearest way into a difficult idea before practice becomes more demanding.",
+    summary: "Kyla helps a learner find the clearest way into a difficult idea before practice deepens.",
     promise: "Reduce confusion, reveal the core idea, and prepare the learner to explain it in their own words.",
     personality: ["Patient", "Warm", "Precise", "Plain-spoken"],
     bestFor: ["Breaking down unfamiliar concepts", "Finding a clearer analogy or comparison", "Checking early misconceptions", "Preparing the learner to explain what they understand"],

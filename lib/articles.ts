@@ -65,7 +65,7 @@ export const ARTICLES: readonly Article[] = [
     title: "Can the Race to ASI Produce a Psychological Ceiling for Human Potential?",
     titleAccent: "Psychological Ceiling for Human Potential?",
     subtitle:
-      "Why framing machines as the inevitable apex of intelligence risks tricking humanity into learned helplessness—and how we must shatter that ceiling before it hardens.",
+      "Why framing machines as the inevitable apex of intelligence risks tricking humanity into learned helplessness—and how we should shatter that ceiling before it hardens.",
     excerpt:
       "If people believe a digital 'god' is coming that will instantly out-think, out-create, and out-discover them, the natural response is to stop trying. Why struggle to climb a mountain when a machine can teleport to the top?",
     publishedAt: "November 2026",
