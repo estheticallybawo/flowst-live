@@ -28,9 +28,19 @@
   --color-logo-dark: #0D0F14;
   --color-logo-light: #FFFFFF;
 
+  /* Primary Brand Blue (#1085df) & Opacity Scale */
+  --color-blue-rgb: 16, 133, 223;
+  --color-brand-blue: #1085df;
+  --color-blue-90: rgba(16, 133, 223, 0.90);
+  --color-blue-75: rgba(16, 133, 223, 0.75);
+  --color-blue-40: rgba(16, 133, 223, 0.40);
+  --color-blue-25: rgba(16, 133, 223, 0.25);
+  --color-blue-12: rgba(16, 133, 223, 0.12);
+  --color-blue-06: rgba(16, 133, 223, 0.06);
+
   /* Primary / secondary actions */
-  --color-primary: #2e2f30;
-  --color-primary-hover: #2e2f30;
+  --color-primary: #1085df;
+  --color-primary-hover: rgba(16, 133, 223, 0.88);
   --color-secondary: #FFFFFF;
   --color-secondary-hover: #F1F5FB;
 

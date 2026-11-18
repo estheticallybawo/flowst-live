@@ -31,9 +31,9 @@
             --soft: #637182;
             --line: rgba(13, 17, 23, .12);
             --line-light: rgba(255, 255, 255, .15);
-            --blue: #1d4d77;
-            --blue-accent: #2d7eea;
-            --blue-glow: #e8f1fb;
+            --blue: #1085df;
+            --blue-accent: #1085df;
+            --blue-glow: rgba(16, 133, 223, 0.08);
             --mint: #d9eee7;
             --amber: #f2d599;
             --card-dark: rgba(255, 255, 255, .05);
@@ -115,7 +115,7 @@
         }
 
         .dark:after {
-            background: radial-gradient(circle at 85% 15%, rgba(45, 126, 234, .25), transparent 42rem),
+            background: radial-gradient(circle at 85% 15%, rgba(16, 133, 223, .25), transparent 42rem),
                         radial-gradient(circle at 10% 90%, rgba(29, 77, 119, .3), transparent 35rem);
         }
 
@@ -381,11 +381,11 @@
             padding: 20px 26px;
             border-radius: 16px;
             border-left: 5px solid var(--blue-accent);
-            background: rgba(45, 126, 234, .08);
+            background: rgba(16, 133, 223, .08);
         }
 
         .dark .callout {
-            background: rgba(45, 126, 234, .12);
+            background: rgba(16, 133, 223, .12);
             border-left-color: #58a6ff;
         }
 
@@ -723,7 +723,7 @@
             padding: 20px 26px;
             border-radius: 18px;
             background: var(--pale);
-            border: 1px solid rgba(45, 126, 234, .25);
+            border: 1px solid rgba(16, 133, 223, .25);
         }
 
         .loop-chain {
@@ -819,8 +819,8 @@
             margin-top: 14px;
             padding: 12px 20px;
             border-radius: 12px;
-            background: rgba(45, 126, 234, .14);
-            border: 1px solid rgba(45, 126, 234, .3);
+            background: rgba(16, 133, 223, .14);
+            border: 1px solid rgba(16, 133, 223, .3);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -1182,9 +1182,9 @@
             text-transform: uppercase;
             padding: 3px 8px;
             border-radius: 6px;
-            background: rgba(45, 126, 234, 0.25);
+            background: rgba(16, 133, 223, 0.25);
             color: #79b8ff;
-            border: 1px solid rgba(45, 126, 234, 0.4);
+            border: 1px solid rgba(16, 133, 223, 0.4);
         }
 
         .mockup-badge.live {
@@ -1393,9 +1393,51 @@
             .title {
                 font-size: 30px !important;
             }
-            .grid-2, .grid-3, .grid-4, .grid-6, .snapshot-grid, .comp-grid, .split-grid, .timeline-grid, .experience-columns, .toc-grid, .founder-box, .contact-layout, .showcase-split, .showcase-split-agents, .showcase-split-wide, .showcase-split-vision {
-                grid-template-columns: 1fr !important;
+            .grid-2, .grid-3, .grid-4, .grid-6, .snapshot-grid, .comp-grid, .split-grid, .timeline-grid, .experience-columns, .toc-grid, .model-bottom-grid, .orchestration-row, .founder-box, .contact-layout, .showcase-split, .showcase-split-agents, .showcase-split-wide, .showcase-split-vision {
+                grid-template-columns: minmax(0, 1fr) !important;
             }
+            .slide {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+            .cover-title { font-size: clamp(32px, 8vw, 62px); }
+            .cover-meta, .mockup-header, .studio-video-card, .contact-row,
+            .split-card > div, .controls { flex-wrap: wrap; }
+            .cover-meta { gap: 16px 24px; }
+            .footer strong { white-space: nowrap; }
+            .thesis-banner, .revenue-shares, .roadmap-summary {
+                flex-direction: column;
+                align-items: stretch !important;
+            }
+            .thesis-tag { flex-basis: auto; }
+            .split-card p strong { display: inline; font: inherit; font-weight: 700; margin: 0; }
+            .revenue-shares > div + div, .roadmap-summary > div:last-child {
+                border-left: 0 !important;
+                padding-left: 0 !important;
+                margin-left: 0 !important;
+                text-align: left !important;
+            }
+            .roadmap-summary { gap: 12px; }
+            .growth-table, .growth-table tbody, .growth-table tr, .growth-table td { display: block; }
+            .growth-table thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+            }
+            .growth-table tbody tr { padding: 12px 16px; }
+            .growth-table td { padding: 8px 0; }
+            .growth-table td::before {
+                content: attr(data-label);
+                display: block;
+                margin-bottom: 4px;
+                font-size: 13px;
+                color: #a5d0f5;
+            }
+            .growth-table td:first-child { color: #a5d0f5; }
+            .growth-table tr + tr { border-top: 1px solid var(--card-dark-border); }
+
             .controls {
                 position: static;
                 margin: 16px auto;
@@ -1628,7 +1670,7 @@
                     <p class="subtitle">The Flowst Experience combines educational technology, intelligent systems, creative exploration, and real-world experiences to support lifelong learning.</p>
                     <div class="snapshot-philosophy">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                            <span style="display:inline-block; padding:4px 12px; border-radius:100px; background:rgba(45,126,234,.2); color:#79b8ff; font:700 11px/1 var(--display); letter-spacing:.08em; text-transform:uppercase;">Our Core Goal: To make learning fun, accessible, and a shared social experience</span>
+                            <span style="display:inline-block; padding:4px 12px; border-radius:100px; background:rgba(16,133,223,.2); color:#79b8ff; font:700 11px/1 var(--display); letter-spacing:.08em; text-transform:uppercase;">Our Core Goal: To make learning fun, accessible, and a shared social experience</span>
                             <span style="color:#d2a8ff; font:700 11px/1 var(--display); text-transform:uppercase; letter-spacing:.06em;">The Non-Consensus Thesis</span>
                         </div>
                         <blockquote>"You can only explore possibilities you're aware of or curious enough to discover."</blockquote>
@@ -1812,7 +1854,7 @@
                                 <span class="experience-kicker">EVENING · MASTERY</span>
                                 <p class="experience-body" style="font-size:14px; line-height:1.48;">Educator receives feedback from the students conversations and research how to support each one using the agents. which educator approved support is carried into the next learning experience.</p>
                             </div>
-                            <div class="callout" style="margin-top:10px; padding:10px 16px; background:rgba(45,126,234,.08);">
+                            <div class="callout" style="margin-top:10px; padding:10px 16px; background:rgba(16,133,223,.08);">
                                 <strong style="color:var(--blue); font-size:11.5px; text-transform:uppercase; font-family:var(--display);">Self-Directed "Side Quests" Within the Experience:</strong>
                                 <p style="font-size:12px; margin:2px 0 0; line-height:1.4; color:var(--ink);">Beyond structured curriculum, learners explore side quests: Neo's creative canvas &amp; code-generated 3D visual explanations, Nyles' interactive 3D simulations (disassembling machines into clickable parts), situational action-based learning, drop-in agent &amp; educator room discussions, and real-world physical challenges.</p>
                             </div>
@@ -2093,7 +2135,7 @@
                                     <strong>Creative Side Quests &amp; Code-Generated Visuals:</strong> Interactive canvas (<em>"Create freely"</em>, <em>"Color"</em>, <em>"Draw this"</em>, <em>"Replicate my design"</em>). Neo can be evoked in social feeds and writes its own code in-app for 3D &amp; graphic explanations.
                                 </div>
                             </div>
-                            <div class="callout" style="margin-top:10px; padding:12px 16px; background:rgba(45,126,234,.14);">
+                            <div class="callout" style="margin-top:10px; padding:12px 16px; background:rgba(16,133,223,.14);">
                                 <strong style="color:#79b8ff; font-size:12px; text-transform:uppercase; font-family:var(--display);">Live Production Engines (Flow & Airs):</strong>
                                 <p style="font-size:13px; margin:3px 0 0; color:rgba(255,255,255,.9);">Both Flow text orchestration and Airs voice orchestration are actively functioning backend engines, powering real-time multi-agent text dialogues, speech recognition, and live voice discussions.</p>
                             </div>
@@ -2262,7 +2304,7 @@
                     <div class="model-bottom-grid" style="margin-top:14px; gap:16px;">
                         <div class="callout" style="padding:14px 18px;">
                             <strong style="color:var(--blue); font-family:var(--display); font-size:11.5px; text-transform:uppercase; letter-spacing:.06em;">Ecosystem Revenue Split (90% / 5% / 5%)</strong>
-                            <div style="display:flex; gap:14px; margin-top:6px;">
+                            <div class="revenue-shares" style="display:flex; gap:14px; margin-top:6px;">
                                 <div style="flex:1;">
                                     <span style="font:800 20px/1 var(--display); color:var(--ink);">90%</span>
                                     <div style="font-size:12px; font-weight:700; color:var(--soft);">Flowst Platform</div>
@@ -2444,8 +2486,8 @@
                     </div>
                     
                     <div style="margin-top:16px;">
-                        <div class="callout" style="padding:12px 18px; background:rgba(45,126,234,.12); border-left-color:#58a6ff; margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div class="callout" style="padding:12px 18px; background:rgba(16,133,223,.12); border-left-color:#58a6ff; margin-bottom:10px;">
+                            <div class="roadmap-summary" style="display:flex; justify-content:space-between; align-items:center;">
                                 <div>
                                     <strong style="color:#79b8ff; font-family:var(--display); font-size:12px; text-transform:uppercase;">The Grounded Strategy: Land &amp; Expand within 100 Anchor Schools</strong>
                                     <p style="font-size:12.5px; margin:3px 0 0; line-height:1.4; color:rgba(255,255,255,.9);">
@@ -2476,40 +2518,40 @@
                             </thead>
                             <tbody>
                                 <tr style="background:rgba(39,201,63,.12);">
-                                    <td><strong>Cohort 1 (Year 1 Target)</strong></td>
-                                    <td><strong>50 learners</strong></td>
-                                    <td><strong>5,000</strong></td>
-                                    <td><strong>2% – 3%</strong></td>
-                                    <td><strong>$1,149 / mo</strong></td>
-                                    <td><strong style="color:#7ee787;">$1.26M</strong></td>
-                                    <td><strong>Initial adoption:</strong> 20 partners onboard 5 schools each. Schools pay $499/mo base from Month 1; partners pay $0 in Month 1; $57/mo dividend back to school fund.</td>
+                                    <td data-label="Adoption Stage"><strong>Cohort 1 (Year 1 Target)</strong></td>
+                                    <td data-label="Learners / School"><strong>50 learners</strong></td>
+                                    <td data-label="Total Active Learners"><strong>5,000</strong></td>
+                                    <td data-label="School Penetration"><strong>2% – 3%</strong></td>
+                                    <td data-label="MRR per School"><strong>$1,149 / mo</strong></td>
+                                    <td data-label="Total ARR"><strong style="color:#7ee787;">$1.26M</strong></td>
+                                    <td data-label="Growth Driver &amp; Alignment"><strong>Initial adoption:</strong> 20 partners onboard 5 schools each. Schools pay $499/mo base from Month 1; partners pay $0 in Month 1; $57/mo dividend back to school fund.</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Cohort 2 (Expansion)</strong></td>
-                                    <td><strong>100 learners</strong></td>
-                                    <td><strong>10,000</strong></td>
-                                    <td><strong>4% – 7%</strong></td>
-                                    <td><strong>$1,799 / mo</strong></td>
-                                    <td><strong>$2.17M</strong></td>
-                                    <td><strong>Peer advocacy:</strong> Relatives and siblings top up credits; learning rooms become campus buzz.</td>
+                                    <td data-label="Adoption Stage"><strong>Cohort 2 (Expansion)</strong></td>
+                                    <td data-label="Learners / School"><strong>100 learners</strong></td>
+                                    <td data-label="Total Active Learners"><strong>10,000</strong></td>
+                                    <td data-label="School Penetration"><strong>4% – 7%</strong></td>
+                                    <td data-label="MRR per School"><strong>$1,799 / mo</strong></td>
+                                    <td data-label="Total ARR"><strong>$2.17M</strong></td>
+                                    <td data-label="Growth Driver &amp; Alignment"><strong>Peer advocacy:</strong> Relatives and siblings top up credits; learning rooms become campus buzz.</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Cohort 3 (Integration)</strong></td>
-                                    <td><strong>200 learners</strong></td>
-                                    <td><strong>20,000</strong></td>
-                                    <td><strong>8% – 13%</strong></td>
-                                    <td><strong>$3,099 / mo</strong></td>
-                                    <td><strong>$3.73M</strong></td>
-                                    <td><strong>Multi-grade adoption:</strong> Teachers assign Flowst interactive projects; school dividend rises to $155/mo.</td>
+                                    <td data-label="Adoption Stage"><strong>Cohort 3 (Integration)</strong></td>
+                                    <td data-label="Learners / School"><strong>200 learners</strong></td>
+                                    <td data-label="Total Active Learners"><strong>20,000</strong></td>
+                                    <td data-label="School Penetration"><strong>8% – 13%</strong></td>
+                                    <td data-label="MRR per School"><strong>$3,099 / mo</strong></td>
+                                    <td data-label="Total ARR"><strong>$3.73M</strong></td>
+                                    <td data-label="Growth Driver &amp; Alignment"><strong>Multi-grade adoption:</strong> Teachers assign Flowst interactive projects; school dividend rises to $155/mo.</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Cohort 4 (Deep Mastery)</strong></td>
-                                    <td><strong>500 learners</strong></td>
-                                    <td><strong>50,000</strong></td>
-                                    <td><strong>20% – 33%</strong></td>
-                                    <td><strong>$6,999 / mo</strong></td>
-                                    <td><strong style="color:#7ee787;">$8.41M</strong></td>
-                                    <td><strong>Institutional standard:</strong> Core learning infrastructure across grades; school earns $350/mo in recurring dividends.</td>
+                                    <td data-label="Adoption Stage"><strong>Cohort 4 (Deep Mastery)</strong></td>
+                                    <td data-label="Learners / School"><strong>500 learners</strong></td>
+                                    <td data-label="Total Active Learners"><strong>50,000</strong></td>
+                                    <td data-label="School Penetration"><strong>20% – 33%</strong></td>
+                                    <td data-label="MRR per School"><strong>$6,999 / mo</strong></td>
+                                    <td data-label="Total ARR"><strong style="color:#7ee787;">$8.41M</strong></td>
+                                    <td data-label="Growth Driver &amp; Alignment"><strong>Institutional standard:</strong> Core learning infrastructure across grades; school earns $350/mo in recurring dividends.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -2562,7 +2604,7 @@
                                 <strong style="color:var(--ink); font-size:11.5px; text-transform:uppercase; font-family:var(--display);">Future Side Quest: Cross-World Gaming &amp; Cognitive Insights</strong>
                                 <p style="font-size:12px; color:var(--ink); margin:2px 0 0; line-height:1.35;">Interactive cognitive insight games played both in-app and in physical community spaces (cafes, restaurants). Wherever learners travel across cities or countries, they connect with local Flowst users to play collaborative games on a unified global leaderboard.</p>
                             </div>
-                            <div class="callout" style="padding:8px 14px; background:rgba(45,126,234,.08); border-left-color:var(--blue);">
+                            <div class="callout" style="padding:8px 14px; background:rgba(16,133,223,.08); border-left-color:var(--blue);">
                                 <p style="font-size:12px; color:var(--ink); margin:0;"><strong>Strategic Focus:</strong> Flowst is our immediate commercial priority, establishing the technological foundation for our wider ecosystem.</p>
                             </div>
                         </div>
@@ -2594,7 +2636,7 @@
                                     </div>
                                 </div>
                                 <div style="display:flex; align-items:center; gap:8px;">
-                                    <button type="button" id="playModalBtn" class="btn-action" style="padding:8px 12px; font-size:11.5px; border-radius:8px; background:var(--blue-glow); color:var(--blue); border:1px solid rgba(45,126,234,.3); cursor:pointer;">Play in Deck ▶</button>
+                                    <button type="button" id="playModalBtn" class="btn-action" style="padding:8px 12px; font-size:11.5px; border-radius:8px; background:var(--blue-glow); color:var(--blue); border:1px solid rgba(16,133,223,.3); cursor:pointer;">Play in Deck ▶</button>
                                     <span class="btn-action btn-primary" style="padding:8px 14px; font-size:11.5px; border-radius:8px; white-space:nowrap;">Watch on YouTube ↗</span>
                                 </div>
                             </a>
