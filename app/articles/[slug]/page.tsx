@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
+import { ArticleAudioPlayer } from "@/components/marketing/ArticleAudioPlayer";
 import { ArticleList, ArticleMeta, ArticleTitleText } from "@/components/marketing/ArticleList";
 import { SiteShell } from "@/components/marketing/SiteShell";
 import { ClosingStatement } from "@/components/marketing/Primitives";
@@ -168,56 +169,78 @@ function ArticleTwoContent() {
   return (
     <>
       <p className="article-lead">
-        When conversations around AI in education come up, I notice a familiar panic in the room.
-        Nearly every debate boils down to one persistent line of thought:
+        I don’t think Artificial Intelligence is as disruptive as we believe it is.
+        I think it’s a mirror reflecting the flaws in systems that didn’t necessarily
+        recognize they were flawed.
       </p>
 
       <p className="article-lead-answer">
-        <em>&ldquo;It serves answers, so students won’t have or develop a deeper understanding or retention.&rdquo;</em>
+        And perhaps that’s what makes the disruption feel so significant: it’s difficult
+        to imagine a better alternative to a system you’ve spent your entire life believing
+        works exactly as it should.
       </p>
 
       <p>
-        And while that concern is as valid as it gets, I want to shift our attention to a very
-        different perspective on what is actually unfolding.
+        I’ve been thinking about this particularly in education.
       </p>
 
       <p>
-        I don’t come to this conversation purely as a technologist or an armchair critic. Over the
-        past few years, I have committed my life to learning across traditional academic walls and
-        demanding online programs. Between completing a degree, a diploma, and earning over 10
-        professional certifications—almost always with no weekends off—I have lived on the front
-        lines of being a student in our modern era.
+        As someone who has worked as an educator, studied in both traditional and online
+        universities, taken countless online courses, spent much of my life around educators
+        and school owners, and now works as a software engineer building AI systems, I see
+        this conversation from several different vantage points.
       </p>
 
       <p>
-        I know what it feels like to absorb information, and I know what it takes to actually build
-        understanding. And that experience gives me a perspective that I believe is worth taking seriously:
+        I also know what it feels like to understand something deeply but struggle to
+        communicate that understanding—especially when anxiety and dyslexia affect how I
+        express myself.
+      </p>
+
+      <p>
+        All of these experiences keep bringing me back to one question:
       </p>
 
       <blockquote className="article-pullquote">
-        AI is not the problem. It is simply doing what our education system has done for generations:
-        broadcasting content downward, and hoping the student figures out the rest.
+        &ldquo;What if the problem isn’t AI’s effect on education, but what AI is revealing
+        about how we’ve designed education?&rdquo;
       </blockquote>
 
-      <h2 id="hope-and-judge">The &ldquo;Hope and Judge&rdquo; model</h2>
+      <h2 id="the-mirror">A mirror, not a disruption</h2>
 
       <p>
-        Why do I say this? Because in its current implementation, AI serves the exact same purpose
-        that our education systems have served for decades—in the very same monotonous, content-consumption
-        style that places one authority at the center as the sole source of truth.
+        When panic arises over students using AI to generate instant answers or bypass
+        traditional assignments, the immediate instinct is often protection. Schools look for
+        detection tools, institutions revise policies, and educators worry that independent
+        thinking will atrophy.
       </p>
 
       <p>
-        For generations, the educational playbook has followed an identical loop:
+        Those concerns are understandable. I am not suggesting that AI has no risks for
+        learning or cognitive development. But I wonder whether we are spending too much
+        time asking how to protect the educational system from AI, and not enough time asking
+        what AI has revealed about the educational system itself.
+      </p>
+
+      <p>
+        When a technology can replicate the primary demonstrations of &ldquo;learning&rdquo; in
+        seconds, it is not just creating a shortcut—it is holding up a mirror to how narrow our
+        definitions of achievement have been.
+      </p>
+
+      <h2 id="delivery-vs-understanding">Delivery versus understanding</h2>
+
+      <p>
+        For a long time, much of formal education has operated around a familiar structure:
       </p>
 
       <section className="article-pillar">
         <span className="article-pillar__number">01</span>
         <div>
-          <h3>Broadcast the information</h3>
+          <h3>Possession of knowledge</h3>
           <p>
-            Deliver lectures, slides, textbooks, and notes in a single standardized format, treating
-            every student as an identical receptacle for data.
+            Someone possesses knowledge, and someone else needs that knowledge. We establish
+            centralized authorities as the primary source of truth.
           </p>
         </div>
       </section>
@@ -225,10 +248,10 @@ function ArticleTwoContent() {
       <section className="article-pillar">
         <span className="article-pillar__number">02</span>
         <div>
-          <h3>&ldquo;Hope&rdquo; the student figures it out</h3>
+          <h3>Dissemination at scale</h3>
           <p>
-            Hope the receiver figures out the hard part on their own—how to apply the knowledge,
-            where it connects to other fields, and whether they truly comprehend the core concept.
+            We create systems to disseminate that information outward, expecting learners
+            to consume and retain what they have received.
           </p>
         </div>
       </section>
@@ -236,85 +259,101 @@ function ArticleTwoContent() {
       <section className="article-pillar">
         <span className="article-pillar__number">03</span>
         <div>
-          <h3>Judge and reward on recall</h3>
+          <h3>Demonstration on demand</h3>
           <p>
-            Months later, administer an exam to test how accurately they can regurgitate what was
-            served—assigning a permanent score with zero consideration for their unique cognitive
-            wiring, learning pace, or individual needs.
+            Learners are evaluated on how accurately they can demonstrate and reproduce what
+            was delivered to them under uniform testing conditions.
           </p>
         </div>
       </section>
 
-      <hr className="article-post__divider" />
-
-      <h2 id="the-gap">The gap AI is actually exposing</h2>
-
       <p>
-        What we are failing to see is that AI didn’t break education. AI is simply{" "}
-        <strong>exposing a gap in the existing system</strong> that was always there.
+        Even the technologies we’ve built for education have largely followed this pattern.
+        From textbooks to recorded lectures, online courses, learning management systems,
+        and now conversational AI.
       </p>
 
       <p>
-        The real reason AI creates such panic for educators is that it can now replicate that
-        entire broadcast layer in three seconds. If our definition of teaching is merely delivering
-        facts and testing short-term memory, then a machine can undoubtedly do it faster.
+        We’ve continued improving how efficiently information can be delivered and accessed.
+        A student can find thousands of clear explanations in seconds. But have we made the same
+        progress in understanding how effectively that information becomes knowledge?
       </p>
 
       <p>
-        That gap—the one AI is beginning to step into—is the central challenge we are exploring
-        every day at Flowst: <strong>how do we assess, nurture, and visualize each learner’s actual understanding?</strong>
+        And how do we really know when someone understands something?
       </p>
 
       <p>
-        I have written about how this exact tension has reappeared across every historical wave of
-        technological advancement in education (you can read more about that on my Substack,{" "}
-        <a
-          href="https://whatwebecome.substack.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ color: "#315f88", textDecoration: "underline", fontWeight: 600 }}
-        >
-          What We Become
-        </a>
-        ). But the arrival of AI makes bridging this gap all the more urgent.
+        I think this is one of the fundamental questions AI is forcing us to confront. Knowing
+        how to retrieve an explanation or recite a definition is not the same as building intuition,
+        reasoning through friction, or synthesizing ideas into something personal.
       </p>
 
-      <h2 id="honoring-the-past">Honoring the past, but refusing to stay stuck</h2>
+      <h2 id="rethinking-hierarchy">Rethinking hierarchy and expertise</h2>
 
       <p>
-        I am not saying the current educational system is flawed at its roots. It honestly served
-        its purpose. When the world industrialized, a standardized, broadcast-style education model
-        was a triumph of scale. It was great when we needed it, and elements of it will remain
-        useful for a long time to come.
+        There’s also an important conversation about hierarchy.
       </p>
 
       <p>
-        <strong>Yet being open to new ways is essential.</strong>
+        AI appears to threaten educational hierarchies because access to information and
+        explanations is no longer as dependent on traditional gatekeepers. When learners have
+        a tireless interlocutor available at any hour, the traditional dynamic inevitably shifts.
       </p>
 
       <p>
-        We should be open to new ways to reach every single student, grounded in the undeniable truth
-        that we all learn differently. We should be willing to answer the hard questions for the
-        world we actually want to build:
+        But I don’t believe hierarchies themselves are necessarily the problem.
       </p>
 
-      <ul style={{ margin: "1.5rem 0 2rem 1.5rem", lineHeight: 1.8, fontSize: "1.1rem" }}>
-        <li>What do we need to <strong>change</strong>?</li>
-        <li>What do we need to <strong>modify and enhance</strong>?</li>
-        <li>And what do we need to <strong>let go of</strong>?</li>
+      <p>
+        We need educators. We need expertise. We need people who have spent years developing
+        a deeper understanding of their fields, who can mentor, contextualize, and inspire.
+      </p>
+
+      <p>
+        What we need to reconsider is how these relationships are designed:
+      </p>
+
+      <ul style={{ margin: "1.5rem 0 2rem 1.5rem", lineHeight: 1.8, fontSize: "1.08rem" }}>
+        <li>
+          What if AI could help educators understand how their students think, where their
+          comprehension breaks down, and what kind of support they actually need?
+        </li>
+        <li>
+          What if we could move beyond simply measuring what learners can reproduce and begin
+          building systems that help us understand how they arrive at what they know?
+        </li>
       </ul>
 
       <p>
-        In the age of AI, our focus cannot be on guarding the monopoly of information broadcast.
-        AI gives us the generational opportunity to move away from passive consumption and toward
-        adaptive, visible understanding.
+        These are some of the questions shaping my work on Flowst and the Flowstate
+        engineering framework. Rather than automating the learning process away or creating
+        systems that merely broadcast faster, we are exploring how technology can scaffold
+        the learner’s own agency—giving them a way to watch themselves grow and evolve over time,
+        while giving educators genuine insight into that growth.
       </p>
+
+      <h2 id="the-real-opportunity">The real opportunity for educators</h2>
+
+      <p>
+        Perhaps the opportunity isn’t to replace educators or dismantle educational hierarchies.
+      </p>
+
+      <p>
+        Perhaps it’s to finally build the kind of learning infrastructure that allows educators
+        to do what they’ve always wanted to do:
+      </p>
+
+      <blockquote className="article-pullquote">
+        &ldquo;Understand their learners well enough to help them learn better.&rdquo;
+      </blockquote>
 
       <div className="article-closing-callout">
         <p className="article-closing-question">
-          AI presents that opportunity—if we are open to exploring it together.
+          When technology reflects our systems back to us, the question isn’t how to keep
+          the mirror away—it’s whether we are willing to build what comes next.
         </p>
-        <p className="article-closing-motto">What do you think? Because it takes a village…</p>
+        <p className="article-closing-motto">Because it takes a village…</p>
       </div>
     </>
   );
@@ -483,10 +522,100 @@ function FlowStateEngineeringContent() {
   );
 }
 
+function ImaginingTheFutureContent() {
+  return (
+    <>
+      <p className="article-lead">
+        I saw someone on X joke that an animated movie was responsible for their
+        PhD in robotics. I found it hilarious. It also got me thinking about
+        how much of the future begins with the things we watch as children.
+      </p>
+
+      <figure className="article-post__illustration article-post__reference">
+        <Image
+          src="/assets/articles/robotics-on-x.jpg"
+          alt="On X, @DoublXpresso jokes that an animated robot inspired their PhD in robotics. The post they quote shows a black robot with a yellow face."
+          width={1170}
+          height={1612}
+          sizes="(max-width: 480px) 90vw, 416px"
+        />
+        <figcaption>DX (@DoublXpresso) on X, responding to a clip shared by @dieselumaru.</figcaption>
+      </figure>
+
+      <p>
+        How many people working in technology can trace some part of their curiosity
+        back to a cartoon, a science fiction film, or a character they admired
+        growing up? For some it was robots. For others it was space exploration,
+        computers, or inventions that only existed on a screen.
+      </p>
+
+      <p>
+        We watched those things for fun. Somewhere along the way, they became
+        possibilities. Sometimes a story gives someone enough curiosity to spend
+        years finding out how to make one of those possibilities real.
+      </p>
+
+      <h2 id="futures-young-africans-imagine">What futures do young Africans get to imagine?</h2>
+
+      <p>
+        We talk a lot about preparing young Africans for the future. I wonder how
+        often we help them picture a future they’d want to create. That can start
+        with seeing someone tackle a problem you recognise, in a place that feels
+        familiar to you. You start to wonder what you would try.
+      </p>
+
+      <h2 id="designing-for-curiosity">How I think about this at Flowst</h2>
+
+      <p>
+        I’ve been thinking about this while designing Flowst’s learning agents.
+        Say a learner asks how a robot keeps its balance. The agent can explain it,
+        and that explanation can give them somewhere else to go. Who has already
+        built a robot that solves that problem? What were they trying to do? How
+        did they approach it? What could you build on top of their work?
+      </p>
+
+      <figure className="article-post__illustration">
+        <video
+          aria-label="An animated greeting from Flowst’s learning agents"
+          controls
+          playsInline
+          preload="none"
+          poster="/assets/articles/imagining-the-future.webp"
+          width={1280}
+          height={720}
+        >
+          <source src="/assets/articles/flowst-agents-greeting.mp4" type="video/mp4" />
+          <a href="/assets/articles/flowst-agents-greeting.mp4">Watch the Flowst agents’ greeting</a>
+        </video>
+        <figcaption>An animated greeting from Flowst’s learning agents.</figcaption>
+      </figure>
+
+      <p>
+        I want learning to give people room to follow questions like those beyond
+        what an assignment asks of them. The stories we tell and the tools we build
+        can help more young Africans see work they could contribute to, and imagine
+        things nobody around them has made yet.
+      </p>
+
+      <p>
+        That joke stayed with me. I’d love for a child watching something we create
+        today to look back years from now and think, “That’s where I got the idea.”
+      </p>
+    </>
+  );
+}
+
 const articleContent = new Map<string, {
   Content: typeof ArticleOneContent;
   sections: readonly (readonly [id: string, label: string])[];
 }>([
+  ["what-children-watch-can-shape-what-they-build", {
+    Content: ImaginingTheFutureContent,
+    sections: [
+      ["futures-young-africans-imagine", "What futures do young Africans get to imagine?"],
+      ["designing-for-curiosity", "How I think about this at Flowst"],
+    ],
+  }],
   ["flowstate-engineering", {
     Content: FlowStateEngineeringContent,
     sections: [
@@ -505,9 +634,10 @@ const articleContent = new Map<string, {
   ["ai-isnt-breaking-education-its-exposing-the-gap", {
     Content: ArticleTwoContent,
     sections: [
-      ["hope-and-judge", "The “Hope and Judge” model"],
-      ["the-gap", "The gap AI is exposing"],
-      ["honoring-the-past", "Honoring the past"],
+      ["the-mirror", "A mirror, not a disruption"],
+      ["delivery-vs-understanding", "Delivery versus understanding"],
+      ["rethinking-hierarchy", "Rethinking hierarchy and expertise"],
+      ["the-real-opportunity", "The real opportunity for educators"],
     ],
   }],
   ["why-ai-native-builders-need-curiosity", {
@@ -567,6 +697,8 @@ export default async function ArticlePage({
             <Image src={article.cover.src} alt={article.cover.alt} fill sizes="(max-width: 1300px) 94vw, 1260px" />
           </figure>
         )}
+
+        {article.audioSrc && <ArticleAudioPlayer key={article.audioSrc} src={article.audioSrc} />}
 
         <div className="article-post__layout">
           <nav className="article-post__contents" aria-labelledby="article-contents-title">

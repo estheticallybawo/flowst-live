@@ -39,36 +39,16 @@ test("partnerships support teacher preparation and wider experiential learning a
   assert.match(source, /widen access to learning technology/i);
 });
 
-test("the partner credit names only confirmed in60 and uses its real supplied logo", () => {
-  assert.deepEqual(PARTNERS, [{
-    id: "startupin60",
-    name: "in60",
-    category: "Media partner",
-    website: "https://startupin60.com/",
-    logoSrc: "/assets/partners/startupin60.jpg",
-  }]);
-  const partner = PARTNERS[0];
-  assert.ok(partner.name && partner.logoSrc);
-  const logoPath = `public${partner.logoSrc}`;
-  assert.ok(existsSync(logoPath));
-  const logo = readFileSync(logoPath);
-  assert.deepEqual([...logo.subarray(0, 3)], [0xff, 0xd8, 0xff]);
-  assert.equal(new URL(partner.website!).protocol, "https:");
+test("the partnerships page does not mention in60 and has no active in60 partner credit", () => {
   const page = readFileSync("app/partnerships/page.tsx", "utf8");
   const component = readFileSync("components/marketing/PartnerCommunity.tsx", "utf8");
+  const allPartnershipContent = [page, component, JSON.stringify(PARTNERS)].join("\n");
+
+  assert.doesNotMatch(allPartnershipContent, /startupin60|in60/i);
+  assert.equal(PARTNERS.length, 0);
+  assert.doesNotMatch(page, /href="#our-partners"/);
+  assert.match(page, /href="#partnership-paths"/);
   assert.equal((page.match(/<PartnerCommunity\s*\/>/g) ?? []).length, 1);
-  const bandPosition = page.search(/<PartnerCommunity\s*\/>/);
-  assert.ok(bandPosition > page.indexOf('className="partnership-hero'));
-  assert.ok(bandPosition < page.indexOf('id="partnership-paths"'));
-  assert.ok(bandPosition < page.indexOf('id="teachers-first"'));
-  assert.match(page, /href="#our-partners"/);
-  assert.match(component, /id="our-partners"/);
-  assert.match(component, /href=\{partner\.website\}/);
-  assert.match(component, /target="_blank"/);
-  assert.match(component, /rel="noopener noreferrer"/);
-  assert.match(component, /opens in a new tab/);
-  assert.doesNotMatch(component, /partnership-partners__invite|Your brand|<Button/);
-  assert.doesNotMatch([page, component, JSON.stringify(PARTNERS)].join("\n"), /Delta|delta-media|logo pending/i);
 });
 
 test("partnership CTA preselects the correct contact reason", () => {

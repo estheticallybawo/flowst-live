@@ -1,6 +1,8 @@
 import { PARTNERS } from "@/lib/partners";
 
 export function PartnerCommunity() {
+  if (PARTNERS.length === 0) return null;
+
   return (
     <section
       id="our-partners"
@@ -10,7 +12,7 @@ export function PartnerCommunity() {
       <div className="partnership-partner-band__inner">
         <div className="partnership-partner-band__context">
           <h2 id="our-partners-title">Working together.</h2>
-          <p>Meet our media partner, supporting the Flowst vision.</p>
+          <p>Meet our partners, supporting the Flowst vision.</p>
         </div>
         <div className="partnership-partner-band__logos">
           {PARTNERS.map((partner) => {
