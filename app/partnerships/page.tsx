@@ -58,7 +58,7 @@ export default function PartnershipsPage() {
             <p className="partnership-hero__intro">Partner with Flowst to make learners’ growth visible, equip educators to meet individual learning needs, and open more opportunities to learn. Better learning is a shared effort.</p>
             <div className="partnership-hero__actions">
               <PartnershipContact />
-              <a className="partnership-text-link" href="#our-partners">Meet our partner<Arrow /></a>
+              <a className="partnership-text-link" href="#partnership-paths">Explore opportunities<Arrow /></a>
             </div>
           </div>
           <figure className="partnership-hero__art">

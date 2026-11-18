@@ -14,6 +14,8 @@ test("pitch is an exact nineteen-slide conversation deck with Table of Contents"
   assert.match(pitch, /<h1 class="cover-title" id="t1">THE FLOWST EXPERIENCE<\/h1>/);
   assert.match(pitch, /Phygital Experiences for Lifelong Learning/i);
   assert.doesNotMatch(slide(1), /pre-seed/i);
+  assert.doesNotMatch(slide(1), /education service provider/i);
+  assert.match(slide(1), /edtech company building Flowst, an AI-native social learning platform/i);
   assert.equal((pitch.match(/\d{2} \/ 19/g) ?? []).length, 19);
   assert.match(pitch, /The Flowst Experience LTD · Pitch Deck · November 2026/);
 });
@@ -252,7 +254,8 @@ test("pitch route, navigation controls, and download functionality are available
   assert.match(pitch, /id="download"/);
   assert.match(pitch, /Download PDF/);
   assert.match(pitch, /<span id="pageNum">1<\/span> \/ 19/);
-  assert.match(pitch, /window\.print\(\)/);
+  assert.match(pitch, /<a id="download"[^>]+href="\/pitch\/The-Flowst-Experience-Pitch-Deck\.pdf"[^>]+\bdownload\b/);
+  assert.doesNotMatch(pitch, /window\.print\(\)/);
   assert.match(pitch, /@media print/);
 });
 
@@ -320,4 +323,17 @@ test("product screenshots, live workspaces, phygital challenges, and Flowst Nexu
     const mockups = (s.match(/class="mockup-img"/g) ?? []).length;
     assert.ok(mockups <= 1, `slide ${i} has ${mockups} mockup images, expected at most 1`);
   }
+});
+
+test("downloadable PDF has one widescreen page per slide and embeds the peer network screenshot", () => {
+  const pdf = readFileSync("public/pitch/The-Flowst-Experience-Pitch-Deck.pdf");
+  const pageSizes = Array.from(pdf.toString("latin1").matchAll(/\/MediaBox\s*\[([^\]]+)\]/g),
+    (match) => match[1].trim().split(/\s+/).map(Number));
+  const slideCount = (pitch.match(/<section class="slide/g) ?? []).length;
+  assert.equal(pageSizes.length, slideCount);
+  for (const size of pageSizes) assert.deepEqual(size, [0, 0, 1440, 810]);
+
+  // Chromium embeds this JPEG directly. A broken-image placeholder cannot pass.
+  const screenshot = readFileSync("public/assets/screenshots/my-peers.jpg");
+  assert.ok(pdf.includes(screenshot), "Regenerate the pitch PDF with its product images");
 });

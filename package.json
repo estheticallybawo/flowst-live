@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "pitch:pdf": "node tools/generate-pdf.js",
     "build": "next build",
     "start": "next start",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/*.test.ts",
@@ -19,6 +20,7 @@
     "@types/node": "20.14.10",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "playwright-core": "1.62.1",
     "typescript": "5.5.3"
   },
   "overrides": {

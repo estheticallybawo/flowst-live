@@ -8,12 +8,21 @@
     <title>The Flowst Experience | Pitch Deck</title>
     <meta name="description"
         content="The Flowst Experience LTD: Phygital Experiences for Lifelong Learning. Pitch Deck, November 2026.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
     <style>
+        @font-face {
+            font-family: "Albert Sans";
+            src: url("./fonts/albert-sans-latin.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Unbounded";
+            src: url("./fonts/unbounded-latin.woff2") format("woff2");
+            font-weight: 200 900;
+            font-display: swap;
+        }
+
         :root {
             --canvas: #f4f8fd;
             --paper: #ffffff;
@@ -257,7 +266,7 @@
             backdrop-filter: blur(16px);
         }
 
-        .controls button {
+        .controls button, .controls .download {
             min-height: 40px;
             border: 0;
             border-radius: 10px;
@@ -283,11 +292,14 @@
         .controls .download {
             background: var(--blue-accent);
             color: #fff;
+            text-decoration: none;
             padding: 0 18px;
             font-weight: 700;
             letter-spacing: .02em;
             gap: 8px;
         }
+
+        .controls .download:active { transform: scale(.97); }
 
         .controls .download:hover {
             background: #1c6ad6;
@@ -1327,126 +1339,48 @@
             border: 0;
         }
 
-/* PRINT STYLES - Exact 16:9 Vector PDF Export */
+        /* Keep the desktop slide design. Only the surrounding viewer changes on paper. */
         @media print {
             @page {
-                size: 20in 11.25in;
-                margin: 0 !important;
+                size: 1920px 1080px;
+                margin: 0;
             }
 
-            @page :left {
-                margin: 0 !important;
+            html {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
             }
 
-            @page :right {
-                margin: 0 !important;
+            body {
+                padding: 0;
+                overflow: visible;
+                background: var(--canvas);
             }
 
-            *, *::before, *::after {
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-                color-adjust: exact !important;
-                box-sizing: border-box !important;
+            .controls, .video-modal {
+                display: none;
             }
 
-            html, body {
-                width: 1920px !important;
-                height: auto !important;
-                min-height: 100% !important;
+            .deck-shell {
                 margin: 0 !important;
-                padding: 0 !important;
-                background: #0d1117 !important;
                 zoom: 1 !important;
                 transform: none !important;
-                overflow: visible !important;
             }
 
-            .controls,
-            .video-modal,
-            #videoModal,
-            #playModalBtn,
-            #pdfGuideToast {
-                display: none !important;
-            }
-
-            .deck-shell,
             .presentation {
-                width: 1920px !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                transform: none !important;
-                zoom: 1 !important;
-                gap: 0 !important;
-                display: block !important;
-                border: none !important;
-                box-shadow: none !important;
-                background: transparent !important;
+                display: block;
             }
 
             .slide {
-                width: 1920px !important;
-                min-width: 1920px !important;
-                max-width: 1920px !important;
-                height: 1080px !important;
-                min-height: 1080px !important;
-                max-height: 1080px !important;
-                box-sizing: border-box !important;
-                margin: 0 !important;
-                padding: 60px 80px !important;
-                border: 0 !important;
-                border-radius: 0 !important;
-                box-shadow: none !important;
-                display: flex !important;
-                flex-direction: column !important;
-                justify-content: space-between !important;
-                page-break-after: always !important;
-                break-after: page !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-                overflow: hidden !important;
-                position: relative !important;
+                break-inside: avoid;
             }
 
-            .slide:last-of-type,
-            #slide-19 {
-                page-break-after: auto !important;
-                break-after: auto !important;
-            }
-
-            /* Clickable PDF Link Preservation */
-            a, a:link, a:visited, a[href] {
-                text-decoration: none !important;
-                pointer-events: auto !important;
-                cursor: pointer !important;
-            }
-
-            .toc-link {
-                display: flex !important;
-                pointer-events: auto !important;
-                cursor: pointer !important;
-                position: relative !important;
-                z-index: 10 !important;
-            }
-
-            .studio-video-card {
-                display: flex !important;
-                pointer-events: auto !important;
-                cursor: pointer !important;
-                position: relative !important;
-                z-index: 10 !important;
-            }
-
-            .contact-row a,
-            .contact-actions a,
-            .footer a {
-                pointer-events: auto !important;
-                cursor: pointer !important;
-                position: relative !important;
-                z-index: 10 !important;
+            .slide + .slide {
+                break-before: page;
             }
         }
 
-        @media (max-width: 900px) {
+        @media screen and (max-width: 900px) {
             .deck-shell, .presentation, .slide {
                 width: 100% !important;
                 height: auto !important;
@@ -1477,10 +1411,10 @@
         <button id="prev" type="button" aria-label="Previous slide">←</button>
         <span class="indicator"><span id="pageNum">1</span> / 19</span>
         <button id="next" type="button" aria-label="Next slide">→</button>
-        <button id="download" class="download" type="button" aria-label="Download pitch deck as PDF">
+        <a id="download" class="download" href="/pitch/The-Flowst-Experience-Pitch-Deck.pdf" download aria-label="Download pitch deck as PDF">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Download PDF
-        </button>
+        </a>
     </div>
 
     <main class="deck-shell" id="shell">
@@ -1496,7 +1430,7 @@
                     <span class="cover-badge">Phygital Learning · Nigeria</span>
                     <h1 class="cover-title" id="t1">THE FLOWST EXPERIENCE</h1>
                     <p class="cover-subtitle">Phygital Experiences for Lifelong Learning.</p>
-                    <p class="cover-desc">We are an education service provider for lifelong learning. We serve educators and learners alike with Phygital learning experiences and solutions.</p>
+                    <p class="cover-desc">We are an edtech company building Flowst, an AI-native social learning platform. We serve educators and learners alike with Phygital learning experiences and solutions.</p>
                     <div class="cover-meta">
                         <div class="cover-meta-item">
                             <small>Founder</small>
@@ -2838,54 +2772,6 @@
 
             var videoModalBackdrop = document.getElementById("videoModalBackdrop");
             if (videoModalBackdrop) videoModalBackdrop.onclick = closeVideo;
-
-            // PDF Export Guidance Toast & Pristine 16:9 Vector Print Engine
-            function showPrintGuide() {
-                var toast = document.getElementById("pdfGuideToast");
-                if (!toast) {
-                    toast = document.createElement("div");
-                    toast.id = "pdfGuideToast";
-                    toast.style.cssText = "position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(13,17,23,.96);border:1px solid rgba(88,166,255,.6);color:#fff;padding:12px 22px;border-radius:14px;font-family:var(--display);font-size:13px;z-index:99999;box-shadow:0 16px 36px rgba(0,0,0,.6);display:flex;align-items:center;gap:12px;backdrop-filter:blur(12px);";
-                    toast.innerHTML = '<span style="color:#7ee787;font-size:16px;">✔</span> <span><strong>Vector PDF Export:</strong> Set Destination to <em>Save as PDF</em> · Margins: <em>None</em> · Background Graphics: <em>On</em></span>';
-                    document.body.appendChild(toast);
-                }
-                toast.style.display = "flex";
-                setTimeout(function() {
-                    if (toast) toast.style.display = "none";
-                }, 5000);
-            }
-
-            // Ensure beforeprint and afterprint always reset zoom & transform to 1:1
-            // This prevents Chromium from miscalculating PDF link annotation hitboxes
-            function preparePrint() {
-                if (shell) {
-                    shell.style.zoom = "1";
-                    shell.style.transform = "none";
-                    shell.style.marginBottom = "0";
-                }
-            }
-
-            window.addEventListener("beforeprint", preparePrint);
-            window.addEventListener("afterprint", function() {
-                fit();
-            });
-
-            var downloadBtn = document.getElementById("download");
-            if (downloadBtn) {
-                downloadBtn.onclick = function () {
-                    // Trigger instant download of verified 16:9 PDF
-                    var dlLink = document.createElement("a");
-                    dlLink.href = "/pitch/The-Flowst-Experience-Pitch-Deck.pdf";
-                    dlLink.download = "The-Flowst-Experience-Pitch-Deck.pdf";
-                    document.body.appendChild(dlLink);
-                    dlLink.click();
-                    document.body.removeChild(dlLink);
-                    showPrintGuide();
-                    setTimeout(function () {
-                        window.print();
-                    }, 180);
-                };
-            }
 
             // Enable smooth in-page navigation for TOC links while keeping standard href for PDF GoTo links
             document.querySelectorAll(".toc-link").forEach(function(link) {
