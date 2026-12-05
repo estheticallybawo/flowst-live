@@ -13,7 +13,7 @@ import {
   SquaresFour,
   X,
 } from "@phosphor-icons/react";
-import { FLOWST_APP_URL } from "@/lib/app";
+import { useNotify } from "@/components/NotifyProvider";
 import { NAVIGATION_GROUPS, PRIMARY_LINKS } from "@/lib/navigation";
 
 const GROUP_ICONS = [SquaresFour, Compass, Brain, Lifebuoy] as const;
@@ -24,6 +24,7 @@ function isActive(pathname: string, href: string) {
 
 export function Header() {
   const pathname = usePathname();
+  const { notify } = useNotify();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
@@ -192,14 +193,17 @@ export function Header() {
               </Link>
             ))}
           </div>
-          <a
-            href={FLOWST_APP_URL}
+          <button
+            type="button"
             className="nav-notify"
             data-source="useflowst.com/navigation"
-            onClick={closeAll}
+            onClick={() => {
+              closeAll();
+              notify("useflowst.com/navigation");
+            }}
           >
-            Get started
-          </a>
+            Get Notified
+          </button>
         </div>
       </nav>
     </header>

@@ -32,7 +32,6 @@ test("LoadingScreen client component includes top loader and dismiss transitions
   assert.match(component, /flowst-top-loader/);
   assert.match(component, /flowst-loading-screen/);
   assert.match(component, /The Flowst Experience/);
-  assert.match(component, /Raising the ceiling on what’s possible/);
   assert.match(component, /usePathname/);
   assert.match(component, /10000/);
   assert.doesNotMatch(component, /\bSILT\b/);

@@ -10,9 +10,9 @@ export function GetStartedButton({ source, label = "Get started" }: { source: st
   return <Button variant="accent" href={FLOWST_APP_URL} data-source={source}>{label}</Button>;
 }
 
-export function NotifyButton({ source, label = "Join the launch list" }: { source: string; label?: string }) {
+export function NotifyButton({ source, label = "Get Notified" }: { source: string; label?: string }) {
   const { notify } = useNotify();
-  return <Button variant="accent" onClick={() => notify(source)}>{label}</Button>;
+  return <Button variant="accent" data-source={source} onClick={() => notify(source)}>{label}</Button>;
 }
 
 export function BetaButton({ source }: { source: string }) {
@@ -23,7 +23,7 @@ export function BetaButton({ source }: { source: string }) {
 export function MarketingActions({
   source,
   primaryLabel,
-  primaryAction = "app",
+  primaryAction = "updates",
   secondaryHref,
   secondaryLabel,
   secondaryFirst = false,

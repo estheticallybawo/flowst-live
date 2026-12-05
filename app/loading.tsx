@@ -23,9 +23,6 @@ export default function Loading() {
         <div className="flowst-loading-bar-track" aria-hidden="true">
           <div className="flowst-loading-bar-fill" />
         </div>
-        <p className="flowst-loading-tagline">
-          Raising the ceiling on what’s possible for the next generation
-        </p>
         <span className="sr-only">Loading Flowst experience…</span>
       </div>
     </aside>

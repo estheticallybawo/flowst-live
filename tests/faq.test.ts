@@ -9,7 +9,7 @@ test("FAQ states teacher, privacy, adaptation, and how to get started", () => {
   assert.match(copy,/Teachers define objectives/);
   assert.match(copy,/fixed labels/);
   assert.match(copy,/academic learning evidence is private/i);
-  assert.match(copy,/Get started to open the Flowst app at app\.useflowst\.com/i);
+  assert.match(copy,/Get Notified to receive launch updates/i);
   assert.match(copy,/physical or digital products with Nyles/i);
   assert.match(copy,/supervise physical risk/i);
 });
@@ -20,7 +20,7 @@ test("FAQ explains the learning community, progressive features, and private lea
   assert.match(startingCopy,/dedicated learning platform and community for young people/);
   assert.match(startingCopy,/Parents can support learning beyond class and explore their own interests within the community/);
   assert.match(startingCopy,/Teachers use evidence from students' work to assess understanding/);
-  assert.match(startingCopy,/Get started to open the Flowst app at app\.useflowst\.com/);
+  assert.match(startingCopy,/Get Notified to receive launch updates/);
   assert.match(startingCopy,/Features are being introduced progressively/);
   assert.doesNotMatch(startingCopy,/Join the launch list|Flowst is preparing for launch/);
   assert.match(privacyCopy,/does not give parents or other members automatic access to a learner's private academic feedback/);
