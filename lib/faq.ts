@@ -3,7 +3,7 @@ export interface FaqCategory { title: string; items: readonly FaqItem[]; }
 export const FAQ_CATEGORIES: readonly FaqCategory[] = [
   { title: "Getting Started", items: [
     { question: "What is Flowst?", answer: "Flowst is a dedicated learning platform and community for young people to explore their curiosity, build understanding, and learn with others. AI guidance, educators, and parents support that journey. Teachers use evidence from students' work to assess understanding and decide where support is needed. Parents can support learning beyond class and explore their own interests within the community." },
-    { question: "Can I use Flowst today?", answer: "Select Get started to open the Flowst app at app.useflowst.com. Features are being introduced progressively; visit the app to see what is available." },
+    { question: "How can I get updates about Flowst?", answer: "Select Get Notified to receive launch updates, early access notes, and product progress. Features are being introduced progressively." },
   ]},
   { title: "School", items: [
     { question: "Does Flowst replace teachers?", answer: "No. Teachers define objectives, review what students receive, and make instructional decisions in Flowst School." },

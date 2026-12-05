@@ -1,9 +1,10 @@
 "use client";
 
 import { Button } from "../ui/Button";
-import { FLOWST_APP_URL } from "@/lib/app";
+import { useNotify } from "@/components/NotifyProvider";
 
 export function Hero() {
+  const { notify } = useNotify();
   return (
     <section
       className="flowst-card hero-card"
@@ -77,7 +78,7 @@ export function Hero() {
           <div >
             <Button
               variant="ghost"
-              href={FLOWST_APP_URL}
+              onClick={() => notify("useflowst.com/hero-notify")}
               data-source="useflowst.com/hero-notify"
               style={{
                 width: "220px",
@@ -90,7 +91,7 @@ export function Hero() {
                 border: "2px solid rgb(212, 212, 212)",
               }}
             >
-              Get started
+              Get Notified
             </Button>
             <Button              href="/partnerships"
             >

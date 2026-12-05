@@ -6,7 +6,7 @@ import {
   XLogo,
   YoutubeLogo,
 } from "@phosphor-icons/react/dist/ssr";
-import { GetStartedButton } from "@/components/marketing/Actions";
+import { NotifyButton } from "@/components/marketing/Actions";
 import { LEGAL_LINKS } from "@/lib/navigation";
 import { STUDIOS_CHANNEL } from "@/lib/studios";
 
@@ -65,7 +65,7 @@ export function Footer() {
         <div className="site-footer__cta">
           <h2>Keep learning.</h2>
           <p>Explore your curiosity with Flowst.</p>
-          <GetStartedButton source="useflowst.com/footer" />
+          <NotifyButton source="useflowst.com/footer" />
         </div>
       </div>
 
